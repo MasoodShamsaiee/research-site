@@ -25,13 +25,13 @@ OPENALEX_API_KEY=... python tracker/track.py     # refresh data + private/report
 python -m http.server 8765 -d site              # preview at http://localhost:8765
 ```
 
-## Hosting: Cloudflare Pages + pishi.fyi
+## Hosting: Cloudflare Pages + masood.pishi.fyi
 
 1. Push this repo to GitHub.
 2. Add the secret `OPENALEX_API_KEY` under repo **Settings → Secrets and variables → Actions**.
 3. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, pick the repo.
    Framework: *None*, build command: *(empty)*, output directory: `site`.
-4. In the Pages project → **Custom domains** → add `pishi.fyi` (DNS is already on Cloudflare, so it is one click).
+4. In the Pages project → **Custom domains** → add `masood.pishi.fyi` (DNS is already on Cloudflare, so Cloudflare creates the CNAME for you).
 5. In the Pages project → **Metrics → Web Analytics → Enable**: cookie-free visit counts, no banner needed.
 
 Every push (including the weekly data commit) redeploys automatically.
