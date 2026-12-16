@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV · Masood Shamsaiee</title>
+  <meta name="description" content="Curriculum vitae of Masood Shamsaiee.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .cv-row { display: grid; grid-template-columns: 130px 1fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .cv-row:last-child { border-bottom: 0; }
+    .cv-row .when { color: var(--ink-3); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .cv-row h3 { font-size: 1rem; }
+    .cv-row p { margin: 2px 0 0; color: var(--ink-2); font-size: .95rem; }
+    /* TODO markers: visible locally so nothing unfinished ships unnoticed */
+    .todo { outline: 1px dashed #d28e05; outline-offset: 4px; }
+    .cv-pubs { padding-left: 1.2rem; margin: 0; }
+    .cv-pubs li { margin-bottom: 10px; font-size: .95rem; }
+    @media (max-width: 600px) { .cv-row { grid-template-columns: 1fr; } }
+    @media print {
+      .site-header, .site-footer, .no-print { display: none; }
+      body { background: #fff; font-size: 11pt; }
+      main { padding: 0; }
+      section { margin-bottom: 18px; break-inside: avoid-page; }
+      .todo { outline: 0; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/publications/">Publications</a><a href="/impact/">Impact</a><a href="/cv/" aria-current="page">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Curriculum vitae</h1>
+    <p class="role">PhD Candidate · Human-Centred Energy Systems · Concordia University, Montréal</p>
+    <div class="links no-print">
+      <!-- Drop a PDF at site/cv/masood-shamsaiee-cv.pdf, then remove hidden -->
+      <a class="chip" href="/cv/masood-shamsaiee-cv.pdf" hidden>Download PDF</a>
+      <button class="chip" onclick="print()" style="cursor:pointer;font:inherit">Print / save as PDF</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="cv-row todo">
+      <div class="when">[year] – present</div>
+      <div><h3>PhD, [Program]</h3><p>Concordia University, Montréal, Canada · supervisor [Name]</p></div>
+    </div>
+    <div class="cv-row todo">
+      <div class="when">[years]</div>
+      <div><h3>[Degree, field]</h3><p>[University, city, country]</p></div>
+    </div>
+    <div class="cv-row todo">
+      <div class="when">[years]</div>
+      <div><h3>[Degree, field]</h3><p>[University, city, country]</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="cv-row todo">
+      <div class="when">[years]</div>
+      <div><h3>[Role]</h3><p>[Organisation] · [one line on what you did and the result]</p></div>
+    </div>
+    <div class="cv-row todo">
+      <div class="when">[years]</div>
+      <div><h3>[Role]</h3><p>[Organisation] · [one line]</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expertise</h2>
+    <div class="cv-row">
+      <div class="when">Methods</div>
+      <div><p>Urban building energy modelling · socio-demographic & census data integration · synthetic populations ·
+        interpretable ML (XGBoost, SHAP) · PRISM weather normalisation · thermodynamic & exergoeconomic analysis ·
+        multi-objective optimisation · experimental heat transfer</p></div>
+    </div>
+    <div class="cv-row">
+      <div class="when">Tools</div>
+      <div><p>Python (pandas, scikit-learn, XGBoost) · Flask · data pipelines & APIs · visualisation</p></div>
+    </div>
+  </section>
+
+  <section class="todo">
+    <h2>Awards, teaching & service</h2>
+    <div class="cv-row">
+      <div class="when">[year]</div>
+      <div><h3>[Award / course TA / reviewer for …]</h3></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <p class="small muted" id="pub-summary"></p>
+    <ol class="cv-pubs" id="pubs"></ol>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module">
+  import { loadData, esc, authorsHTML, setUpdated, fmt } from '/assets/app.js';
+  const d = await loadData();
+  const s = d.summary;
+  document.getElementById('pub-summary').textContent =
+    `${s.papers} publications · ${fmt(s.citations)} citations · h-index ${s.h_index} (OpenAlex, ${d.generated})`;
+  document.getElementById('pubs').innerHTML = d.papers.map(p =>
+    `<li>${authorsHTML(p.authors, d.author.name, 10)} (${p.year}). ${esc(p.title)}.
+      ${p.venue ? `<i>${esc(p.venue)}</i>.` : ''}
+      ${p.doi ? `<a href="${esc(p.doi)}">${esc(p.doi.replace('https://doi.org/', 'doi:'))}</a>` : ''}</li>`).join('');
+  setUpdated(d);
+</script>
+</body>
+</html>

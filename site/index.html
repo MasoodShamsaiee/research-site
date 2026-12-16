@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masood Shamsaiee · Urban energy & people</title>
+  <meta name="description" content="Masood Shamsaiee, PhD candidate at Concordia University working on human-centred urban energy systems: socio-demographics, electricity demand, machine learning and digital twins.">
+  <meta property="og:title" content="Masood Shamsaiee">
+  <meta property="og:description" content="Human-centred urban energy systems research: who uses energy, how, and what that means for demand-side policy.">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Masood Shamsaiee",
+   "jobTitle":"PhD Candidate","affiliation":{"@type":"CollegeOrUniversity","name":"Concordia University"},
+   "sameAs":["https://orcid.org/0000-0001-8424-3760","https://github.com/MasoodShamsaiee","https://www.linkedin.com/in/masoodshamsaiee"]}
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/" aria-current="page">About</a><a href="/publications/">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Masood Shamsaiee</h1>
+    <p class="role">PhD Candidate · Human-Centred Energy Systems · Concordia University, Montréal</p>
+    <p class="lead">
+      I study how people shape urban electricity demand. I link census and socio-demographic
+      data with building energy use, combine it with machine learning and energy modelling,
+      and use the results to design demand-side management strategies that are more
+      effective and more equitable.
+    </p>
+    <div class="links">
+      <a class="chip" href="/cv/">CV</a>
+      <a class="chip" href="https://orcid.org/0000-0001-8424-3760" rel="me noopener">ORCID</a>
+      <a class="chip" href="https://github.com/MasoodShamsaiee" rel="me noopener">GitHub</a>
+      <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" rel="me noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research at a glance</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="value">–</div><div class="label">citations</div></div>
+    </div>
+    <p class="small muted" style="margin-top:10px"><a href="/impact/">See who cites this work →</a></p>
+  </section>
+
+  <section>
+    <h2>Research</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">Now</div>
+        <h3>People, cities & electricity demand</h3>
+        <p>Socio-demographic drivers of urban building energy use, census-consistent synthetic
+          populations, and district-scale digital twins for retrofit and demand-side
+          management, with a focus on Québec.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Building on</div>
+        <h3>Thermal & energy systems engineering</h3>
+        <p>Experimental flow-boiling heat transfer and the thermodynamic, exergoeconomic and
+          environmental optimisation of multi-generation, solar, geothermal and fuel-cell
+          energy systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expertise</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Methods</h3>
+        <p>Urban building energy modelling · socio-demographic & census data integration ·
+          synthetic population generation · interpretable machine learning (XGBoost, SHAP) ·
+          PRISM-style weather normalisation · thermodynamic & exergoeconomic analysis ·
+          multi-objective optimisation · experimental heat transfer & high-speed imaging</p>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>Python (pandas, scikit-learn, XGBoost) · data pipelines & APIs · Flask dashboards ·
+          interactive visualisation</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Urban energy & socio-demographic modelling</h3>
+        <p>Linking census data with electricity consumption to understand who drives demand, and when.</p>
+      </div>
+      <div class="card">
+        <h3>PRISM + machine learning</h3>
+        <p>Extracting heating behaviour from consumption data and explaining its drivers with XGBoost and SHAP.</p>
+      </div>
+      <div class="card">
+        <h3>CityRetroFit</h3>
+        <p>A district-scale digital twin for exploring building retrofit scenarios.</p>
+      </div>
+      <div class="card">
+        <h3>Energy dashboard</h3>
+        <p>Interactive building-level visualisation and retrofit scenario analysis (Flask).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent publications</h2>
+    <ul class="pubs" id="recent"><li class="skeleton">Loading…</li></ul>
+    <p class="small" style="margin-top:12px"><a href="/publications/">All publications →</a></p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module">
+  import { loadData, fmt, pubItem, setUpdated } from '/assets/app.js';
+  const d = await loadData();
+  const s = d.summary;
+  const tiles = [
+    [fmt(s.citations), 'citations', '/impact/'],
+    [s.h_index, 'h-index', '/impact/'],
+    [fmt(s.citing_works), 'citing publications', '/impact/'],
+    [s.countries, 'countries citing', '/impact/#countries'],
+  ];
+  document.getElementById('stats').innerHTML = tiles.map(([v, l, h]) =>
+    `<a class="stat" href="${h}"><div class="value">${v}</div><div class="label">${l}</div></a>`).join('');
+  document.getElementById('recent').innerHTML = d.papers.slice(0, 4).map(p => pubItem(p, d.author.name)).join('');
+  setUpdated(d);
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impact · Masood Shamsaiee</title>
+  <meta name="description" content="Who cites Masood Shamsaiee's research: citations over time, countries, institutions and the latest citing work.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/publications/">Publications</a><a href="/impact/" aria-current="page">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>Who cites this work</h2>
+    <p class="muted" style="max-width:680px">Every citation below is a real paper, listed by name: not just a count.
+      Counts come from <a href="https://openalex.org" rel="noopener">OpenAlex</a> and refresh weekly, so they can differ
+      slightly from Google Scholar.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section>
+    <div class="chart-card">
+      <h3>Citations per year</h3>
+      <div class="sub">Independent researchers vs. citations by me or my co-authors</div>
+      <div id="by-year"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="chart-card" id="countries">
+      <h3>Countries</h3>
+      <div class="sub">Citing publications with at least one author based there</div>
+      <div id="country-list"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Institutions</h3>
+      <div class="sub">Citing publications per institution</div>
+      <div id="inst-list"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Latest citing work</h2>
+    <div class="toolbar">
+      <label>Paper
+        <select id="paper-filter"><option value="">All papers</option></select>
+      </label>
+      <label><input type="checkbox" id="indep" checked> Independent researchers only</label>
+      <span id="n"></span>
+    </div>
+    <ul class="citers" id="feed"></ul>
+    <button class="more" id="more" hidden>Show more</button>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module">
+  import { loadData, fmt, esc, citerItem, countryName, truncate, setUpdated } from '/assets/app.js';
+  import { columnChart, rankedList } from '/assets/charts.js';
+
+  const d = await loadData();
+  const s = d.summary;
+  setUpdated(d);
+
+  const pct = Math.round((s.independent / s.citations) * 100);
+  document.getElementById('stats').innerHTML = [
+    [fmt(s.citations), 'citations'],
+    [`${pct}%`, 'from independent researchers'],
+    [fmt(s.citing_works), 'citing publications'],
+    [s.countries, 'countries'],
+    [fmt(s.institutions), 'institutions'],
+    [s.h_index, 'h-index'],
+  ].map(([v, l]) => `<div class="stat"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
+
+  columnChart(document.getElementById('by-year'), {
+    categories: d.by_year.map(b => String(b.year)), categoryName: 'Year', label: 'Citations per year',
+    series: [
+      { name: 'Independent', color: 'var(--series-1)', values: d.by_year.map(b => b.independent) },
+      { name: 'Self & co-authors', color: 'var(--series-2)', values: d.by_year.map(b => b.self) },
+    ],
+  });
+
+  rankedList(document.getElementById('country-list'),
+    d.countries.slice(0, 12).map(c => ({ name: esc(countryName(c.code)), n: c.works })));
+  rankedList(document.getElementById('inst-list'),
+    d.institutions.slice(0, 12).map(i => ({ name: esc(i.name), n: i.works })));
+
+  // feed
+  const papersById = Object.fromEntries(d.papers.map(p => [p.id, p]));
+  const sel = document.getElementById('paper-filter');
+  [...d.papers].filter(p => p.citations).sort((a, b) => b.citations - a.citations).forEach(p => {
+    sel.insertAdjacentHTML('beforeend', `<option value="${p.id}">${esc(truncate(p.title, 70))} (${p.citations})</option>`);
+  });
+  const indep = document.getElementById('indep'), more = document.getElementById('more');
+  let shown = 15;
+  function draw() {
+    const pid = sel.value;
+    const list = d.citations.filter(c => {
+      const ks = pid ? (c.cites[pid] ? [c.cites[pid]] : []) : Object.values(c.cites);
+      return ks.length && (!indep.checked || ks.includes('i'));
+    });
+    document.getElementById('n').textContent = `${list.length} works`;
+    document.getElementById('feed').innerHTML = list.slice(0, shown).map(c => {
+      const ks = pid ? [c.cites[pid]] : Object.values(c.cites);
+      return citerItem(c, { papersById, showCites: !pid, kind: ks.includes('i') ? 'i' : ks[0] });
+    }).join('');
+    more.hidden = list.length <= shown;
+  }
+  sel.addEventListener('change', () => { shown = 15; draw(); });
+  indep.addEventListener('change', () => { shown = 15; draw(); });
+  more.addEventListener('click', () => { shown += 30; draw(); });
+  draw();
+</script>
+</body>
+</html>

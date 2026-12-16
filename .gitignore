@@ -1,0 +1,6 @@
+.venv/
+private/
+__pycache__/
+new_citations.md
+main.ipynb
+.ipynb_checkpoints/

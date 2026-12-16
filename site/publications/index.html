@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications · Masood Shamsaiee</title>
+  <meta name="description" content="Publications by Masood Shamsaiee with live citation counts.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/publications/" aria-current="page">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>Publications</h2>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search titles, venues, co-authors" aria-label="Search publications">
+      <label>Sort
+        <select id="sort">
+          <option value="year">Newest first</option>
+          <option value="cited">Most cited</option>
+        </select>
+      </label>
+      <span id="count"></span>
+    </div>
+    <div id="list"><p class="skeleton">Loading…</p></div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module">
+  import { loadData, pubItem, setUpdated, esc } from '/assets/app.js';
+  const d = await loadData();
+  const me = d.author.name;
+  const q = document.getElementById('q'), sort = document.getElementById('sort');
+
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    let ps = d.papers.filter(p => !term ||
+      [p.title, p.venue, p.authors.join(' '), p.topic].join(' ').toLowerCase().includes(term));
+    document.getElementById('count').textContent = `${ps.length} of ${d.papers.length}`;
+    const list = document.getElementById('list');
+    if (sort.value === 'cited') {
+      ps = [...ps].sort((a, b) => b.citations - a.citations);
+      list.innerHTML = `<ul class="pubs">${ps.map(p => pubItem(p, me)).join('')}</ul>`;
+      return;
+    }
+    const years = [...new Set(ps.map(p => p.year))].sort((a, b) => b - a);
+    list.innerHTML = years.map(y => `<h3 class="year-head">${esc(y)}</h3><ul class="pubs">${
+      ps.filter(p => p.year === y).map(p => pubItem(p, me)).join('')}</ul>`).join('')
+      || '<p class="muted">No matches.</p>';
+  }
+  q.addEventListener('input', render);
+  sort.addEventListener('change', render);
+  render();
+  setUpdated(d);
+</script>
+</body>
+</html>
