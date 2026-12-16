@@ -4,28 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV · Masood Shamsaiee</title>
-  <meta name="description" content="Curriculum vitae of Masood Shamsaiee.">
+  <meta name="description" content="CV of Masood Shamsaiee: Ph.D. candidate in Building Engineering working on electricity demand, winter peak load and demand-side management in Quebec.">
   <link rel="canonical" href="https://masood.pishi.fyi/cv/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   <style>
-    .cv-row { display: grid; grid-template-columns: 130px 1fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .cv-row { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .cv-row:last-child { border-bottom: 0; }
     .cv-row .when { color: var(--ink-3); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    .cv-row h3 { font-size: 1rem; }
-    .cv-row p { margin: 2px 0 0; color: var(--ink-2); font-size: .95rem; }
-    /* TODO markers: visible locally so nothing unfinished ships unnoticed */
-    .todo { outline: 1px dashed #d28e05; outline-offset: 4px; }
+    .cv-row h3 { font-size: 1.02rem; }
+    .cv-row .org { color: var(--ink-2); font-size: .95rem; }
+    .cv-row ul { margin: 8px 0 0; padding-left: 1.1rem; }
+    .cv-row li { margin-bottom: 4px; font-size: .95rem; }
+    .projects { list-style: none; padding: 0; margin: 0; }
+    .projects li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    .projects li:last-child { border-bottom: 0; }
+    .projects b { color: var(--ink); }
+    .projects .src { color: var(--ink-3); font-size: .85rem; white-space: nowrap; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; }
+    .skills h3 { font-size: .95rem; margin-bottom: 6px; }
+    .skills ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; color: var(--ink-2); }
+    .skills li { padding: 2px 0; }
     .cv-pubs { padding-left: 1.2rem; margin: 0; }
-    .cv-pubs li { margin-bottom: 10px; font-size: .95rem; }
+    .cv-pubs li { margin-bottom: 10px; font-size: .93rem; }
     @media (max-width: 600px) { .cv-row { grid-template-columns: 1fr; } }
     @media print {
-      .site-header, .site-footer, .no-print { display: none; }
-      body { background: #fff; font-size: 11pt; }
+      @page { margin: 14mm 14mm; }
+      .site-header, .site-footer, .no-print { display: none !important; }
+      body { background: #fff; color: #000; font-size: 10pt; }
       main { padding: 0; }
-      section { margin-bottom: 18px; break-inside: avoid-page; }
-      .todo { outline: 0; }
+      section { margin-bottom: 14px; }
+      h2 { margin-bottom: 4px; color: #333; }
+      .cv-row, .projects li { padding: 6px 0; break-inside: avoid; }
+      a { color: #000; }
+      .print-only { display: block !important; }
     }
+    .print-only { display: none; font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -36,63 +50,100 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Curriculum vitae</h1>
-    <p class="role">PhD Candidate · Human-Centred Energy Systems · Concordia University, Montréal</p>
+    <h1>Masood Shamsaiee</h1>
+    <p class="role">Ph.D. Candidate, Building Engineering · Next-Generation Cities Institute, Concordia University · Montréal</p>
+    <p class="print-only"><span class="js-email"></span> · masood.pishi.fyi · github.com/MasoodShamsaiee · linkedin.com/in/masoodshamsaiee</p>
     <div class="links no-print">
-      <!-- Drop a PDF at site/cv/masood-shamsaiee-cv.pdf, then remove hidden -->
-      <a class="chip" href="/cv/masood-shamsaiee-cv.pdf" hidden>Download PDF</a>
-      <button class="chip" onclick="print()" style="cursor:pointer;font:inherit">Print / save as PDF</button>
+      <a class="chip js-email-link" href="/cv/">Email</a>
+      <a class="chip" href="https://scholar.google.com/citations?hl=en&amp;user=7BeRoW4AAAAJ" rel="noopener">Google Scholar</a>
+      <a class="chip" href="https://orcid.org/0000-0001-8424-3760" rel="noopener">ORCID</a>
+      <a class="chip" href="https://github.com/MasoodShamsaiee" rel="noopener">GitHub</a>
+      <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" rel="noopener">LinkedIn</a>
+      <button class="chip" onclick="print()" style="cursor:pointer;font:inherit">Save as PDF</button>
     </div>
   </section>
 
   <section>
-    <h2>Education</h2>
-    <div class="cv-row todo">
-      <div class="when">[year] – present</div>
-      <div><h3>PhD, [Program]</h3><p>Concordia University, Montréal, Canada · supervisor [Name]</p></div>
+    <h2>Profile</h2>
+    <p>Mechanical engineer and Building Engineering Ph.D. candidate (expected 2027) working on
+      <b>electricity demand, winter peak load and demand-side management</b> in Quebec's power system.
+      I turn large hourly utility, weather, building and census datasets into validated models
+      (weather-normalized change-point baselines, interpretable machine learning, Double Machine Learning)
+      and into recommendations on which efficiency, demand-response and retrofit programs fit which
+      buildings and households. Earlier work covers the modelling, optimisation and experimental
+      analysis of thermal and integrated energy systems, with 6+ years of analytical modelling in total.</p>
+  </section>
+
+  <section>
+    <h2>Education & research</h2>
+    <div class="cv-row">
+      <div class="when">09/2023 – present<br>expected 2027</div>
+      <div>
+        <h3>Ph.D., Building Engineering</h3>
+        <div class="org">Next-Generation Cities Institute, Concordia University · Montréal, Canada</div>
+        <ul>
+          <li>Lead a research workstream on <b>Quebec's winter electricity peak</b> and the demand-side programs that can reduce it, modelling residential demand from multi-year hourly utility data linked with weather, building and census data.</li>
+          <li>Build <b>PRISM change-point regression baselines</b> that separate base load from weather-driven heating load, and estimate heating sensitivity, change-point temperatures and winter peak contribution for each neighbourhood.</li>
+          <li>Isolate the drivers of energy use with <b>interpretable machine learning</b> (XGBoost with SHAP) and <b>Double Machine Learning</b>, controlling for confounding variables.</li>
+          <li>Assess how well Hydro-Québec's dynamic rates, automated demand response, retrofit and heat-pump programs (including LogisVert) and low-income assistance match local demand and household capacity, and identify <b>policy gaps and equity trade-offs</b>.</li>
+          <li>Build reproducible <b>Python pipelines</b> with automated data-quality checks, anomaly detection and chart and report generation; coordinate datasets, timelines and deliverables across interdisciplinary teams, and contribute to proposals, reports and presentations.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cv-row todo">
-      <div class="when">[years]</div>
-      <div><h3>[Degree, field]</h3><p>[University, city, country]</p></div>
+    <div class="cv-row">
+      <div class="when">09/2016 – 09/2019</div>
+      <div>
+        <h3>M.Sc., Mechanical Engineering</h3>
+        <div class="org">Iran University of Science and Technology · Tehran, Iran</div>
+        <ul>
+          <li>Modelled, simulated, <b>optimised</b> (including with CPLEX) and experimentally analysed thermal and integrated energy systems; developed methods to assess energy conversion and system performance.</li>
+          <li>Experimental flow-boiling heat transfer with high-speed imaging, and thermodynamic, exergoeconomic and environmental analysis of solar, geothermal and fuel-cell multi-generation systems.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cv-row todo">
-      <div class="when">[years]</div>
-      <div><h3>[Degree, field]</h3><p>[University, city, country]</p></div>
+    <div class="cv-row">
+      <div class="when">09/2010 – 06/2015</div>
+      <div>
+        <h3>B.Sc., Mechanical Engineering</h3>
+        <div class="org">University of Tabriz · Tabriz, Iran</div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Experience</h2>
-    <div class="cv-row todo">
-      <div class="when">[years]</div>
-      <div><h3>[Role]</h3><p>[Organisation] · [one line on what you did and the result]</p></div>
-    </div>
-    <div class="cv-row todo">
-      <div class="when">[years]</div>
-      <div><h3>[Role]</h3><p>[Organisation] · [one line]</p></div>
+    <h2>Selected projects</h2>
+    <ul class="projects">
+      <li><b>Drivers of electricity demand.</b> Fitted change-point models to winter meter data across Montréal, Québec City and Trois-Rivières; census variables explain up to 77% of the variation in base load, and older housing stock goes with steeper heating slopes and earlier heating onset, informing targeted efficiency and demand-response offers. <span class="src">Energy and Buildings, 2026</span></li>
+      <li><b>Winter peak and demand-side programs.</b> Scored each Montréal neighbourhood on peak relevance and capacity to participate in four utility programs, showing where program assumptions break down and recommending layered, equity-aware program portfolios. <span class="src">eSim 2026</span></li>
+      <li><b>Synthetic population pipeline.</b> A census-consistent Python tool that represents diverse households in urban building energy models, so scenarios reflect who uses energy and how. <span class="src">ACM BuildSys 2026</span></li>
+      <li><b>CityRetrofit: social-housing retrofits (OMHM, Montréal).</b> Compared retrofit options using utility bills, weather-normalized baselines, building archetypes, EnergyPlus/OpenStudio simulation under NECB and ASHRAE 90.1, and TOPSIS multi-criteria ranking by savings, cost and feasibility. <span class="src">EC3 2026</span></li>
+      <li><b>Home energy data system (personal).</b> Self-hosted monitoring and automation of household devices and loads with ESP32 and Zigbee sensors, ESPHome, MQTT, Docker and a Raspberry Pi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Energy & programs</h3><ul>
+        <li>Demand-side management & demand response</li><li>Dynamic pricing & load management</li>
+        <li>Peak demand & electrification</li><li>Retrofit measures & heat pumps</li>
+        <li>M&V baselines & savings estimation</li><li>NECB & ASHRAE 90.1</li></ul></div>
+      <div><h3>Data & modelling</h3><ul>
+        <li>Python, Excel</li><li>Change-point (PRISM) regression</li>
+        <li>Time-series analysis & clustering</li><li>XGBoost + SHAP, Double ML</li>
+        <li>Statistical & probabilistic modelling</li><li>Optimisation (CPLEX)</li></ul></div>
+      <div><h3>Simulation & tools</h3><ul>
+        <li>EnergyPlus, OpenStudio</li><li>eQUEST, TRNSYS</li><li>ANSYS Fluent</li>
+        <li>Git, Docker</li><li>MQTT, ESPHome, Zigbee</li></ul></div>
+      <div><h3>Communication</h3><ul>
+        <li>Technical reports & papers</li><li>Presentations to technical and non-technical audiences</li>
+        <li>Data visualisation</li><li>Policy & program recommendations</li></ul></div>
     </div>
   </section>
 
   <section>
-    <h2>Expertise</h2>
-    <div class="cv-row">
-      <div class="when">Methods</div>
-      <div><p>Urban building energy modelling · socio-demographic & census data integration · synthetic populations ·
-        interpretable ML (XGBoost, SHAP) · PRISM weather normalisation · thermodynamic & exergoeconomic analysis ·
-        multi-objective optimisation · experimental heat transfer</p></div>
-    </div>
-    <div class="cv-row">
-      <div class="when">Tools</div>
-      <div><p>Python (pandas, scikit-learn, XGBoost) · Flask · data pipelines & APIs · visualisation</p></div>
-    </div>
-  </section>
-
-  <section class="todo">
-    <h2>Awards, teaching & service</h2>
-    <div class="cv-row">
-      <div class="when">[year]</div>
-      <div><h3>[Award / course TA / reviewer for …]</h3></div>
-    </div>
+    <h2>Languages</h2>
+    <p>English: fluent · French: working proficiency · Persian: native</p>
   </section>
 
   <section>
@@ -108,10 +159,15 @@
 
 <script type="module">
   import { loadData, esc, authorsHTML, setUpdated, fmt } from '/assets/app.js';
+  // email assembled at runtime to keep it away from simple scrapers
+  const email = ['m.shamsaiee', 'gmail.com'].join('@');
+  document.querySelectorAll('.js-email').forEach(e => (e.textContent = email));
+  document.querySelectorAll('.js-email-link').forEach(a => (a.href = 'mailto:' + email));
+
   const d = await loadData();
   const s = d.summary;
   document.getElementById('pub-summary').textContent =
-    `${s.papers} publications · ${fmt(s.citations)} citations · h-index ${s.h_index} (OpenAlex, ${d.generated})`;
+    `${s.papers} publications indexed by OpenAlex · ${fmt(s.citations)} citations · h-index ${s.h_index}`;
   document.getElementById('pubs').innerHTML = d.papers.map(p =>
     `<li>${authorsHTML(p.authors, d.author.name, 10)} (${p.year}). ${esc(p.title)}.
       ${p.venue ? `<i>${esc(p.venue)}</i>.` : ''}
