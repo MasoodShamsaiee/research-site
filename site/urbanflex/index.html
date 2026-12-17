@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanFlex · who lives where, for urban energy models · Masood Shamsaiee</title>
+  <meta name="description" content="UrbanFlex builds a validated synthetic population of every household on the Island of Montréal from public Statistics Canada data, step by step, for urban building energy and demand-side management research.">
+  <meta property="og:title" content="UrbanFlex: a synthetic population of Montréal, step by step">
+  <meta property="og:description" content="910,145 synthetic households across 3,212 dissemination areas, built from public census data and checked against tables the model never saw.">
+  <link rel="canonical" href="https://masood.pishi.fyi/urbanflex/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/urbanflex/urbanflex.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/urbanflex/" aria-current="page">UrbanFlex</a><a href="/publications/">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="uf-hero">
+    <div class="eyebrow">Research software · Ph.D. project</div>
+    <h1>UrbanFlex</h1>
+    <p class="lead">Energy models of cities know a lot about buildings and very little about the people inside them.
+      UrbanFlex builds a <b>synthetic population</b>: a plausible household-by-household picture of who lives where,
+      from public census data, checked at every step. This page walks through one full run for the Island of Montréal.</p>
+    <div class="stats" id="hero-stats" style="margin-top:24px"></div>
+    <div class="uf-note">Everything below is <b>synthetic</b>: records represent plausible households, not identified
+      people, and the current run is an <b>alpha pilot</b>, not a final release. The page shows its weak spots as openly as its strengths.</div>
+    <nav class="steps-nav" aria-label="Steps">
+      <a href="#why"><b>1</b>Why</a><a href="#evidence"><b>2</b>Evidence</a><a href="#harmonize"><b>3</b>Harmonize</a>
+      <a href="#support"><b>4</b>Support</a><a href="#synthesize"><b>5</b>Synthesize</a><a href="#validate"><b>6</b>Validate</a>
+      <a href="#explore"><b>7</b>Explore</a><a href="#household"><b>8</b>A household</a><a href="#activity"><b>9</b>Activity</a>
+      <a href="#next"><b>10</b>Limits &amp; next</a>
+    </nav>
+  </section>
+
+  <!-- 1 -->
+  <section class="step" id="why">
+    <div class="step-head"><span class="step-num">1</span><h2>Why a synthetic population?</h2>
+      <div class="kicker">Buildings don't use energy. People do.</div></div>
+    <div class="step-body">
+      <p>Two identical apartments can have very different electricity demand depending on who lives there: a retired
+        couple at home all day, a family with young children, a student who is rarely in. Urban building energy models
+        and demand-side management studies need that diversity, but census data only publish it as separate
+        neighbourhood totals: so many renters, so many seniors, so many one-person households, never the combinations.</p>
+      <p>UrbanFlex reconstructs complete, linked households and persons for every dissemination area (DA, a
+        neighbourhood of roughly 400–700 people) so that their totals agree with the census, and records how well
+        they agree. Downstream, the same households get daily routines from time-use diaries and, eventually,
+        building energy simulations.</p>
+      <h3 style="font-size:1rem;margin:24px 0 4px">The pipeline</h3>
+      <p class="small muted" style="margin:0">Nine stages, each writing auditable outputs. Times are from the Montréal run below.</p>
+      <ol class="pipeline" id="pipeline"></ol>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="evidence">
+    <div class="step-head"><span class="step-num">2</span><h2>Start from public evidence</h2>
+      <div class="kicker">Three Statistics Canada sources, all freely downloadable.</div></div>
+    <div class="step-body">
+      <div class="sources">
+        <div class="source"><div class="role">Targets: where</div><h3>2021 Census Profile</h3>
+          <p>Counts by DA for 15 household and person attributes: what each neighbourhood must add up to. <span data-k="counts.das"></span> DAs on the island.</p></div>
+        <div class="source"><div class="role">Donors: who</div><h3>2021 Census hierarchical microdata (PUMF)</h3>
+          <p>Anonymised complete households with all their members. <span data-k="counts.donor_households_eligible"></span> eligible households
+            (<span data-k="counts.donor_persons"></span> people) serve as templates. They carry no DA, so they must be placed.</p></div>
+        <div class="source"><div class="role">Routines: when</div><h3>2022 Time Use Survey</h3>
+          <p>24-hour diaries of what people did and where. Used later, in the Activity step, to give households daily routines.</p></div>
+      </div>
+      <p style="margin-top:16px">Scope: <span data-k="population_run.scope"></span>. Restricted or licensed microdata are never needed,
+        which is what makes a public, reproducible workflow possible.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="harmonize">
+    <div class="step-head"><span class="step-num">3</span><h2>Harmonize the categories</h2>
+      <div class="kicker">Make the census tables and the microdata speak the same language.</div></div>
+    <div class="step-body">
+      <p>The Census Profile and the microdata code the same concepts differently (age bands, building periods,
+        commute modes, which universe each table counts). UrbanFlex maps both onto one shared set of attributes and
+        records the universe behind every target, so a "15–24 year-olds in the labour force" count is only ever
+        compared with people who could be in it.</p>
+      <div class="attr-groups" id="attr-groups"></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="support">
+    <div class="step-head"><span class="step-num">4</span><h2>Check the donors can cover every target</h2>
+      <div class="kicker">If the census says a DA has a kind of household, a donor like it must exist.</div></div>
+    <div class="step-body">
+      <p>Before fitting anything, UrbanFlex checks <b>support</b>: for each attribute category with a positive target, are
+        there donor households to draw on? A category with no donors cannot be matched, however long the solver runs.</p>
+      <div class="figs">
+        <div class="chart-card"><h3>Support by attribute</h3><div class="sub">Categories with donors, out of all targeted categories</div><div id="support-list"></div></div>
+        <div class="chart-card"><h3>The donor pool</h3><div class="sub">How much of the microdata the result actually leans on</div>
+          <div class="stats" id="donor-stats" style="margin-top:8px"></div>
+          <p class="small muted" style="margin-top:12px">"Effective donors" (inverse Herfindahl index) counts how many equally used donors would give the
+            same concentration. Higher is more diverse: no single template dominates the island.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="synthesize">
+    <div class="step-head"><span class="step-num">5</span><h2>Synthesize households for every DA</h2>
+      <div class="kicker">Weight the donors to fit each neighbourhood, then make them whole.</div></div>
+    <div class="step-body">
+      <p><b>Fit.</b> For each DA, donor households are re-weighted with iterative proportional updating (IPU), adjusting
+        household- and person-level targets together until every category is within <span data-k="population_run.tolerance" data-fmt="pct"></span>
+        (up to <span data-k="population_run.max_iterations"></span> iterations).</p>
+      <p><b>Make it whole.</b> Weights are fractional, households are not. An integer step picks whole donor households
+        so that DA household and person totals are preserved exactly, then a small optimisation (MILP) repair
+        reduces the worst remaining errors.</p>
+      <div class="stats" id="synth-stats" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" id="validate">
+    <div class="step-head"><span class="step-num">6</span><h2>Validate, twice</h2>
+      <div class="kicker">Against the targets it was fitted to, and against tables it never saw.</div></div>
+    <div class="step-body">
+      <p><b>Fit to targets.</b> For each attribute, how far the synthetic shares are from the census shares, averaged over all DAs.
+        Low numbers here are expected: these are the numbers the solver aimed at.</p>
+      <div class="figs">
+        <div class="chart-card"><h3>Error against fitted targets</h3><div class="sub">Mean root-mean-square error per DA, percentage points</div><div id="marginal-list"></div>
+          <details class="table-view"><summary>Show as table</summary><div class="table-scroll"><table class="metrics" id="marginal-table"></table></div></details></div>
+        <div class="chart-card"><h3>Withheld census tables</h3><div class="sub">Median total-variation distance per area (0 = identical, 1 = disjoint)</div><div id="structural-list"></div>
+          <details class="table-view"><summary>Show as table</summary><div class="table-scroll"><table class="metrics" id="structural-table"></table></div></details></div>
+      </div>
+      <p style="margin-top:20px"><b>Held-out check.</b> The stronger test uses <b>joint</b> census tables (household size × type, age × labour force,
+        commute mode × duration…) that were <i>withheld from fitting</i>. The model only ever saw each attribute on its own, so matching
+        their combinations shows it reproduces realistic structure, not just totals.</p>
+      <h3 style="font-size:1rem;margin:28px 0 4px">Release status of every DA</h3>
+      <p class="small muted" style="margin:0">Each DA is graded by a fixed policy: pass if every category is within
+        <span data-k="validation.quality.thresholds.fit_pass_max_error" data-fmt="pct"></span>, warning up to
+        <span data-k="validation.quality.thresholds.fit_warning_max_error" data-fmt="pct"></span>, otherwise a fit failure;
+        an integrity failure means totals or linkage did not hold.</p>
+      <div class="segbar" id="status-bar" role="img"></div>
+      <div class="legend-list" id="status-legend"></div>
+      <p class="small" style="margin-top:10px"><a href="#explore" id="show-quality">See where they are on the map ↓</a></p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" id="explore">
+    <div class="step-head"><span class="step-num">7</span><h2>Explore the synthetic island</h2>
+      <div class="kicker">One dot per dissemination area. Hover for numbers, click for details.</div></div>
+    <div class="step-body" style="max-width:none">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <label>Show <select id="layer">
+            <option value="renters">Renter households</option>
+            <option value="old">Built 1960 or before</option>
+            <option value="alone">One-person households</option>
+            <option value="lowinc">Low-income households</option>
+            <option value="apt">Apartments</option>
+            <option value="need">In core housing need</option>
+            <option value="size">Average household size</option>
+            <option value="status">Release status</option>
+          </select></label>
+          <span id="layer-note"></span>
+        </div>
+        <div id="map" role="application" aria-label="Map of Montréal dissemination areas"></div>
+        <div class="map-legend" id="map-legend"></div>
+        <div class="da-panel" id="da-panel"><span class="muted">Click a dot to see that DA.</span></div>
+      </div>
+      <p class="small muted" style="margin-top:8px">Shares are of synthetic households in each DA. Dots sit at DA centroids; map data © OpenStreetMap contributors, tiles by OpenFreeMap.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step" id="household">
+    <div class="step-head"><span class="step-num">8</span><h2>Meet a synthetic household</h2>
+      <div class="kicker">One of <span data-k="counts.households"></span>, drawn at random from DAs that passed.</div></div>
+    <div class="step-body">
+      <div class="hh-card" id="hh-card"></div>
+      <button class="more" id="hh-next">Show another household</button>
+      <p class="small muted" style="margin-top:12px">Each synthetic household is a complete microdata household placed in a DA by the fit.
+        It is not a real family at a real address.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="step" id="activity">
+    <div class="step-head"><span class="step-num">9</span><h2>Give households a day <span class="tag" style="vertical-align:4px">experimental</span></h2>
+      <div class="kicker">From who lives where, to when they are home.</div></div>
+    <div class="step-body" id="activity-body">
+      <p>The Activity component matches each synthetic adult to similar respondents of the 2022 Time Use Survey and
+        builds presence and activity profiles: who is home, awake, cooking, at what time of day, for weekdays and
+        weekends. Those profiles become occupancy schedules for building energy models.</p>
+      <p class="muted" id="activity-status">Results from the Activity run will appear here.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="step" id="next">
+    <div class="step-head"><span class="step-num">10</span><h2>Limits &amp; what's next</h2>
+      <div class="kicker">What this run can and cannot be used for.</div></div>
+    <div class="step-body">
+      <ul class="boundaries">
+        <li>Synthetic records represent plausible populations, not identified people.</li>
+        <li>This is an alpha pilot for the Island of Montréal, not a Quebec-wide or publication-ready release; DAs that fail the policy are flagged, not hidden.</li>
+        <li>Heating systems are not yet assigned; demand-side indicators in the release are scenario-enabling proxies, not predictions of adoption or behaviour, and are marked not for targeting.</li>
+        <li>Activity profiles represent diary-informed presence and its uncertainty, not measured building use.</li>
+      </ul>
+      <p style="margin-top:16px"><b>Next:</b> bring the DAs that fail the fit policy into tolerance, test the fit-versus-diversity trade-off of
+        the integer step, add a defensible heating source, and connect the profiles to building energy simulation (CERC HUB and EnergyPlus).</p>
+      <div class="links">
+        <a class="chip" href="https://ngci.encs.concordia.ca/gitea/m_shamsaiee/urbanflex" rel="noopener">Source code (Apache-2.0) ↗</a>
+        <a class="chip" href="/paper/?id=W7165109449">BuildSys 2026 paper</a>
+        <a class="chip" href="/cv/">About the author</a>
+      </div>
+      <p class="attribution" style="margin-top:28px" id="run-meta"></p>
+      <p class="attribution">Adapted from Statistics Canada, 2021 Census of Population (Census Profile; Hierarchical Public Use Microdata File)
+        and 2022 Time Use Survey Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span>UrbanFlex · Next-Generation Cities Institute, Concordia University</span>
+</div></footer>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="/urbanflex/app.js"></script>
+</body>
+</html>

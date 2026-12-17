@@ -123,10 +123,13 @@ export function columnChart(container, opts) {
   container.appendChild(d);
 }
 
-/** Ranked list with thin proportional bars. rows: [{name, n}] - names must already be HTML-escaped. */
-export function rankedList(container, rows) {
-  const max = Math.max(1, ...rows.map(r => r.n));
+/**
+ * Ranked list with thin proportional bars. rows: [{name, n, label?}] - names must already be HTML-escaped.
+ * `label` (optional) is shown instead of n, e.g. a formatted value with units.
+ */
+export function rankedList(container, rows, { max: fixedMax } = {}) {
+  const max = fixedMax ?? Math.max(1e-9, ...rows.map(r => r.n));
   container.innerHTML = `<ol class="ranked">${rows.map(r => `<li>
-      <span class="name" title="${r.name}">${r.name}</span><span class="n">${r.n}</span>
-      <span class="bar" style="width:${(r.n / max) * 100}%"></span></li>`).join('')}</ol>`;
+      <span class="name" title="${r.name}">${r.name}</span><span class="n">${r.label ?? r.n}</span>
+      <span class="bar" style="width:${Math.max(0, (r.n / max) * 100)}%"></span></li>`).join('')}</ol>`;
 }
