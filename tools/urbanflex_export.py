@@ -9,7 +9,7 @@ Never copies the manifest verbatim (it holds local paths) or the household/perso
 
 Usage:
   python tools/urbanflex_export.py --pop-run <population run dir> --registry <ct registry csv>
-         [--activity-run <activity run dir>] [--sample 240]
+         [--activity-run <activity run dir>] [--shapes <DA boundaries geojson>] [--sample 240]
 """
 
 from __future__ import annotations
@@ -203,29 +203,100 @@ def export_population(run: Path, registry: Path, n_sample: int) -> None:
     return overview
 
 
+def clock(interval_index: int, step_minutes: int) -> int:
+    """Activity intervals start at 04:00 (TUS diary day). Return minutes after midnight."""
+    return (interval_index * step_minutes + 240) % 1440
+
+
 def export_activity(run: Path, overview: dict) -> None:
     rd = run / "release_data"
     m = json.loads((run / "activity_run_manifest.json").read_text("utf-8"))
-    curve = pd.read_csv(rd / "population_home_curve.csv")
-    unc = pd.read_csv(rd / "population_home_curve_uncertainty.csv") if (rd / "population_home_curve_uncertainty.csv").exists() else None
-    arche = pd.read_csv(rd / "occupant_archetype_registry.csv")
-    sched = pd.read_parquet(rd / "occupant_archetype_schedules.parquet")
+    v = json.loads((rd / "activity_validation_summary.json").read_text("utf-8"))
+    ov_arch = json.loads((rd / "occupant_archetype_validation.json").read_text("utf-8"))
+    tus = json.loads((rd / "tus_official_table_reproduction_summary.json").read_text("utf-8"))
+    days = ["weekday", "saturday", "sunday"]
+
+    # island-wide share of residents at home (15-min), averaged over assignment draws
+    c = pd.read_csv(rd / "population_home_curve.csv")
+    cols = ["total_household_occupancy_fraction_lower", "total_household_occupancy_fraction_central",
+            "total_household_occupancy_fraction_upper", "home_share_of_scheduled_adults"]
+    cg = c.groupby(["day_type", "minute_from_0400"])[cols].mean().reset_index()
+    curve = {d: [[(int(r.minute_from_0400) + 240) % 1440, r4(r[cols[0]]), r4(r[cols[1]]), r4(r[cols[2]]), r4(r[cols[3]])]
+                 for _, r in cg[cg.day_type == d].sort_values("minute_from_0400").iterrows()] for d in days}
+
+    # 18 occupant archetypes: hourly mean presence per day type
+    reg = pd.read_csv(rd / "occupant_archetype_registry.csv").sort_values("households", ascending=False)
+    sch = pd.read_parquet(rd / "occupant_archetype_schedules.parquet")
+    archetypes = []
+    for a in reg.itertuples():
+        sa = sch[sch.occupant_archetype_id == a.occupant_archetype_id]
+        archetypes.append({
+            "id": a.occupant_archetype_id, "stratum": a.composition_stratum, "label": a.temporal_label,
+            "households": int(a.households), "share": r4(a.household_share),
+            "weekday_daytime": r4(a.weekday_daytime_home_share), "weekday_daily": r4(a.weekday_daily_home_share),
+            "weekend_daily": r4(a.weekend_daily_home_share),
+            "curves": {d: [r4(x) for x in sa[sa.day_type == d].sort_values("interval_index").occupancy_fraction_mean]
+                       for d in days},
+        })
+
+    # per-DA hourly expected share of residents at home (integer percent), for the map time slider
+    gp = pd.read_parquet(rd / "geography_occupancy_profiles.parquet",
+                         columns=["geography_level", "geography_id", "day_type", "interval_index", "occupancy_fraction_mean"])
+    gp = gp[gp.geography_level == "DA"]
+    gp["hour"] = gp.interval_index.map(lambda i: clock(int(i), 60) // 60)
+    da_home = {"hours": list(range(24)), "da": sorted(gp.geography_id.astype(str).unique().tolist())}
+    for d in days:
+        piv = gp[gp.day_type == d].pivot(index="geography_id", columns="hour", values="occupancy_fraction_mean")
+        piv.index = piv.index.astype(str)
+        piv = piv.reindex(da_home["da"])
+        da_home[d] = [[None if pd.isna(x) else int(round(x * 100)) for x in row] for row in piv[list(range(24))].values]
+    write("da_home.json", da_home)
+
+    checks = v.get("checks", {})
     activity = {
         "run": {
-            "id": m["run_id"], "started": m["started_at_utc"][:10],
-            "status": m.get("status"), "quality_status": m.get("quality_status"),
+            "id": m["run_id"], "started": m["started_at_utc"][:10], "quality_status": m.get("quality_status"),
             "release_status": m.get("release_status"), "tus_vintage": m.get("tus_vintage"),
-            "matching_method": m.get("matching_method"),
-            "stages": [{"id": k, "seconds": round(v, 1)} for k, v in (m.get("stage_runtime_seconds") or {}).items()],
-            "scientific_boundaries": m.get("scientific_boundaries"),
+            "matching_method": m.get("matching_method"), "scientific_boundaries": m.get("scientific_boundaries"),
         },
-        "home_curve": {"columns": list(curve.columns), "rows": curve.round(4).values.tolist()},
-        "home_curve_uncertainty": None if unc is None else {"columns": list(unc.columns), "rows": unc.round(4).values.tolist()},
-        "archetypes": {"columns": list(arche.columns), "rows": arche.round(4).astype(object).where(arche.notna(), None).values.tolist()},
-        "archetype_schedules": {"columns": list(sched.columns), "rows": sched.round(4).astype(object).where(sched.notna(), None).values.tolist()},
+        "matching": {
+            "adults": v["unique_synthetic_persons"], "person_days": v["assigned_person_days"],
+            "diaries": v["unique_donor_diaries_used"], "children_or_unknown": v["ineligible_children_or_unknown_age"],
+            "max_single_diary_share": r4(v["maximum_single_donor_share"]),
+            "canada_fallback_share": r4(v["canada_fallback_share"]),
+            "min_candidate_donors": v.get("minimum_candidate_donors"),
+            "failed_checks": [k for k, ok in checks.items() if not ok],
+            "passed_checks": [k for k, ok in checks.items() if ok],
+        },
+        "archetype_validation": {
+            "archetypes": ov_arch["archetypes"], "variance_explained": r4(ov_arch["weighted_variance_explained"]),
+            "seed_stability_ari": r4(ov_arch["minimum_seed_stability_ari_observed"]),
+            "all_checks_passed": all(ov_arch["checks"].values()),
+        },
+        "tus_reproduction": {k: tus[k] for k in ("reference_table", "geography", "comparisons", "within_published_rounding",
+                                                    "within_official_95_interval", "official_interval_comparisons")},
+        "home_curve": {"columns": ["minute", "lower", "central", "upper", "adults"], "days": curve},
+        "archetypes": archetypes,
     }
     write("activity.json", activity)
-    overview["activity_run"] = activity["run"]
+    overview["activity_run"] = activity["run"]["id"]
+
+
+def export_shapes(geojson_path: Path, da_ids: set[str]) -> None:
+    """DA multipolygons, coordinates rounded to ~1 m, DA id only."""
+    g = json.loads(geojson_path.read_text("utf-8"))
+
+    def rnd(c):
+        return [rnd(x) for x in c] if isinstance(c[0], list) else [round(c[0], 5), round(c[1], 5)]
+
+    feats = [{"type": "Feature", "properties": {"da": str(f["properties"]["DA"])},
+              "geometry": {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}}
+             for f in g["features"] if str(f["properties"]["DA"]) in da_ids]
+    write("da_shapes.geojson", {"type": "FeatureCollection", "features": feats})
+
+
+def r4(x):
+    return r(x, 4)
 
 
 if __name__ == "__main__":
@@ -233,6 +304,7 @@ if __name__ == "__main__":
     ap.add_argument("--pop-run", type=Path, required=True)
     ap.add_argument("--registry", type=Path, required=True)
     ap.add_argument("--activity-run", type=Path)
+    ap.add_argument("--shapes", type=Path, help="DA boundaries GeoJSON (montreal_island_da_boundaries.geojson)")
     ap.add_argument("--sample", type=int, default=240)
     a = ap.parse_args()
     print("Population run:", a.pop_run.name)
@@ -240,4 +312,7 @@ if __name__ == "__main__":
     if a.activity_run:
         print("Activity run:", a.activity_run.name)
         export_activity(a.activity_run, ov)
+    if a.shapes:
+        ids = {row[0] for row in json.loads((OUT / "das.json").read_text("utf-8"))["rows"]}
+        export_shapes(a.shapes, ids)
     write("overview.json", ov)

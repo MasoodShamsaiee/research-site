@@ -51,7 +51,7 @@
         they agree. Downstream, the same households get daily routines from time-use diaries and, eventually,
         building energy simulations.</p>
       <h3 style="font-size:1rem;margin:24px 0 4px">The pipeline</h3>
-      <p class="small muted" style="margin:0">Nine stages, each writing auditable outputs. Times are from the Montréal run below.</p>
+      <p class="small muted" style="margin:0">Nine stages, each writing auditable outputs. Click a stage to jump to it.</p>
       <ol class="pipeline" id="pipeline"></ol>
     </div>
   </section>
@@ -136,21 +136,13 @@
       <p style="margin-top:20px"><b>Held-out check.</b> The stronger test uses <b>joint</b> census tables (household size × type, age × labour force,
         commute mode × duration…) that were <i>withheld from fitting</i>. The model only ever saw each attribute on its own, so matching
         their combinations shows it reproduces realistic structure, not just totals.</p>
-      <h3 style="font-size:1rem;margin:28px 0 4px">Release status of every DA</h3>
-      <p class="small muted" style="margin:0">Each DA is graded by a fixed policy: pass if every category is within
-        <span data-k="validation.quality.thresholds.fit_pass_max_error" data-fmt="pct"></span>, warning up to
-        <span data-k="validation.quality.thresholds.fit_warning_max_error" data-fmt="pct"></span>, otherwise a fit failure;
-        an integrity failure means totals or linkage did not hold.</p>
-      <div class="segbar" id="status-bar" role="img"></div>
-      <div class="legend-list" id="status-legend"></div>
-      <p class="small" style="margin-top:10px"><a href="#explore" id="show-quality">See where they are on the map ↓</a></p>
     </div>
   </section>
 
   <!-- 7 -->
   <section class="step" id="explore">
     <div class="step-head"><span class="step-num">7</span><h2>Explore the synthetic island</h2>
-      <div class="kicker">One dot per dissemination area. Hover for numbers, click for details.</div></div>
+      <div class="kicker">Every dissemination area, coloured by its synthetic households. Hover for numbers, click for details.</div></div>
     <div class="step-body" style="max-width:none">
       <div class="map-card">
         <div class="map-toolbar">
@@ -162,15 +154,20 @@
             <option value="apt">Apartments</option>
             <option value="need">In core housing need</option>
             <option value="size">Average household size</option>
-            <option value="status">Release status</option>
+            <option value="home">At home, by hour (Activity)</option>
           </select></label>
-          <span id="layer-note"></span>
+          <span class="time-controls" id="time-controls" hidden>
+            <select id="day" aria-label="Day type"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+            <input type="range" id="hour" min="0" max="23" step="1" value="13" aria-label="Hour of day">
+            <b id="hour-label">13:00</b>
+            <button type="button" class="play" id="play" aria-label="Play through the day">▶ Play</button>
+          </span>
         </div>
         <div id="map" role="application" aria-label="Map of Montréal dissemination areas"></div>
         <div class="map-legend" id="map-legend"></div>
-        <div class="da-panel" id="da-panel"><span class="muted">Click a dot to see that DA.</span></div>
+        <div class="da-panel" id="da-panel"><span class="muted">Click an area to see that DA.</span></div>
       </div>
-      <p class="small muted" style="margin-top:8px">Shares are of synthetic households in each DA. Dots sit at DA centroids; map data © OpenStreetMap contributors, tiles by OpenFreeMap.</p>
+      <p class="small muted" style="margin-top:8px">Shares are of synthetic households in each DA; "at home" is the expected share of residents at home from the Activity step. DA boundaries: Statistics Canada 2021; basemap © OpenStreetMap contributors, tiles by OpenFreeMap.</p>
     </div>
   </section>
 
@@ -194,7 +191,22 @@
       <p>The Activity component matches each synthetic adult to similar respondents of the 2022 Time Use Survey and
         builds presence and activity profiles: who is home, awake, cooking, at what time of day, for weekdays and
         weekends. Those profiles become occupancy schedules for building energy models.</p>
-      <p class="muted" id="activity-status">Results from the Activity run will appear here.</p>
+      <div class="stats" id="act-stats" style="margin-top:16px"></div>
+      <div class="chart-card" style="margin-top:16px">
+        <h3>Who is home, through the day</h3>
+        <div class="sub">Expected share of the island's residents at home (or on their property), Montréal synthetic population</div>
+        <div class="seg-toggle" id="curve-day" role="tablist">
+          <button data-day="weekday" class="on">Weekday</button><button data-day="saturday">Saturday</button><button data-day="sunday">Sunday</button>
+        </div>
+        <div id="home-curve"></div>
+        <p class="small muted" style="margin:6px 0 0">The band spans the low and high assumptions for children under 15, who are not in the survey.</p>
+      </div>
+      <h3 style="font-size:1rem;margin:32px 0 4px">18 household routines</h3>
+      <p class="small muted" style="margin:0 0 12px">Households cluster into occupant archetypes by when they are home. Each panel: expected share of the household at home,
+        <span class="key-line"></span> weekday and <span class="key-line dashed"></span> Sunday, 04:00 to 04:00. Sorted by number of households.</p>
+      <div class="arch-grid" id="arch-grid"></div>
+      <p style="margin-top:20px"><b>How sure are we?</b> <span id="act-checks"></span></p>
+      <p class="small" style="margin-top:4px"><a href="#explore" id="show-home">Watch the island through a day on the map ↑</a></p>
     </div>
   </section>
 
@@ -207,7 +219,7 @@
         <li>Synthetic records represent plausible populations, not identified people.</li>
         <li>This is an alpha pilot for the Island of Montréal, not a Quebec-wide or publication-ready release; DAs that fail the policy are flagged, not hidden.</li>
         <li>Heating systems are not yet assigned; demand-side indicators in the release are scenario-enabling proxies, not predictions of adoption or behaviour, and are marked not for targeting.</li>
-        <li>Activity profiles represent diary-informed presence and its uncertainty, not measured building use.</li>
+        <li>Activity profiles represent diary-informed presence and its uncertainty, not measured building use. The survey cannot locate respondents in Montréal or a DA, "home" includes the home's property, and children's presence is an assumption with bounds. The Activity run is diagnostic: one survey diary is reused more than the 1% limit allows.</li>
       </ul>
       <p style="margin-top:16px"><b>Next:</b> bring the DAs that fail the fit policy into tolerance, test the fit-versus-diversity trade-off of
         the integer step, add a defensible heating source, and connect the profiles to building energy simulation (CERC HUB and EnergyPlus).</p>
