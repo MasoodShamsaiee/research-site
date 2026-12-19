@@ -68,10 +68,10 @@
     <p class="print-only"><span class="js-email"></span> · masood.pishi.fyi · github.com/MasoodShamsaiee · linkedin.com/in/masoodshamsaiee</p>
     <div class="links no-print">
       <a class="chip js-email-link" href="/cv/">Email</a>
-      <a class="chip" href="https://scholar.google.com/citations?hl=en&amp;user=7BeRoW4AAAAJ" rel="noopener">Google Scholar</a>
-      <a class="chip" href="https://orcid.org/0000-0001-8424-3760" rel="noopener">ORCID</a>
-      <a class="chip" href="https://github.com/MasoodShamsaiee" rel="noopener">GitHub</a>
-      <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" rel="noopener">LinkedIn</a>
+      <a class="chip" href="https://scholar.google.com/citations?hl=en&amp;user=7BeRoW4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="chip" href="https://orcid.org/0000-0001-8424-3760" target="_blank" rel="noopener">ORCID</a>
+      <a class="chip" href="https://github.com/MasoodShamsaiee" target="_blank" rel="noopener">GitHub</a>
+      <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" target="_blank" rel="noopener">LinkedIn</a>
       <button class="chip" onclick="print()" style="cursor:pointer;font:inherit">Save as PDF</button>
     </div>
   </section>
@@ -184,7 +184,7 @@
   document.getElementById('pubs').innerHTML = d.papers.map(p =>
     `<li>${authorsHTML(p.authors, d.author.name, 10)} (${p.year}). ${esc(p.title)}.
       ${p.venue ? `<i>${esc(p.venue)}</i>.` : ''}
-      ${p.doi ? `<a href="${esc(p.doi)}">${esc(p.doi.replace('https://doi.org/', 'doi:'))}</a>` : ''}</li>`).join('');
+      ${p.doi ? `<a href="${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.doi.replace('https://doi.org/', 'doi:'))}</a>` : ''}</li>`).join('');
   setUpdated(d);
 </script>
 </body>

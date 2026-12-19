@@ -58,8 +58,8 @@
         <div class="meta">${authorsHTML(p.authors, d.author.name, 20)}</div>
         <div class="meta"><span class="tag">${esc(typeLabel(p.type))}</span>${p.year}${venue}</div>
         <div class="links">
-          ${p.doi ? `<a class="chip" href="${esc(p.doi)}" rel="noopener">Read the paper ↗</a>` : ''}
-          <a class="chip" href="https://openalex.org/${p.id}" rel="noopener">OpenAlex ↗</a>
+          ${p.doi ? `<a class="chip" href="${esc(p.doi)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}
+          <a class="chip" href="https://openalex.org/${p.id}" target="_blank" rel="noopener">OpenAlex ↗</a>
         </div>
       </div>
       <section style="margin-top:32px">

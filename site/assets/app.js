@@ -43,7 +43,7 @@ export function formatDate(iso) {
 /** One publication row (used on home + publications pages). */
 export function pubItem(p, me) {
   const venue = p.venue ? ` · <i>${esc(p.venue)}</i>` : '';
-  const doi = p.doi ? ` · <a href="${esc(p.doi)}" rel="noopener">DOI</a>` : '';
+  const doi = p.doi ? ` · <a href="${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : '';
   const count = p.citations
     ? `<a class="count" href="${paperUrl(p.id)}"><strong>${fmt(p.citations)}</strong> citations</a>`
     : `<span class="count"><strong>–</strong> new</span>`;
@@ -65,7 +65,7 @@ export function citerItem(c, { me, papersById, showCites = false, kind } = {}) {
     ? `<div class="m">→ cites <a href="${paperUrl(Object.keys(c.cites)[0])}">${esc(truncate(papersById[Object.keys(c.cites)[0]]?.title, 90))}</a>${Object.keys(c.cites).length > 1 ? ` and ${Object.keys(c.cites).length - 1} more` : ''}</div>`
     : '';
   return `<li class="citer">
-    <div class="t"><a href="${esc(workLink(c))}" rel="noopener">${esc(c.title)}</a>${k}</div>
+    <div class="t"><a href="${esc(workLink(c))}" target="_blank" rel="noopener">${esc(c.title)}</a>${k}</div>
     <div class="m">${authors}${where ? ' · ' + where : ''}</div>
     ${inst}${cites}
   </li>`;
