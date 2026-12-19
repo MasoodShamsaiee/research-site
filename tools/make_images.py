@@ -3,10 +3,13 @@
     .venv/Scripts/python.exe tools/make_images.py [--chrome PATH]
 
 Reads site/urbanflex/data and site/assets/favicon.svg; writes
-site/assets/og-home.png, og-urbanflex.png, apple-touch-icon.png and site/favicon.ico.
+site/assets/og-home.png, og-urbanflex.png, apple-touch-icon.png, site/favicon.ico
+and private/brand/linkedin-banner.png.
 """
 import argparse, json, math, struct, subprocess, tempfile
 from pathlib import Path
+
+import lit_windows
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -73,10 +76,10 @@ def main():
     svg = map_svg(640)
     place = "<style>.map{right:36px;top:64px}</style>"
 
-    shoot(chrome, page(f"""{place}{svg}<div class="t">{badge}
-<h1 style="font-size:76px;margin-top:40px">Masood<br>Shamsaiee</h1>
-<p style="font-size:33px;margin-top:24px;width:560px">Who uses energy in cities, how,<br>and what it means for policy</p>
-<div class="foot">masood.pishi.fyi</div></div>"""), SITE / "assets/og-home.png", 1200, 630)
+    shoot(chrome, lit_windows.preview(), SITE / "assets/og-home.png", 1200, 630)
+    banner = ROOT / "private/brand/linkedin-banner.png"  # uploaded by hand, not part of the site
+    banner.parent.mkdir(parents=True, exist_ok=True)
+    shoot(chrome, lit_windows.banner(), banner, 1584, 396)
 
     shoot(chrome, page(f"""{place}{svg}<div class="t">{badge}
 <h1 style="font-size:84px;margin-top:40px">UrbanFlex</h1>
