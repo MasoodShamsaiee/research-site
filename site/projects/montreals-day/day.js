@@ -11,8 +11,11 @@ const plain = l => /home-heavy$/.test(l) ? 'Mostly at home' : /^weekday daytime/
   : /^weekend home/.test(l) ? 'Home more on weekends' : 'In and out';
 const DAYS = [['weekday', 'Weekday'], ['saturday', 'Saturday'], ['sunday', 'Sunday']];
 
-// curves start at 4 a.m.
-const clock = i => (i + 4) % 24;
+// The survey day runs from 4 a.m. to 4 a.m. Here it is shown from midnight to midnight:
+// position 0 to 24 is the hour, and 24 is midnight again.
+const fromMidnight = v => [...v.slice(20), ...v.slice(0, 20), v[20]];
+for (const r of act.archetypes) for (const k in r.curves) r.curves[k] = fromMidnight(r.curves[k]);
+const clock = i => i % 24;
 const hour = i => { const h = clock(i); return h === 0 ? 'midnight' : h === 12 ? 'noon' : `${h % 12} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
 const pct = v => `${Math.round(v * 100)}%`;
 const fmt = n => n.toLocaleString('en-US');
@@ -30,7 +33,7 @@ const groups = GROUPS.map(([key, name]) => {
 const all = groups.flatMap(g => g.list);
 const average = (d, i) => all.reduce((a, r) => a + r.households * r.curves[d][i], 0) / total;
 
-let day = 'weekday', at = 9, picked = null, timer = null;
+let day = 'weekday', at = 13, picked = null, timer = null;
 
 root.innerHTML = `
   <div class="dy-top">
@@ -40,9 +43,9 @@ root.innerHTML = `
   <p class="dy-say" id="dy-say"></p>
   <div class="dy-controls">
     <button type="button" class="chip dy-play" id="dy-play">▶ Play the day</button>
-    <input type="range" id="dy-range" min="0" max="23" step="1" aria-label="Hour of the day">
+    <input type="range" id="dy-range" min="0" max="24" step="1" aria-label="Hour of the day">
   </div>
-  <div class="dy-ends"><span>4 a.m.</span><span>3 a.m.</span></div>
+  <div class="dy-ends"><span>midnight</span><span>midnight</span></div>
   <div class="dy-sky" id="dy-sky">${groups.map(g => `<div class="dy-group"><div class="dy-row">${g.list.map(r => {
     const n = Math.round(r.households / 1000), cols = Math.max(3, Math.round(Math.sqrt(n * .5)));
     return `<button type="button" class="dy-b" data-id="${r.id}"><span class="dy-w" style="--c:${cols}">${n % cols ? `<i style="grid-column-start:${cols - n % cols + 1}"></i>` : '<i></i>'}${'<i></i>'.repeat(n - 1)}</span><span class="dy-p"></span></button>`;
@@ -62,9 +65,9 @@ const buildings = [...root.querySelectorAll('.dy-b')].map(el => {
 });
 
 // sky colours by hour, for mood only
-const SKY = [[4, 14, 24, 48], [6, 38, 48, 86], [8, 232, 176, 142], [10, 168, 205, 232], [15, 160, 198, 228], [17, 214, 140, 116], [19, 48, 46, 88], [21, 16, 26, 52], [28, 12, 20, 42]];
+const SKY = [[0, 12, 20, 42], [4, 14, 24, 48], [6, 38, 48, 86], [8, 232, 176, 142], [10, 168, 205, 232], [15, 160, 198, 228], [17, 214, 140, 116], [19, 48, 46, 88], [21, 16, 26, 52], [24, 12, 20, 42]];
 function sky(i) {
-  const h = i + 4, k = SKY.findIndex(s => s[0] >= h), b = SKY[Math.max(k, 0)], a = SKY[Math.max(k - 1, 0)];
+  const h = i, k = SKY.findIndex(s => s[0] >= h), b = SKY[Math.max(k, 0)], a = SKY[Math.max(k - 1, 0)];
   const f = b[0] === a[0] ? 0 : (h - a[0]) / (b[0] - a[0]);
   return `rgb(${[1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * f)).join(',')})`;
 }
@@ -95,9 +98,9 @@ function draw() {
 function stop() { clearInterval(timer); timer = null; $('dy-play').textContent = '▶ Play the day'; }
 $('dy-play').onclick = () => {
   if (timer) return stop();
-  if (at === 23) at = 0;
+  if (at === 24) at = 0;
   $('dy-play').textContent = '❚❚ Pause'; draw();
-  timer = setInterval(() => { if (at >= 23) return stop(); at++; draw(); }, 1000);
+  timer = setInterval(() => { if (at >= 24) return stop(); at++; draw(); }, 1000);
 };
 $('dy-range').oninput = e => { stop(); at = +e.target.value; draw(); };
 root.querySelectorAll('[data-day]').forEach(b => { b.onclick = () => { day = b.dataset.day; draw(); }; });
@@ -107,13 +110,13 @@ const box = $('dy-lines');
 const HT = 260, M = { t: 24, r: 8, b: 26, l: 42 };
 function lines() {
   const W = Math.max(280, box.clientWidth), iw = W - M.l - M.r, ih = HT - M.t - M.b;
-  const X = i => M.l + i / 23 * iw, Y = v => M.t + (1 - v) * ih;
+  const X = i => M.l + i / 24 * iw, Y = v => M.t + (1 - v) * ih;
   const path = vals => vals.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
-  const avg = Array.from({ length: 24 }, (_, i) => average(day, i));
+  const avg = Array.from({ length: 25 }, (_, i) => average(day, i));
   box.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="Share of household members at home by hour: 18 routines and their average">
-    ${day === 'weekday' ? [[2, 6], [12, 16]].map(([a, b]) => `<rect class="pj-band" x="${X(a)}" y="${M.t}" width="${X(b) - X(a)}" height="${ih}"/><text x="${(X(a) + X(b)) / 2}" y="14" text-anchor="middle">peak hours</text>`).join('') : ''}
+    ${day === 'weekday' ? [[6, 10], [16, 20]].map(([a, b]) => `<rect class="pj-band" x="${X(a)}" y="${M.t}" width="${X(b) - X(a)}" height="${ih}"/><text x="${(X(a) + X(b)) / 2}" y="14" text-anchor="middle">peak hours</text>`).join('') : ''}
     ${[0, .25, .5, .75, 1].map(v => `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="${v ? 'grid' : 'base'}"/><text x="${M.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join('')}
-    ${(W < 480 ? [0, 8, 16] : [0, 4, 8, 12, 16, 20]).map(i => `<text x="${X(i)}" y="${HT - 6}" text-anchor="${i ? 'middle' : 'start'}">${hour(i)}</text>`).join('')}
+    ${(W < 480 ? [0, 12, 24] : [0, 4, 8, 12, 16, 20, 24]).map(i => `<text x="${X(i)}" y="${HT - 6}" text-anchor="${i === 24 ? 'end' : i ? 'middle' : 'start'}">${hour(i)}</text>`).join('')}
     ${all.map(r => `<polyline points="${path(r.curves[day])}" fill="none" stroke="var(--axis)" stroke-width="1.25"/>`).join('')}
     <polyline points="${path(avg)}" fill="none" stroke="var(--series-1)" stroke-width="3" stroke-linejoin="round"/>
     ${picked ? `<polyline points="${path(picked.curves[day])}" fill="none" stroke="var(--series-2)" stroke-width="3" stroke-linejoin="round"/>` : ''}
@@ -123,12 +126,12 @@ function lines() {
 }
 box.onclick = e => {
   const q = box.getBoundingClientRect();
-  stop(); at = Math.max(0, Math.min(23, Math.round((e.clientX - q.left - M.l) / (q.width - M.l - M.r) * 23))); draw();
+  stop(); at = Math.max(0, Math.min(24, Math.round((e.clientX - q.left - M.l) / (q.width - M.l - M.r) * 24))); draw();
 };
 let width = 0;
 new ResizeObserver(() => { if (box.clientWidth !== width) { width = box.clientWidth; lines(); } }).observe(box);
 
-const HOURS = [0, 4, 8, 14, 18];
+const HOURS = [4, 8, 12, 18, 22];
 function table() {
   $('dy-table').innerHTML = `<thead><tr><th>Household</th><th>Routine</th><th>Households</th>${HOURS.map(i => `<th>${hour(i)}</th>`).join('')}</tr></thead><tbody>${
     all.map(r => `<tr><td>${r.group}</td><td>${r.title}</td><td>${fmt(r.households)}</td>${HOURS.map(i => `<td>${pct(r.curves[day][i])}</td>`).join('')}</tr>`).join('')}</tbody>`;
