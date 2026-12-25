@@ -191,6 +191,9 @@ def main() -> None:
 
     me = data["author"]["name"]
     fill(SITE / "publications" / "index.html", [list_item(p, details.get(p["id"], {}), me, True) for p in papers])
+    s = data["summary"]
+    fill(SITE / "publications" / "index.html", [
+        f'      {s["citations"]:,} citations, from researchers in {s["countries"]} countries. <a href="/impact/">See who cites this work →</a>'], "impact")
     fill(SITE / "index.html", [list_item(p, {}, me, False) for p in papers[:4]])
 
     posts = [f"/writing/{f.parent.name}/" for f in sorted((SITE / "writing").glob("*/index.html")) if "noindex" not in read(f)]

@@ -87,7 +87,9 @@
 .pj-tag { font-size: .75rem; color: var(--ink-3); margin-top: 6px; }
 .pj-cards .card { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
 .pj-cards .thumb { max-height: 140px; } .pj-cards .thumb svg { max-height: 140px; }
-@media (max-width: 600px) { .pj-cards .card { grid-template-columns: minmax(0, 1fr); } .pj-cards .thumb svg { max-width: 220px; margin: 0; } }
+.pj-main .card { grid-template-columns: 300px minmax(0, 1fr); gap: 12px 32px; padding: 28px; border-color: var(--accent); }
+.pj-main .thumb, .pj-main .thumb svg { max-height: 200px; } .pj-main h3 { font-size: 1.35rem; }
+@media (max-width: 600px) { .pj-main .card { padding: 20px; } .pj-cards .card { grid-template-columns: minmax(0, 1fr); } .pj-cards .thumb svg { max-width: 220px; margin: 0; } }
 .pj-illu + .pj-tag, [data-viz] + .pj-tag { text-align: center; }
 .chart-card [data-viz] + .pj-tag { text-align: left; }
 .pj-fig { margin: 0 0 20px; }
