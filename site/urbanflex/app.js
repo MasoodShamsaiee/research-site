@@ -1,6 +1,6 @@
 // UrbanFlex showcase: renders every step from the exported run summaries in ./data/.
-import { fmt, esc } from '/assets/app.js';
-import { rankedList } from '/assets/charts.js';
+import { fmt, esc } from '/assets/app.js?v=2';
+import { rankedList } from '/assets/charts.js?v=2';
 
 const get = name => fetch(`/urbanflex/data/${name}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const [ov, val, das, sample, act, shapes] = await Promise.all(

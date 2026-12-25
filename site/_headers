@@ -1,5 +1,5 @@
-# Cloudflare Pages headers. Citation data changes weekly; let browsers revalidate it.
+# Browsers recheck shared scripts and styles on every visit, so a new page never runs with an old script.
 /data/*
   Cache-Control: public, max-age=3600, must-revalidate
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate

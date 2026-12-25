@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -35,8 +35,8 @@
 </div></footer>
 
 <script type="module">
-  import { loadData, loadDetails, enableBibtex, fmt, esc, authorsHTML, typeLabel, citerItem, countryName, setUpdated } from '/assets/app.js';
-  import { columnChart } from '/assets/charts.js';
+  import { loadData, loadDetails, enableBibtex, fmt, esc, authorsHTML, typeLabel, citerItem, countryName, setUpdated } from '/assets/app.js?v=2';
+  import { columnChart } from '/assets/charts.js?v=2';
 
   const [d, details] = await Promise.all([loadData(), loadDetails()]);
   const id = new URLSearchParams(location.search).get('id');
