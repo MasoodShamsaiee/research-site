@@ -84,7 +84,7 @@ div.portrait svg { display: block; width: 100%; height: 100%; fill: var(--accent
 div.portrait span { position: absolute; inset: auto 0 12px; text-align: center; font-size: .8rem; color: var(--ink); }
 
 /* small drawing on top of each project card */
-.project-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.grid-2.project-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .project-cards .thumb { display: flex; align-items: center; height: 130px; margin-bottom: 14px; }
 .project-cards .thumb svg { width: 100%; height: 100%; max-width: none; margin: 0; }
 
