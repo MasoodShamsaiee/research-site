@@ -102,6 +102,17 @@ a.stat:hover { border-color: var(--axis); text-decoration: none; }
 .pub .count { grid-column: 2; grid-row: 1 / span 3; text-align: right; font-size: .85rem; color: var(--ink-2); white-space: nowrap; align-self: start; }
 .pub .count strong { display: block; font-size: 1.35rem; color: var(--ink); font-weight: 650; line-height: 1.1; }
 .tag { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; padding: 1px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; vertical-align: 1px; }
+.pub .count { grid-row: 1 / span 5; }
+.pub .summary { grid-column: 1; margin: 6px 0 0; font-size: .95rem; max-width: 66ch; }
+.pub-actions { grid-column: 1; margin-top: 6px; }
+button.chip { font: inherit; font-size: .85rem; cursor: pointer; }
+.pub-actions .chip { padding: 2px 12px; color: var(--ink-2); }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.topics span { color: var(--ink-3); }
+.topics [aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.topics [aria-pressed="true"] span { color: inherit; }
+.bib { grid-column: 1 / -1; margin: 8px 0 0; padding: 12px; overflow-x: auto; font-size: .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.paper-head .lead-summary { max-width: 66ch; }
 .year-head { font-size: .95rem; color: var(--ink-3); font-weight: 600; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 
 /* ---------- citing works list */
@@ -174,5 +185,6 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
   main { padding-top: 32px; }
   .pub { grid-template-columns: 1fr; }
   .pub .count { grid-column: 1; grid-row: auto; text-align: left; }
+  .pub .count { grid-row: auto; }
   .pub .count strong { display: inline; font-size: 1rem; margin-right: 4px; }
 }

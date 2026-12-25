@@ -40,3 +40,8 @@ Every push (including the weekly data commit) redeploys automatically.
 
 - Wrong paper on the OpenAlex profile? Add its id to `EXCLUDE_WORKS` in `tracker/track.py`.
 - "Independent" = no author in common with the cited paper. "Self" = I am an author of the citing work.
+
+## Paper summaries and BibTeX
+
+`site/data/papers.json` holds the topic, summary and BibTeX for each paper, keyed by OpenAlex ID.
+It is edited by hand; the weekly tracker does not touch it. A new paper shows up without these until you add an entry.

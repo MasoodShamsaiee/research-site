@@ -1,0 +1,77 @@
+{
+ "W7202068451": {
+  "topic": "Cities and buildings",
+  "summary": "Presents a platform that builds energy models of whole districts from public data and typical building types. It covers cities that publish building energy data and cities that don't, with Toronto as the case study.",
+  "bibtex": "@inproceedings{mcarthur2026cityretrofit,\n  author = {McArthur, J. J. and Ranjbar, Saeed and Al Jadaa, Dana and Shamsaiee, Masood and Gavaldà-Torrellas, Oriol and BagherdazehKoumbanini, Hossein and Adebisi, Jackson and Dabirian, Sanam and Eicker, Ursula},\n  title = {{CityRetroFit: Development of a District-Scale Digital Twin}},\n  booktitle = {Proceedings of the 2026 European Conference on Computing in Construction},\n  year = {2026},\n  publisher = {European Council for Computing in Construction},\n  doi = {10.35490/ec3.2026.217}\n}"
+ },
+ "W7165109449": {
+  "topic": "Cities and buildings",
+  "summary": "Builds a realistic, privacy-safe population for a Montréal district from public census data, ready for use in energy models. Tenure, dwelling type and bedrooms match the census closely; building age and commuting are less certain, and the paper says so.",
+  "bibtex": "@inproceedings{shamsaiee2026census,\n  author = {Shamsaiee, Masood and Eicker, Ursula},\n  title = {{A Census-Consistent Synthetic Population Pipeline for Urban Energy Systems Research}},\n  booktitle = {Proceedings of the 13th ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation},\n  year = {2026},\n  pages = {364--373},\n  publisher = {ACM},\n  doi = {10.1145/3744256.3812586}\n}"
+ },
+ "W7222794734": {
+  "topic": "Cities and buildings",
+  "summary": "Asks whether the neighbourhoods behind Montréal's winter peak are the ones that can take part in four Quebec energy programs. Often they are not, and each program misses for a different reason, which argues for combining programs.",
+  "bibtex": "@inproceedings{shamsaiee2026socio,\n  author = {Shamsaiee, Masood and Eicker, Ursula},\n  title = {{Socio-Demographic Determinants of Urban Electricity Consumption: Evaluating Demand-Side Management Strategies in Québec}},\n  booktitle = {Proceedings of eSim 2026: 14th Conference of IBPSA-Canada},\n  year = {2026},\n  pages = {187--196},\n  publisher = {IBPSA-Canada},\n  doi = {10.26868/31114504.2026.209}\n}"
+ },
+ "W4417047210": {
+  "topic": "Cities and buildings",
+  "summary": "Links hourly electricity use in Quebec neighbourhoods with census data. Income, age, household size, work routines and housing all leave a mark on how demand responds to cold and how it moves through the day.",
+  "bibtex": "@article{shamsaiee2026sociob,\n  author = {Shamsaiee, Masood and Eicker, Ursula},\n  title = {{Socio-Demographic insights on urban building energy consumption}},\n  journal = {Energy and Buildings},\n  year = {2026},\n  volume = {352},\n  pages = {116793},\n  doi = {10.1016/j.enbuild.2025.116793}\n}"
+ },
+ "W4281484447": {
+  "topic": "Cities and buildings",
+  "summary": "",
+  "bibtex": "@article{dong2022guideline,\n  author = {Dong, Bing and Markovic, Romana and Carlucci, Salvatore and Liu, Yapan and Wagner, Andreas and Liguori, Antonio and van Treeck, Christoph and Oleynikov, Dmitry and Azar, Elie and Fajilla, Gianmarco and Drgoňa, Ján and Kim, Joyce and Vellei, Marika and De Simone, Marilena and Shamsaiee, Masood and Bavaresco, Mateus and Favero, Matteo and Kjaergaard, Mikkel and Osman, Mohamed and Frahm, Moritz and Dabirian, Sanam and Yan, Da and Kang, Xuyuan},\n  title = {{A guideline to document occupant behavior models for advanced building controls}},\n  journal = {Building and Environment},\n  year = {2022},\n  volume = {219},\n  pages = {109195},\n  doi = {10.1016/j.buildenv.2022.109195}\n}"
+ },
+ "W4224217846": {
+  "topic": "Heat transfer",
+  "summary": "",
+  "bibtex": "@article{shamsaiee2022experimental,\n  author = {Shamsaiee, Masood and Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Saffari, Hamid},\n  title = {{Experimental investigation of surface finishing technique impact on subcooled flow boiling heat transfer enhancement: sandpapering and sandblasting}},\n  journal = {Heat and Mass Transfer},\n  year = {2022},\n  volume = {58},\n  number = {10},\n  pages = {1785--1810},\n  doi = {10.1007/s00231-022-03211-4}\n}"
+ },
+ "W3125185274": {
+  "topic": "Energy systems",
+  "summary": "Recovers waste heat from a gas turbine plant that runs on both solar power and natural gas, to supply electricity, heating and cooling together. The added equipment raises net power by 8.9% and total cost rate by 7.3%, and shortens the payback period.",
+  "bibtex": "@article{zoghi2021exergoeconomic,\n  author = {Zoghi, Mohammad and Habibi, Hamed and Chitsaz, Ata and Shamsaiee, Masood},\n  title = {{Exergoeconomic and environmental analyses of a novel trigeneration system based on combined gas turbine-air bottoming cycle with hybridization of solar power tower and natural gas combustion}},\n  journal = {Applied Thermal Engineering},\n  year = {2021},\n  volume = {188},\n  pages = {116610},\n  doi = {10.1016/j.applthermaleng.2021.116610}\n}"
+ },
+ "W3114361767": {
+  "topic": "Heat transfer",
+  "summary": "Films steam bubbles forming in water that flows through a vertical U-shaped channel, over 68 experiments. More heat makes bubbles larger and more frequent; faster or colder flow does the opposite. Two new formulas predict bubble size and frequency.",
+  "bibtex": "@article{ghazanfariholagh2021experimental,\n  author = {Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Roy, Prosun and Shamsaiee, Masood and Shafiee, Mahmood and Saffari, Hamid and Valiño, Luis and Andersson, Ronnie},\n  title = {{An experimental investigation on bubbles departure characteristics during sub-cooled flow boiling in a vertical U-shaped channel utilizing high-speed photography}},\n  journal = {Thermal Science and Engineering Progress},\n  year = {2021},\n  volume = {22},\n  pages = {100828},\n  doi = {10.1016/j.tsep.2020.100828}\n}"
+ },
+ "W3081499572": {
+  "topic": "Energy systems",
+  "summary": "Designs a system that turns geothermal heat into electricity, then uses it to make hydrogen from water. Optimization raises hydrogen output by 35 to 41% and lowers its unit cost by 9.5 to 12%. R123 is the best of the working fluids tested.",
+  "bibtex": "@article{cao2020evaluation,\n  author = {Cao, Yan and Abdollahi Haghghi, Maghsoud and Shamsaiee, Masood and Athari, Hassan and Ghaemi, Mohsen and Rosen, Marc A.},\n  title = {{Evaluation and optimization of a novel geothermal-driven hydrogen production system using an electrolyser fed by a two-stage organic Rankine cycle with different working fluids}},\n  journal = {Journal of Energy Storage},\n  year = {2020},\n  volume = {32},\n  pages = {101766},\n  doi = {10.1016/j.est.2020.101766}\n}"
+ },
+ "W3046689500": {
+  "topic": "Energy systems",
+  "summary": "Studies a solar power plant with heat storage that uses a screw expander in place of a conventional steam turbine. The optimized design produces 782 kW, 65% more than the starting design, and its electricity costs 27% less.",
+  "bibtex": "@article{habibi2020thermo,\n  author = {Habibi, Hamed and Zoghi, Mohammad and Chitsaz, Ata and Shamsaiee, Masood},\n  title = {{Thermo-economic performance evaluation and multi-objective optimization of a screw expander-based cascade Rankine cycle integrated with parabolic trough solar collector}},\n  journal = {Applied Thermal Engineering},\n  year = {2020},\n  volume = {180},\n  pages = {115827},\n  doi = {10.1016/j.applthermaleng.2020.115827}\n}"
+ },
+ "W2997736918": {
+  "topic": "Heat transfer",
+  "summary": "Compares bubbles in a U-shaped channel with bubbles in a straight one under the same conditions, to isolate the effect of the bend. The pressure difference across the bend mostly changes how large bubbles grow before they detach and how often they form.",
+  "bibtex": "@article{ghazanfariholagh2020experimental,\n  author = {Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Shamsaiee, Masood and Saffari, Hamid},\n  title = {{An experimental study on the influence of radial pressure gradient on bubbles dynamic behavior in subcooled flow boiling}},\n  journal = {Thermal Science and Engineering Progress},\n  year = {2020},\n  volume = {16},\n  pages = {100468},\n  doi = {10.1016/j.tsep.2019.100468}\n}"
+ },
+ "W2972606535": {
+  "topic": "Energy systems",
+  "summary": "Evaluates a system built around a high-temperature fuel cell that supplies electricity, steam, cooling and fresh water at once. It reaches about 80% energy efficiency and produces 1.4 MW of electricity.",
+  "bibtex": "@article{abdollahihaghghi2019thermodynamic,\n  author = {Abdollahi Haghghi, Maghsoud and Shamsaiee, Masood and Ghazanfari Holagh, Shahriyar and Chitsaz, Ata and Rosen, Marc A.},\n  title = {{Thermodynamic, exergoeconomic, and environmental evaluation of a new multi-generation system driven by a molten carbonate fuel cell for production of cooling, heating, electricity, and freshwater}},\n  journal = {Energy Conversion and Management},\n  year = {2019},\n  volume = {199},\n  pages = {112040},\n  doi = {10.1016/j.enconman.2019.112040}\n}"
+ },
+ "W2966521425": {
+  "topic": "Heat transfer",
+  "summary": "",
+  "bibtex": "@article{ghazanfariholagh2020assessment,\n  author = {Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Shamsaiee, Masood and Saffari, Hamid},\n  title = {{Assessment of heat transfer enhancement technique in flow boiling conditions based on entropy generation analysis: twisted-tape tube}},\n  journal = {Heat and Mass Transfer},\n  year = {2020},\n  volume = {56},\n  number = {2},\n  pages = {429--443},\n  doi = {10.1007/s00231-019-02705-y}\n}"
+ },
+ "W2944499912": {
+  "topic": "Heat transfer",
+  "summary": "Models the forces on a bubble to predict when it detaches and lifts off the wall of a U-shaped channel. The models were checked against 68 experiments and also adapted to straight channels.",
+  "bibtex": "@article{abdous2019prediction,\n  author = {Abdous, Mohammad Ali and Ghazanfari Holagh, Shahriyar and Shamsaiee, Masood and Saffari, Hamid},\n  title = {{The prediction of bubble departure and lift-off radii in vertical U-shaped channel under subcooled flow boiling based on forces balance analysis}},\n  journal = {International Journal of Thermal Sciences},\n  year = {2019},\n  volume = {142},\n  pages = {316--331},\n  doi = {10.1016/j.ijthermalsci.2019.04.021}\n}"
+ },
+ "W2922080967": {
+  "topic": "Heat transfer",
+  "summary": "Shows how a mathematical mapping technique (Schwarz-Christoffel) gives exact temperature solutions for irregular shapes. A triangular plate serves as the worked example and agrees well with computer simulation.",
+  "bibtex": "@article{ghazanfariholagh2019analytical,\n  author = {Ghazanfari Holagh, Shahriyar and Talati, Faramarz and Shamsaiee, Masood},\n  title = {{Analytical solution of steady state heat conduction equations in irregular domains with various BCs by use of Schwarz-Christoffel conformal mapping}},\n  journal = {Thermal Science and Engineering Progress},\n  year = {2019},\n  volume = {11},\n  pages = {8--18},\n  doi = {10.1016/j.tsep.2019.03.008}\n}"
+ }
+}

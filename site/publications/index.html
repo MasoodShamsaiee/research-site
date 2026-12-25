@@ -31,8 +31,9 @@
 <main class="wrap">
   <section>
     <h2>Publications</h2>
+    <div class="topics" id="topics" role="group" aria-label="Filter by topic"></div>
     <div class="toolbar">
-      <input type="search" id="q" placeholder="Search titles, venues, co-authors" aria-label="Search publications">
+      <input type="search" id="q" placeholder="Search publications" aria-label="Search publications">
       <label>Sort
         <select id="sort">
           <option value="year">Newest first</option>
@@ -50,26 +51,43 @@
 </div></footer>
 
 <script type="module">
-  import { loadData, pubItem, setUpdated, esc } from '/assets/app.js';
-  const d = await loadData();
+  import { loadData, loadDetails, enableBibtex, pubItem, setUpdated, esc } from '/assets/app.js';
+  const [d, info] = await Promise.all([loadData(), loadDetails()]);
   const me = d.author.name;
   const q = document.getElementById('q'), sort = document.getElementById('sort');
 
+  const topicOf = p => info[p.id]?.topic;
+  const topics = [...new Set(d.papers.map(topicOf).filter(Boolean))];
+  const bar = document.getElementById('topics');
+  let topic = '';
+  if (topics.length) {
+    bar.innerHTML = ['', ...topics].map(t => `<button type="button" class="chip" data-topic="${esc(t)}" aria-pressed="${t === topic}">${
+      esc(t || 'All')} <span>${t ? d.papers.filter(p => topicOf(p) === t).length : d.papers.length}</span></button>`).join('');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      topic = b.dataset.topic;
+      bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      render();
+    });
+  }
+  enableBibtex(document.getElementById('list'), info);
+
   function render() {
     const term = q.value.trim().toLowerCase();
-    let ps = d.papers.filter(p => !term ||
-      [p.title, p.venue, p.authors.join(' '), p.topic].join(' ').toLowerCase().includes(term));
+    let ps = d.papers.filter(p => (!topic || topicOf(p) === topic) && (!term ||
+      [p.title, p.venue, p.authors.join(' '), p.topic, topicOf(p), info[p.id]?.summary].join(' ').toLowerCase().includes(term)));
     document.getElementById('count').textContent = `${ps.length} of ${d.papers.length}`;
     const list = document.getElementById('list');
+    if (!ps.length) { list.innerHTML = '<p class="muted">No matches.</p>'; return; }
     if (sort.value === 'cited') {
       ps = [...ps].sort((a, b) => b.citations - a.citations);
-      list.innerHTML = `<ul class="pubs">${ps.map(p => pubItem(p, me)).join('')}</ul>`;
+      list.innerHTML = `<ul class="pubs">${ps.map(p => pubItem(p, me, info[p.id])).join('')}</ul>`;
       return;
     }
     const years = [...new Set(ps.map(p => p.year))].sort((a, b) => b - a);
     list.innerHTML = years.map(y => `<h3 class="year-head">${esc(y)}</h3><ul class="pubs">${
-      ps.filter(p => p.year === y).map(p => pubItem(p, me)).join('')}</ul>`).join('')
-      || '<p class="muted">No matches.</p>';
+      ps.filter(p => p.year === y).map(p => pubItem(p, me, info[p.id])).join('')}</ul>`).join('');
   }
   q.addEventListener('input', render);
   sort.addEventListener('change', render);

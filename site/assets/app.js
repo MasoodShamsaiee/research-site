@@ -6,6 +6,14 @@ export async function loadData() {
   return cache;
 }
 
+/** Hand-kept topic, summary and BibTeX per paper. Pages still work without it. */
+export async function loadDetails() {
+  try {
+    const r = await fetch('/data/papers.json');
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
+
 export const fmt = n => Number(n).toLocaleString('en-US');
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -40,8 +48,27 @@ export function formatDate(iso) {
   return new Date(Date.UTC(+y, +m - 1, 1)).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** One publication row (used on home + publications pages). */
-export function pubItem(p, me) {
+/** Copy BibTeX when a [data-bib] button is clicked; if the browser blocks copying, show the text instead. */
+export function enableBibtex(root, details) {
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('[data-bib]');
+    if (!b) return;
+    const text = details[b.dataset.bib].bibtex;
+    try {
+      await navigator.clipboard.writeText(text);
+      b.textContent = 'Copied';
+      setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 1600);
+    } catch {
+      const box = b.parentElement;
+      if (!box.nextElementSibling?.matches('.bib')) {
+        box.insertAdjacentHTML('afterend', `<pre class="bib" tabindex="0">${esc(text)}</pre>`);
+      }
+    }
+  });
+}
+
+/** One publication row (used on home + publications pages). `info` adds the summary and BibTeX button. */
+export function pubItem(p, me, info) {
   const venue = p.venue ? ` · <i>${esc(p.venue)}</i>` : '';
   const doi = p.doi ? ` · <a href="${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : '';
   const count = p.citations
@@ -51,6 +78,8 @@ export function pubItem(p, me) {
     <a class="title" href="${paperUrl(p.id)}">${esc(p.title)}</a>
     <div class="meta">${authorsHTML(p.authors, me)}</div>
     <div class="meta"><span class="tag">${esc(typeLabel(p.type))}</span>${p.year}${venue}${doi}</div>
+    ${info?.summary ? `<p class="summary">${esc(info.summary)}</p>` : ''}
+    ${info?.bibtex ? `<div class="pub-actions"><button type="button" class="chip" data-bib="${esc(p.id)}" aria-live="polite">Copy BibTeX</button></div>` : ''}
     ${count}
   </li>`;
 }

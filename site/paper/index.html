@@ -35,10 +35,10 @@
 </div></footer>
 
 <script type="module">
-  import { loadData, fmt, esc, authorsHTML, typeLabel, citerItem, countryName, setUpdated } from '/assets/app.js';
+  import { loadData, loadDetails, enableBibtex, fmt, esc, authorsHTML, typeLabel, citerItem, countryName, setUpdated } from '/assets/app.js';
   import { columnChart } from '/assets/charts.js';
 
-  const d = await loadData();
+  const [d, details] = await Promise.all([loadData(), loadDetails()]);
   const id = new URLSearchParams(location.search).get('id');
   const p = d.papers.find(x => x.id === id);
   const root = document.getElementById('paper');
@@ -48,6 +48,7 @@
     root.innerHTML = '<p>Paper not found. <a href="/publications/">Back to the list</a>.</p>';
   } else {
     document.title = `${p.title} · Masood Shamsaiee`;
+    const info = details[p.id];
     const citers = d.citations.filter(c => p.id in c.cites);
     const countries = new Set(citers.flatMap(c => c.countries));
     const venue = p.venue ? ` · <i>${esc(p.venue)}</i>` : '';
@@ -57,9 +58,11 @@
         <h1>${esc(p.title)}</h1>
         <div class="meta">${authorsHTML(p.authors, d.author.name, 20)}</div>
         <div class="meta"><span class="tag">${esc(typeLabel(p.type))}</span>${p.year}${venue}</div>
+        ${info?.summary ? `<p class="lead-summary">${esc(info.summary)}</p>` : ''}
         <div class="links">
           ${p.doi ? `<a class="chip" href="${esc(p.doi)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}
           <a class="chip" href="https://openalex.org/${p.id}" target="_blank" rel="noopener">OpenAlex ↗</a>
+          ${info?.bibtex ? `<button type="button" class="chip" data-bib="${esc(p.id)}" aria-live="polite">Copy BibTeX</button>` : ''}
         </div>
       </div>
       <section style="margin-top:32px">
@@ -84,6 +87,7 @@
         <p class="small muted" style="margin-top:12px">Independent = no author in common with this paper.</p>
       </section>` : '<p class="muted">No citations recorded yet.</p>'}`;
 
+    enableBibtex(root, details);
     if (p.citations) {
       const years = Object.keys(p.by_year).map(Number);
       const cats = [];
