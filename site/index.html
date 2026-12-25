@@ -20,7 +20,8 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <link rel="stylesheet" href="/assets/style.css?v=3">
+  <link rel="stylesheet" href="/projects/projects.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Masood Shamsaiee",
    "jobTitle":"PhD Candidate","affiliation":{"@type":"CollegeOrUniversity","name":"Concordia University"},
@@ -35,6 +36,9 @@
 
 <main class="wrap">
   <section class="hero">
+    <!-- PHOTO PLACEHOLDER: replace this div with
+         <img class="portrait" src="/assets/portrait.jpg" width="640" height="800" alt="Portrait of Masood Shamsaiee"> before publishing -->
+    <div class="portrait" aria-hidden="true"><svg viewBox="0 0 120 150"><circle cx="60" cy="58" r="24"/><path d="M14 150c0-34 20-52 46-52s46 18 46 52z"/></svg><span>Your photo here</span></div>
     <h1>Masood Shamsaiee</h1>
     <p class="role">Ph.D. Candidate, Building Engineering · Next-Generation Cities Institute, Concordia University · Montréal</p>
     <p class="lead">
@@ -99,23 +103,27 @@
 
   <section>
     <h2>Projects</h2>
-    <div class="grid-2">
+    <div class="grid-2 project-cards">
       <div class="card">
+        <div class="thumb" data-viz="thumbDrivers"></div>
         <div class="eyebrow">Energy and Buildings, 2026</div>
         <h3><a href="/projects/demand-drivers/">Drivers of electricity demand →</a></h3>
         <p>Change-point models across Montréal, Québec City and Trois-Rivières: census variables explain 77% of the variation in base load.</p>
       </div>
       <div class="card">
+        <div class="thumb" data-viz="thumbMap"></div>
         <div class="eyebrow">eSim 2026</div>
         <h3><a href="/projects/winter-peak/">Winter peak & program fit →</a></h3>
         <p>Scoring every Montréal neighbourhood on peak relevance and capacity to take part in four utility programs.</p>
       </div>
       <div class="card">
+        <div class="thumb" data-viz="thumbPeople"></div>
         <div class="eyebrow">ACM BuildSys 2026</div>
         <h3><a href="/urbanflex/">UrbanFlex: synthetic population →</a></h3>
         <p>A census-consistent Python tool that puts diverse households into urban building energy models. <a href="/urbanflex/">See it step by step.</a></p>
       </div>
       <div class="card">
+        <div class="thumb" data-viz="thumbCity"></div>
         <div class="eyebrow">EC3 2026</div>
         <h3>CityRetrofit</h3>
         <p>A district-scale retrofit platform. I worked on the Montréal social-housing case study (OMHM); the EC3 paper covers Toronto.</p>
@@ -135,6 +143,7 @@
   <span>© Masood Shamsaiee</span><span data-updated></span>
 </div></footer>
 
+<script type="module" src="/projects/visuals.js"></script>
 <script type="module">
   import { loadData, fmt, pubItem, setUpdated } from '/assets/app.js?v=2';
   const d = await loadData();

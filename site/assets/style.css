@@ -76,6 +76,18 @@ section { margin-bottom: 56px; }
 }
 .chip:hover { border-color: var(--axis); text-decoration: none; }
 
+/* portrait beside the intro */
+.hero { display: flow-root; }
+.portrait { float: right; width: 220px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin: 6px 0 20px 40px; border-radius: var(--radius); }
+div.portrait { position: relative; overflow: hidden; background: var(--accent-soft); border: 1px dashed var(--accent); }
+div.portrait svg { display: block; width: 100%; height: 100%; fill: var(--accent); opacity: .25; }
+div.portrait span { position: absolute; inset: auto 0 12px; text-align: center; font-size: .8rem; color: var(--ink); }
+
+/* small drawing on top of each project card */
+.project-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.project-cards .thumb { display: flex; align-items: center; height: 130px; margin-bottom: 14px; }
+.project-cards .thumb svg { width: 100%; height: 100%; max-width: none; margin: 0; }
+
 /* ---------- stat tiles */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
@@ -183,6 +195,7 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
   nav { flex-wrap: wrap; margin-left: -8px; }
   nav a { padding: 4px 8px; }
   main { padding-top: 32px; }
+  .portrait { float: none; display: block; width: 140px; margin: 0 0 20px; }
   .pub { grid-template-columns: 1fr; }
   .pub .count { grid-column: 1; grid-row: auto; text-align: left; }
   .pub .count { grid-row: auto; }
