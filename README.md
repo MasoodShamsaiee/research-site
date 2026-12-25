@@ -46,3 +46,9 @@ Every push (including the weekly data commit) redeploys automatically.
 `site/data/papers.json` holds the topic, summary and BibTeX for each paper, keyed by OpenAlex ID.
 It is edited by hand; the weekly tracker does not touch it. After editing it, run
 `python tools/build_pages.py` to rebuild the paper pages, lists and sitemap. A new paper shows up without these until you add an entry.
+
+## Writing a post
+
+1. Add `writing/YYYY-MM-DD-some-title.md` (copy the header of an existing post). `draft: true` keeps it off the site.
+2. Run `python tools/build_posts.py` and look at it on a local server.
+3. Commit and push. Press coverage is listed in `writing/press.json`.

@@ -24,7 +24,7 @@ SITE = ROOT / "site"
 SLUGS = ROOT / "tracker" / "state" / "slugs.json"
 BASE = "https://masood.pishi.fyi"
 STATIC_PAGES = ["/", "/projects/", "/projects/demand-drivers/", "/projects/winter-peak/",
-                "/urbanflex/", "/publications/", "/impact/", "/cv/"]
+                "/urbanflex/", "/publications/", "/writing/", "/impact/", "/cv/"]
 TYPES = {"conference-paper": "Conference", "article": "Journal", "preprint": "Preprint", "book-chapter": "Chapter"}
 SMALL_WORDS = {"a", "an", "the", "of", "on", "in", "and", "for", "by", "to", "with", "from", "using", "based"}
 
@@ -68,12 +68,12 @@ def list_item(p: dict, info: dict, me: str, with_summary: bool) -> str:
       </li>"""
 
 
-def fill(path: Path, items: list[str]) -> None:
+def fill(path: Path, items: list[str], name: str = "papers") -> None:
     text = read(path)
-    new, n = re.subn(r"(<!-- papers:start -->).*?(<!-- papers:end -->)",
+    new, n = re.subn(rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)",
                      lambda m: m[1] + "\n" + "\n".join(items) + "\n      " + m[2], text, flags=re.S)
     if n != 1:
-        raise SystemExit(f"{path}: expected one pair of papers markers, found {n}")
+        raise SystemExit(f"{path}: expected one pair of {name} markers, found {n}")
     write(path, new)
 
 
@@ -157,6 +157,17 @@ def paper_page(p: dict, info: dict, data: dict, shell: dict) -> str:
 """
 
 
+def load_shell() -> dict:
+    """Header, footer and shared links come from the publications page, so every built page matches it."""
+    base = read(SITE / "publications" / "index.html")
+    return {
+        "links": "\n".join(re.findall(r'^  <link rel="(?:icon|apple-touch-icon|stylesheet)".*$', base, re.M)),
+        "image": "\n".join(re.findall(r'^  <meta (?:property="og:image|name="twitter:card").*$', base, re.M)),
+        "header": between(base, '<header class="site-header">', "</header>"),
+        "footer": between(base, '<footer class="site-footer">', "</footer>"),
+    }
+
+
 def main() -> None:
     data_file = SITE / "data" / "citations.json"
     data = json.loads(read(data_file))
@@ -174,14 +185,7 @@ def main() -> None:
     write(SLUGS, json.dumps(dict(sorted(slugs.items())), indent=0) + "\n")
     data_file.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
-    # header, footer and shared links come from the publications page, so every page matches it
-    base = read(SITE / "publications" / "index.html")
-    shell = {
-        "links": "\n".join(re.findall(r'^  <link rel="(?:icon|apple-touch-icon|stylesheet)".*$', base, re.M)),
-        "image": "\n".join(re.findall(r'^  <meta (?:property="og:image|name="twitter:card").*$', base, re.M)),
-        "header": between(base, '<header class="site-header">', "</header>"),
-        "footer": between(base, '<footer class="site-footer">', "</footer>"),
-    }
+    shell = load_shell()
     for p in papers:
         write(SITE / "publications" / p["slug"] / "index.html", paper_page(p, details.get(p["id"], {}), data, shell))
 
@@ -189,7 +193,8 @@ def main() -> None:
     fill(SITE / "publications" / "index.html", [list_item(p, details.get(p["id"], {}), me, True) for p in papers])
     fill(SITE / "index.html", [list_item(p, {}, me, False) for p in papers[:4]])
 
-    urls = STATIC_PAGES + [f"/publications/{p['slug']}/" for p in papers]
+    posts = [f"/writing/{f.parent.name}/" for f in sorted((SITE / "writing").glob("*/index.html")) if "noindex" not in read(f)]
+    urls = STATIC_PAGES + posts + [f"/publications/{p['slug']}/" for p in papers]
     write(SITE / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     print(f"Built {len(papers)} paper pages, 2 lists and a sitemap of {len(urls)} pages.")
