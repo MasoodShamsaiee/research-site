@@ -21,12 +21,12 @@
  },
  "W4281484447": {
   "topic": "Cities and buildings",
-  "summary": "",
+  "summary": "Proposes a standard way to document models of how people behave in buildings, so that others can reproduce and reuse them in building controls. A review of existing models found little consistency in how they are described. The guideline also covers how to compare models in real buildings.",
   "bibtex": "@article{dong2022guideline,\n  author = {Dong, Bing and Markovic, Romana and Carlucci, Salvatore and Liu, Yapan and Wagner, Andreas and Liguori, Antonio and van Treeck, Christoph and Oleynikov, Dmitry and Azar, Elie and Fajilla, Gianmarco and Drgoňa, Ján and Kim, Joyce and Vellei, Marika and De Simone, Marilena and Shamsaiee, Masood and Bavaresco, Mateus and Favero, Matteo and Kjaergaard, Mikkel and Osman, Mohamed and Frahm, Moritz and Dabirian, Sanam and Yan, Da and Kang, Xuyuan},\n  title = {{A guideline to document occupant behavior models for advanced building controls}},\n  journal = {Building and Environment},\n  year = {2022},\n  volume = {219},\n  pages = {109195},\n  doi = {10.1016/j.buildenv.2022.109195}\n}"
  },
  "W4224217846": {
   "topic": "Heat transfer",
-  "summary": "",
+  "summary": "Tests how sanding and sandblasting a heated surface change the way flowing water boils on it. Rougher surfaces generally transferred heat better, with gains of up to 100%. At similar roughness, sandblasted surfaces did better than sanded ones, because their sharper, denser texture holds on to bubbles more easily.",
   "bibtex": "@article{shamsaiee2022experimental,\n  author = {Shamsaiee, Masood and Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Saffari, Hamid},\n  title = {{Experimental investigation of surface finishing technique impact on subcooled flow boiling heat transfer enhancement: sandpapering and sandblasting}},\n  journal = {Heat and Mass Transfer},\n  year = {2022},\n  volume = {58},\n  number = {10},\n  pages = {1785--1810},\n  doi = {10.1007/s00231-022-03211-4}\n}"
  },
  "W3125185274": {
@@ -61,7 +61,7 @@
  },
  "W2966521425": {
   "topic": "Heat transfer",
-  "summary": "",
+  "summary": "Asks when a twisted tape inside a tube is worth using to improve boiling heat transfer, judged by how much useful energy is lost. The tape beats a plain tube at low flow rates, low vapour content and higher boiling temperatures. Wider tubes lose more, and a looser twist loses less.",
   "bibtex": "@article{ghazanfariholagh2020assessment,\n  author = {Ghazanfari Holagh, Shahriyar and Abdous, Mohammad Ali and Shamsaiee, Masood and Saffari, Hamid},\n  title = {{Assessment of heat transfer enhancement technique in flow boiling conditions based on entropy generation analysis: twisted-tape tube}},\n  journal = {Heat and Mass Transfer},\n  year = {2020},\n  volume = {56},\n  number = {2},\n  pages = {429--443},\n  doi = {10.1007/s00231-019-02705-y}\n}"
  },
  "W2944499912": {
