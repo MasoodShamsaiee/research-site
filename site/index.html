@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=7">
+  <link rel="stylesheet" href="/assets/style.css?v=9">
   <link rel="stylesheet" href="/projects/projects.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfilePage","url":"https://masood.pishi.fyi/","mainEntity":{
@@ -43,68 +43,33 @@
     <img class="portrait" src="/assets/portrait.jpg" width="512" height="640" alt="Masood Shamsaiee standing by a window overlooking city buildings">
     <h1>Masood Shamsaiee</h1>
     <p class="role">Ph.D. Candidate, Building Engineering · Next-Generation Cities Institute, Concordia University · Montréal</p>
+    <p class="claim">The average household doesn't exist.</p>
     <p class="lead">
-      I study how people and buildings shape electricity demand, and what that means for the
-      programs meant to manage it. My research links hourly utility data with weather, building and
-      census data to find which neighbourhoods drive Quebec's winter peak, why similar buildings use
-      very different amounts of energy, and where demand-response, efficiency and retrofit programs
-      can actually reach the households they target.
+      I study the real ones: who uses electricity, when and why, and who can actually change it when
+      the grid needs help. My work links hourly electricity data with weather, housing and census data,
+      so that energy programs in Quebec can fit the people they are meant for.
     </p>
     <div class="links">
+      <a class="chip primary js-email-link" href="/cv/">Email me</a>
       <a class="chip" href="/cv/">CV</a>
       <a class="chip" href="https://scholar.google.com/citations?hl=en&amp;user=7BeRoW4AAAAJ" target="_blank" rel="me noopener">Google Scholar</a>
       <a class="chip" href="https://orcid.org/0000-0001-8424-3760" target="_blank" rel="me noopener">ORCID</a>
       <a class="chip" href="https://github.com/MasoodShamsaiee" target="_blank" rel="me noopener">GitHub</a>
       <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" target="_blank" rel="me noopener">LinkedIn</a>
     </div>
+    <p class="small muted open-to">I expect to finish my Ph.D. in 2027, and I'm always glad to hear from people working on electricity demand, housing or energy policy.</p>
   </section>
 
   <section>
-    <h2>Research at a glance</h2>
-    <div class="stats" id="stats">
-      <div class="stat"><div class="value">–</div><div class="label">citations</div></div>
-    </div>
-    <p class="small muted" style="margin-top:10px"><a href="/impact/">See who cites this work →</a></p>
+    <h2>Try it</h2>
+    <a class="card teaser" href="/projects/cold-evening/">
+      <span class="thumb"><svg viewBox="0 0 420 130" role="img" aria-label="Four bars, one per household. The share that can move out of the peak ranges from very small to about half."><rect x="90" y="14" width="82" height="16" fill="var(--series-1)"/><rect x="174" y="14" width="11" height="16" fill="var(--series-2)"/><rect x="90" y="42" width="49" height="16" fill="var(--series-1)"/><rect x="141" y="42" width="5" height="16" fill="var(--series-2)"/><rect x="90" y="70" width="94" height="16" fill="var(--series-1)"/><rect x="186" y="70" width="42" height="16" fill="var(--series-2)"/><rect x="90" y="98" width="128" height="16" fill="var(--series-1)"/><rect x="220" y="98" width="113" height="16" fill="var(--series-2)"/></svg></span>
+      <span><b>A cold evening</b><span>It is −20&nbsp;°C and everyone is asked to use less electricity until 8 p.m. Choose a household and see what it could really do.</span><span class="go">Choose a household →</span></span>
+    </a>
   </section>
 
   <section>
-    <h2>Research</h2>
-    <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow">Now</div>
-        <h3>Winter peak & demand-side management</h3>
-        <p>Weather-normalized baselines, interpretable machine learning and Double Machine Learning on
-          multi-year hourly utility data, to explain who drives Quebec's winter peak and which
-          programs (dynamic rates, demand response, retrofits, low-income assistance) fit where.</p>
-      </div>
-      <div class="card">
-        <div class="eyebrow">Building on</div>
-        <h3>Thermal & energy systems engineering</h3>
-        <p>M.Sc. and B.Sc. in mechanical engineering: experimental flow-boiling heat transfer and the
-          thermodynamic, exergoeconomic and environmental optimisation of solar, geothermal and
-          fuel-cell multi-generation systems.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Expertise</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Energy & programs</h3>
-        <p>Demand-side management & demand response · dynamic pricing & load management · peak demand &
-          electrification · retrofit measures & heat pumps · M&V baselines · NECB & ASHRAE 90.1</p>
-      </div>
-      <div class="card">
-        <h3>Data & modelling</h3>
-        <p>Python · change-point (PRISM) regression · time-series analysis & clustering · XGBoost + SHAP ·
-          Double ML · optimisation (CPLEX) · EnergyPlus, OpenStudio, eQUEST, TRNSYS · Git, Docker</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
+    <h2>Research projects</h2>
     <div class="grid-2 project-cards">
       <div class="card">
         <div class="thumb" data-viz="thumbDrivers"></div>
@@ -140,14 +105,14 @@
       <!-- posts:start -->
       <li class="post-item" data-tags="personal history iran">
         <div class="meta">December 24, 2026 · 5 min read</div>
-        <a class="title" href="/writing/a-persian-footnote-to-christmas/">A Persian footnote to Christmas</a>
-        <p>Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word &quot;magic&quot;.</p>
+        <a class="title" data-en href="/writing/a-persian-footnote-to-christmas/">A Persian footnote to Christmas</a>
+        <p data-en>Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word &quot;magic&quot;.</p>
         <div class="post-tags"><a class="post-tag" href="/writing/?tag=personal">Personal</a><a class="post-tag" href="/writing/?tag=history">History</a><a class="post-tag" href="/writing/?tag=iran">Iran</a></div>
       </li>
       <li class="post-item" data-tags="research energy montreal">
         <div class="meta">December 24, 2026 · 3 min read</div>
-        <a class="title" href="/writing/who-can-help-with-montreals-winter-peak/">Who can actually help with Montréal’s winter peak?</a>
-        <p>Quebec has several programs to lower electricity demand on the coldest days. I compared four of them with the Montréal neighbourhoods that matter most to the grid. They often don&#x27;t match, and each one misses for a different reason.</p>
+        <a class="title" data-en href="/writing/who-can-help-with-montreals-winter-peak/">Who can actually help with Montréal’s winter peak?</a>
+        <p data-en>Quebec has several programs to lower electricity demand on the coldest days. I compared four of them with the Montréal neighbourhoods that matter most to the grid. They often don&#x27;t match, and each one misses for a different reason.</p>
         <div class="post-tags"><a class="post-tag" href="/writing/?tag=research">Research</a><a class="post-tag" href="/writing/?tag=energy">Energy</a><a class="post-tag" href="/writing/?tag=montreal">Montréal</a></div>
       </li>
       <!-- posts:end -->
@@ -160,28 +125,72 @@
     <ul class="pubs" id="recent">
       <!-- papers:start -->
       <li class="pub">
-        <a class="title" href="/publications/cityretrofit-development-district-scale-digital-twin/">CityRetroFit: Development of a District-Scale Digital Twin</a>
-        <div class="meta">J.J. McArthur, Saeed Ranjbar, Dana Al Jadaa, <b>Masood Shamsaiee</b>, Oriol Comallonga Gavaldà, Hossein BagherdazehKoumbanini, Jackson Adebisi, Sanam Dabirian, Ursula Eicker</div>
+        <a class="title" data-en href="/publications/cityretrofit-development-district-scale-digital-twin/">CityRetroFit: Development of a District-Scale Digital Twin</a>
+        <div class="meta" data-en>J.J. McArthur, Saeed Ranjbar, Dana Al Jadaa, <b>Masood Shamsaiee</b>, Oriol Comallonga Gavaldà, Hossein BagherdazehKoumbanini, Jackson Adebisi, Sanam Dabirian, Ursula Eicker</div>
         <div class="meta"><span class="tag">Conference</span>2026 · <i>Computing in construction</i></div>
       </li>
       <li class="pub">
-        <a class="title" href="/publications/census-consistent-synthetic-population-pipeline-urban-energy/">A Census-Consistent Synthetic Population Pipeline for Urban Energy Systems Research</a>
-        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <a class="title" data-en href="/publications/census-consistent-synthetic-population-pipeline-urban-energy/">A Census-Consistent Synthetic Population Pipeline for Urban Energy Systems Research</a>
+        <div class="meta" data-en><b>Masood Shamsaiee</b>, Ursula Eicker</div>
         <div class="meta"><span class="tag">Conference</span>2026 · <i>ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation (BuildSys)</i></div>
       </li>
       <li class="pub">
-        <a class="title" href="/publications/socio-demographic-determinants-urban-electricity-consumption-evaluating/">Socio-Demographic Determinants of Urban Electricity Consumption: Evaluating Demand-Side Management Strategies in Québec</a>
-        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <a class="title" data-en href="/publications/socio-demographic-determinants-urban-electricity-consumption-evaluating/">Socio-Demographic Determinants of Urban Electricity Consumption: Evaluating Demand-Side Management Strategies in Québec</a>
+        <div class="meta" data-en><b>Masood Shamsaiee</b>, Ursula Eicker</div>
         <div class="meta"><span class="tag">Conference</span>2026 · <i>eSim: IBPSA-Canada Building Simulation Conference (eSim)</i></div>
       </li>
       <li class="pub">
-        <a class="title" href="/publications/socio-demographic-insights-urban-building-energy-consumption/">Socio-Demographic insights on urban building energy consumption</a>
-        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <a class="title" data-en href="/publications/socio-demographic-insights-urban-building-energy-consumption/">Socio-Demographic insights on urban building energy consumption</a>
+        <div class="meta" data-en><b>Masood Shamsaiee</b>, Ursula Eicker</div>
         <div class="meta"><span class="tag">Journal</span>2025 · <i>Energy and Buildings</i></div>
       </li>
       <!-- papers:end -->
     </ul>
     <p class="small" style="margin-top:12px"><a href="/publications/">All publications →</a></p>
+  </section>
+
+  <section>
+    <h2>Background</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">Now</div>
+        <h3>Winter peak & demand-side management</h3>
+        <p>Weather-normalized baselines, interpretable machine learning and Double Machine Learning on
+          multi-year hourly utility data, to explain who drives Quebec's winter peak and which
+          programs (dynamic rates, demand response, retrofits, low-income assistance) fit where.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Building on</div>
+        <h3>Thermal & energy systems engineering</h3>
+        <p>M.Sc. and B.Sc. in mechanical engineering: experimental flow-boiling heat transfer and the
+          thermodynamic, exergoeconomic and environmental optimisation of solar, geothermal and
+          fuel-cell multi-generation systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expertise</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Energy & programs</h3>
+        <p>Demand-side management & demand response · dynamic pricing & load management · peak demand &
+          electrification · retrofit measures & heat pumps · M&V baselines · NECB & ASHRAE 90.1</p>
+      </div>
+      <div class="card">
+        <h3>Data & modelling</h3>
+        <p>Python · change-point (PRISM) regression · time-series analysis & clustering · XGBoost + SHAP ·
+          Double ML · optimisation (CPLEX) · EnergyPlus, OpenStudio, eQUEST, TRNSYS · Git, Docker</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Citations</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="value">–</div><div class="label">citations</div></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Most of these are for my earlier work on thermal and energy systems. <a href="/impact/">See who cites this work →</a></p>
   </section>
 </main>
 
@@ -192,6 +201,8 @@
 <script type="module" src="/projects/visuals.js"></script>
 <script type="module">
   import { loadData, fmt, pubItem, setUpdated } from '/assets/app.js?v=4';
+  // email assembled at runtime to keep it away from simple scrapers
+  document.querySelectorAll('.js-email-link').forEach(a => (a.href = 'mailto:' + ['m.shamsaiee', 'gmail.com'].join('@')));
   const d = await loadData();
   const s = d.summary;
   const tiles = [

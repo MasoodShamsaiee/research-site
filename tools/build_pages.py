@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SLUGS = ROOT / "tracker" / "state" / "slugs.json"
 BASE = "https://masood.pishi.fyi"
-STATIC_PAGES = ["/", "/projects/", "/projects/demand-drivers/", "/projects/winter-peak/",
+STATIC_PAGES = ["/", "/projects/", "/projects/demand-drivers/", "/projects/winter-peak/", "/projects/cold-evening/",
                 "/urbanflex/", "/publications/", "/writing/", "/impact/", "/cv/"]
 TYPES = {"conference-paper": "Conference", "article": "Journal", "preprint": "Preprint", "book-chapter": "Chapter"}
 SMALL_WORDS = {"a", "an", "the", "of", "on", "in", "and", "for", "by", "to", "with", "from", "using", "based"}
@@ -62,8 +62,8 @@ def meta_line(p: dict) -> str:
 def list_item(p: dict, info: dict, me: str, with_summary: bool) -> str:
     summary = f'\n        <p class="summary">{escape(info["summary"])}</p>' if with_summary and info.get("summary") else ""
     return f"""      <li class="pub">
-        <a class="title" href="/publications/{p['slug']}/">{escape(p['title'])}</a>
-        <div class="meta">{authors_html(p, me)}</div>
+        <a class="title" data-en href="/publications/{p['slug']}/">{escape(p['title'])}</a>
+        <div class="meta" data-en>{authors_html(p, me)}</div>
         <div class="meta">{meta_line(p)}</div>{summary}
       </li>"""
 
@@ -138,8 +138,8 @@ def paper_page(p: dict, info: dict, data: dict, shell: dict) -> str:
   <a class="back" href="/publications/">← All publications</a>
   <div id="paper" data-id="{p['id']}">
     <div class="paper-head">
-      <h1>{title}</h1>
-      <div class="meta">{authors_html(p, me)}</div>
+      <h1 data-en>{title}</h1>
+      <div class="meta" data-en>{authors_html(p, me)}</div>
       <div class="meta">{meta_line(p)}</div>{summary}
       <div class="links">{read_link}
         <a class="chip" href="https://openalex.org/{p['id']}" target="_blank" rel="noopener">OpenAlex ↗</a>{bib}

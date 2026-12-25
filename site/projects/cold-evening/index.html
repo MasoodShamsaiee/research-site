@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A cold evening: who can shift their electricity use? · Masood Shamsaiee</title>
+  <meta name="description" content="An interactive illustration: choose a household and see how much electricity it could move out of Quebec's winter peak, and what gets in the way.">
+  <link rel="canonical" href="https://masood.pishi.fyi/projects/cold-evening/">
+  <meta property="og:title" content="A cold evening: who can shift their electricity use?">
+  <meta property="og:description" content="An interactive illustration: choose a household and see how much electricity it could move out of Quebec's winter peak, and what gets in the way.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masood Shamsaiee">
+  <meta property="og:url" content="https://masood.pishi.fyi/projects/cold-evening/">
+  <meta property="og:image" content="https://masood.pishi.fyi/assets/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Twelve identical apartment windows at night, each showing a different life and a different energy use. Same building. Different lives. Different energy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=9">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <link rel="stylesheet" href="/projects/cold-evening/tool.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/publications/">Publications</a><a href="/writing/">Writing</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+<a class="back" href="/projects/">← All projects</a>
+  <section class="pj-head">
+        <h1>A cold evening</h1>
+    <p class="lead">Quebec heats mostly with electricity, so demand peaks when it is coldest. It is −20&nbsp;°C, and everyone is asked to use less electricity from 4 to 8 p.m. The request is the same for every home. What people can do about it is not.</p>
+  </section>
+
+  <section class="pj-body">
+    <div class="chart-card" id="evening"><p>This tool needs JavaScript to run.</p></div>
+    <p class="small muted">This is an illustration, not a forecast. The households are invented and the numbers are round assumptions of mine, not measurements or utility data.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>What this shows</h2>
+    <p>Programs often ask what an average household could save. But the family with a baby and the owners charging a car live in different worlds at 6 p.m. One has very little to give. The other can give a lot, mostly by letting a car charge overnight.</p>
+    <p>So a small response doesn't always mean a household doesn't care. It may mean there is no spare time, no control over the heating, or nothing left to turn off. Rewarding only those who can shift the most also risks rewarding those who already have the most options.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>What my study found</h2>
+    <p>With Professor Ursula Eicker, I compared four programs with 79 postal areas on the Island of Montréal. For each program, 40 areas count as high priority for the grid. This is how many of them also have the profile the program assumes:</p>
+    <div class="chart-card">
+      <h3>High-priority areas that fit the program</h3>
+      <div class="sub">Out of 40 high-priority areas per program</div>
+      <ol class="ranked">
+        <li><span class="name">LogisVert (retrofits, heat pumps)</span><span class="n">30 of 40</span><span class="track"><span class="bar" style="width:75%"></span></span></li>
+        <li><span class="name">Hilo (automated control)</span><span class="n">29 of 40</span><span class="track"><span class="bar" style="width:72.5%"></span></span></li>
+        <li><span class="name">Tarif Flex D (dynamic pricing)</span><span class="n">26 of 40</span><span class="track"><span class="bar" style="width:65%"></span></span></li>
+        <li><span class="name">Low-income assistance*</span><span class="n">12 of 40</span><span class="track"><span class="bar" style="width:30%"></span></span></li>
+      </ol>
+      <p class="small muted" style="margin:10px 0 0">* For low-income assistance, "fit" means high vulnerability.</p>
+    </div>
+    <ul style="margin-top:20px">
+      <li><b>Every program leaves people out.</b> Depending on the program, 10 to 28 high-priority areas don't have the right profile.</li>
+      <li><b>The barrier isn't always the same:</b> flexible time for pricing, control over the home for automation, money for retrofits.</li>
+      <li><b>Helping vulnerable households and cutting the peak are two different goals.</b> Only 12 areas stand out for both.</li>
+    </ul>
+    <p style="margin-top:1rem"><b>Limits.</b> Each area's profile is estimated from the census, not from who actually takes part. The study doesn't measure what each program saves, and an average can hide large differences within an area.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Assumptions</h2>
+    <p>Quebec's peak events fall between 6 and 10 a.m. or 4 and 8 p.m., according to <a href="https://www.hydroquebec.com/residential/customer-space/rates/rate-flex-d.html">Hydro-Québec</a>, which also says heating can reach <a href="https://www.hydroquebec.com/residential/energy-wise/tips/winter-peaks-guide-to-saving.html">up to 80% of an average household's use</a> in a cold snap. The values below are my own simplifications, for one evening from 4 to 8 p.m.</p>
+    <details class="table-view"><summary>Show the numbers behind the tool</summary><div class="table-scroll"><table><thead><tr><th>Assumption</th><th>Value</th></tr></thead><tbody><tr><td>Heating, apartment</td><td>10 kWh</td></tr><tr><td>Heating, row house</td><td>20 kWh</td></tr><tr><td>Heating, detached house</td><td>32 kWh</td></tr><tr><td>Heating with a heat pump</td><td>× 0.7</td></tr><tr><td>Heating that can move: ordinary thermostats or heat pump</td><td>12%</td></tr><tr><td>Heating that can move: smart thermostats</td><td>25%</td></tr><tr><td>Electric car, one day’s driving</td><td>12 kWh</td></tr><tr><td>Laundry and dishes</td><td>4 kWh</td></tr><tr><td>Hot water</td><td>3 kWh</td></tr><tr><td>Cooking</td><td>2.5 kWh</td></tr><tr><td>Fridge, lights, screens</td><td>2 kWh</td></tr></tbody></table></div></details>
+    <p class="small muted" style="margin-top:12px">How much of the cooking, chores and hot water can move depends on the evening you choose, from none to all. Moving use to another time cuts the peak, but doesn't always lower the total: a home that cools down has to be warmed again.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Read more</h2>
+    <div class="links">
+      <a class="chip" href="https://publications.ibpsa.org/proceedings/esim/2026/papers/esim2026_209.pdf" target="_blank" rel="noopener">Read the paper (PDF) ↗</a>
+      <a class="chip" href="/projects/winter-peak/">Maps and method</a>
+      <a class="chip" href="/writing/who-can-help-with-montreals-winter-peak/">Blog post</a>
+    </div>
+    <p class="small muted" style="margin-top:1.25rem">Research funded in part by the Canada Excellence Research Chairs Program. Hydro-Québec provided part of the data for the study.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module" src="/projects/cold-evening/tool.js"></script>
+</body>
+</html>

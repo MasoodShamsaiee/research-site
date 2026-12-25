@@ -50,7 +50,7 @@ FILTER = """
     for (const li of items) li.hidden = tag !== '' && !li.dataset.tags.split(' ').includes(tag);
   }
   // the tag is kept in the address, so a filtered list can be shared and the back button works
-  function go(tag) { history.pushState(null, '', tag ? `/writing/?tag=${tag}` : '/writing/'); show(); }
+  function go(tag) { history.pushState(null, '', location.pathname + (tag ? `?tag=${tag}` : '')); show(); }
   bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tag); });
   document.getElementById('posts').addEventListener('click', e => {
     const a = e.target.closest('.post-tag');
@@ -140,8 +140,8 @@ def page(shell: dict, *, title: str, desc: str, path: str, kind: str, head: str,
 def post_item(p: dict) -> str:
     return f"""      <li class="post-item" data-tags="{' '.join(map(tag_slug, p['tags']))}">
         <div class="meta">{nice_date(p['date'])} · {p['minutes']} min read</div>
-        <a class="title" href="{p['url']}">{escape(p['title'])}</a>
-        <p>{escape(p['summary'])}</p>
+        <a class="title" data-en href="{p['url']}">{escape(p['title'])}</a>
+        <p data-en>{escape(p['summary'])}</p>
         {tag_row(p)}
       </li>"""
 

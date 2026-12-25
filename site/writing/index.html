@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=7">
+  <link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -38,14 +38,14 @@
     <ul class="post-list" id="posts">
       <li class="post-item" data-tags="personal history iran">
         <div class="meta">December 24, 2026 · 5 min read</div>
-        <a class="title" href="/writing/a-persian-footnote-to-christmas/">A Persian footnote to Christmas</a>
-        <p>Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word &quot;magic&quot;.</p>
+        <a class="title" data-en href="/writing/a-persian-footnote-to-christmas/">A Persian footnote to Christmas</a>
+        <p data-en>Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word &quot;magic&quot;.</p>
         <div class="post-tags"><a class="post-tag" href="/writing/?tag=personal">Personal</a><a class="post-tag" href="/writing/?tag=history">History</a><a class="post-tag" href="/writing/?tag=iran">Iran</a></div>
       </li>
       <li class="post-item" data-tags="research energy montreal">
         <div class="meta">December 24, 2026 · 3 min read</div>
-        <a class="title" href="/writing/who-can-help-with-montreals-winter-peak/">Who can actually help with Montréal’s winter peak?</a>
-        <p>Quebec has several programs to lower electricity demand on the coldest days. I compared four of them with the Montréal neighbourhoods that matter most to the grid. They often don&#x27;t match, and each one misses for a different reason.</p>
+        <a class="title" data-en href="/writing/who-can-help-with-montreals-winter-peak/">Who can actually help with Montréal’s winter peak?</a>
+        <p data-en>Quebec has several programs to lower electricity demand on the coldest days. I compared four of them with the Montréal neighbourhoods that matter most to the grid. They often don&#x27;t match, and each one misses for a different reason.</p>
         <div class="post-tags"><a class="post-tag" href="/writing/?tag=research">Research</a><a class="post-tag" href="/writing/?tag=energy">Energy</a><a class="post-tag" href="/writing/?tag=montreal">Montréal</a></div>
       </li>
     </ul>
@@ -82,7 +82,7 @@
     for (const li of items) li.hidden = tag !== '' && !li.dataset.tags.split(' ').includes(tag);
   }
   // the tag is kept in the address, so a filtered list can be shared and the back button works
-  function go(tag) { history.pushState(null, '', tag ? `/writing/?tag=${tag}` : '/writing/'); show(); }
+  function go(tag) { history.pushState(null, '', location.pathname + (tag ? `?tag=${tag}` : '')); show(); }
   bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tag); });
   document.getElementById('posts').addEventListener('click', e => {
     const a = e.target.closest('.post-tag');
