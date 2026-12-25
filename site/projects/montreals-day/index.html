@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montréal's day: when are people home? · Masood Shamsaiee</title>
+  <meta name="description" content="Watch 910,000 synthetic Montréal households leave and come home, hour by hour, in 18 daily routines from the UrbanFlex model.">
+  <link rel="canonical" href="https://masood.pishi.fyi/projects/montreals-day/">
+  <meta property="og:title" content="Montréal's day: when are people home?">
+  <meta property="og:description" content="Watch 910,000 synthetic Montréal households leave and come home, hour by hour, in 18 daily routines from the UrbanFlex model.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masood Shamsaiee">
+  <meta property="og:url" content="https://masood.pishi.fyi/projects/montreals-day/">
+  <meta property="og:image" content="https://masood.pishi.fyi/assets/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Twelve identical apartment windows at night, each showing a different life and a different energy use. Same building. Different lives. Different energy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=9">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <link rel="stylesheet" href="/projects/montreals-day/day.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/publications/">Publications</a><a href="/writing/">Writing</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+<a class="back" href="/projects/">← All projects</a>
+  <section class="pj-head">
+        <h1>Montréal's day</h1>
+    <p class="lead">The average household doesn't exist, and neither does the average day. Here are 18 daily routines from <a href="/urbanflex/">UrbanFlex</a>, my synthetic population of Montréal. Press play and watch the city leave and come home.</p>
+  </section>
+
+  <section class="pj-body">
+    <div class="chart-card" id="day"><p>This animation needs JavaScript to run.</p></div>
+    <p class="small muted">Each building is one routine, and each window stands for about 1,000 synthetic households. The more windows are lit, the more of those households' members are expected to be home. Lit windows show people, not lamps or electricity use. The sky is only there for mood.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>What the average hides</h2>
+    <div class="chart-card">
+      <h3>Who is home, hour by hour</h3>
+      <div class="sub">Expected share of household members at home, for the day chosen above. Click the chart to jump to an hour</div>
+      <div class="legend" id="dy-legend"></div>
+      <div class="chart" id="dy-lines"></div>
+      <details class="table-view"><summary>Show as table</summary><div class="table-scroll"><table id="dy-table"></table></div></details>
+    </div>
+    <p style="margin-top:20px">On a weekday at 1 p.m., about half of an average household is home. But hardly any routine looks like that average: the busiest homes are nearly three-quarters full while the emptiest are under a third.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Why it matters for energy</h2>
+    <p>Between 4 and 8 p.m. on a weekday, the average climbs from 57% to 83%. That is also one of the two daily peaks on Quebec's grid in winter. Cooking, laundry and showers wait for people to be home, so many of them land in the same few hours.</p>
+    <p>A home that is occupied all day can spread those tasks out. A home that fills up at 6 p.m. has much less choice. Asking both to use less at the same hour isn't the same request, which is the idea behind <a href="/projects/cold-evening/">A cold evening</a>.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>How it was made, and its limits</h2>
+    <p>UrbanFlex builds plausible households from the 2021 census, then matches each adult to diaries from Statistics Canada's 2022 Time Use Survey. Households with similar days are grouped into routines. The names of the routines here are my plain-language versions.</p>
+    <ul>
+      <li><b>These are not real households.</b> They are synthetic, and the values are expected shares by the hour, not observations.</li>
+      <li><b>The diaries aren't specific to Montréal.</b> The survey doesn't say which city people live in.</li>
+      <li><b>"Home" includes the property,</b> such as a yard, and the survey doesn't cover children under 15. Their presence is an assumption.</li>
+      <li><b>This is a test run.</b> One diary is reused more often than my own limit allows, so the results are still marked diagnostic.</li>
+    </ul>
+    <p style="margin-top:1rem"><a href="/urbanflex/#activity">See the full method and checks in UrbanFlex →</a></p>
+    <p class="attribution">Adapted from Statistics Canada, 2021 Census of Population (Hierarchical Public Use Microdata File) and 2022 Time Use Survey Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module" src="/projects/montreals-day/day.js"></script>
+</body>
+</html>

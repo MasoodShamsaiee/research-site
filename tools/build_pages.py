@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SLUGS = ROOT / "tracker" / "state" / "slugs.json"
 BASE = "https://masood.pishi.fyi"
-STATIC_PAGES = ["/", "/projects/", "/projects/demand-drivers/", "/projects/winter-peak/", "/projects/cold-evening/",
+STATIC_PAGES = ["/", "/projects/", "/projects/demand-drivers/", "/projects/winter-peak/", "/projects/cold-evening/", "/projects/montreals-day/",
                 "/urbanflex/", "/publications/", "/writing/", "/impact/", "/cv/"]
 TYPES = {"conference-paper": "Conference", "article": "Journal", "preprint": "Preprint", "book-chapter": "Chapter"}
 SMALL_WORDS = {"a", "an", "the", "of", "on", "in", "and", "for", "by", "to", "with", "from", "using", "based"}

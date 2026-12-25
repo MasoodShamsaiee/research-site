@@ -1,0 +1,28 @@
+.dy-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; }
+.dy-top .pj-toggle { margin: 0; }
+.dy-time b { font-size: 1.9rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#dy-peak { margin-left: 6px; font-size: .85rem; color: var(--ink-2); }
+.dy-say { margin: 6px 0 14px; min-height: 3.1em; }
+.dy-sky { display: flex; flex-wrap: wrap; justify-content: center; border-radius: 8px; overflow: hidden; padding-top: 26px; row-gap: 26px; transition: background-color .9s linear; }
+.dy-group { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.dy-row { display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding: 0 6px; }
+.dy-b { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; margin-bottom: -26px; }
+.dy-w { display: grid; grid-template-columns: repeat(var(--c), 7px); gap: 3px; padding: 6px 6px 8px; background: #202b41; border-radius: 3px 3px 0 0; }
+.dy-w i { height: 8px; background: #3c4963; border-radius: 1px; transition: background-color .35s; }
+.dy-w i.on { background: #ffd166; }
+.dy-b[aria-pressed="true"] .dy-w { box-shadow: 0 0 0 3px #fff; }
+.dy-b:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dy-p { height: 26px; line-height: 26px; font-size: .75rem; color: #fff; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.dy-name { background: #131b2c; color: #d5dbe8; text-align: center; font-size: .82rem; padding: 28px 6px 8px; }
+.dy-controls { display: flex; align-items: center; gap: 14px; }
+.dy-controls input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.dy-play { min-width: 8.6em; justify-content: center; }
+.dy-ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); padding-left: calc(8.6em + 34px); margin-bottom: 14px; }
+.dy-pick { margin: 12px 0 0; min-height: 3.1em; }
+#dy-lines { cursor: pointer; } #dy-lines svg { display: block; width: 100%; }
+.dy-now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+@media (max-width: 620px) {
+  .dy-w { grid-template-columns: repeat(var(--c), 5px); gap: 2px; padding: 5px 4px 6px; } .dy-w i { height: 6px; }
+  .dy-row { gap: 4px; padding: 0 3px; } .dy-p { font-size: .7rem; } .dy-group { flex-basis: 100%; } .dy-say, .dy-pick { min-height: 4.7em; }
+}
+@media (prefers-reduced-motion: reduce) { .dy-sky, .dy-w i { transition: none; } }
