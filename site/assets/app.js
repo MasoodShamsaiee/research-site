@@ -56,8 +56,8 @@ export function enableBibtex(root, details) {
     const text = details[b.dataset.bib].bibtex;
     try {
       await navigator.clipboard.writeText(text);
-      b.textContent = 'Copied';
-      setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 1600);
+      b.textContent = 'Copied'; b.classList.add('done');
+      setTimeout(() => { b.textContent = 'Copy BibTeX'; b.classList.remove('done'); }, 1600);
     } catch {
       const box = b.parentElement;
       if (!box.nextElementSibling?.matches('.bib')) {

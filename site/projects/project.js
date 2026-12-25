@@ -1,6 +1,6 @@
 // Project pages: show live citation counts for the papers listed in data-papers="W1,W2".
 // The HTML already holds a plain link to each paper, which stays if the data cannot load.
-import { loadData, pubItem, setUpdated } from '/assets/app.js?v=2';
+import { loadData, pubItem, setUpdated } from '/assets/app.js?v=3';
 
 try {
   const d = await loadData();

@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -51,7 +51,7 @@
 </div></footer>
 
 <script type="module">
-  import { loadData, loadDetails, enableBibtex, pubItem, setUpdated, esc } from '/assets/app.js?v=2';
+  import { loadData, loadDetails, enableBibtex, pubItem, setUpdated, esc } from '/assets/app.js?v=3';
   const [d, info] = await Promise.all([loadData(), loadDetails()]);
   const me = d.author.name;
   const q = document.getElementById('q'), sort = document.getElementById('sort');

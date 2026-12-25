@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
   <style>
     .cv-row { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .cv-row:last-child { border-bottom: 0; }
@@ -72,7 +72,7 @@
       <a class="chip" href="https://orcid.org/0000-0001-8424-3760" target="_blank" rel="noopener">ORCID</a>
       <a class="chip" href="https://github.com/MasoodShamsaiee" target="_blank" rel="noopener">GitHub</a>
       <a class="chip" href="https://www.linkedin.com/in/masoodshamsaiee" target="_blank" rel="noopener">LinkedIn</a>
-      <button class="chip" onclick="print()" style="cursor:pointer;font:inherit">Save as PDF</button>
+      <button class="chip" onclick="print()" style="font-size:.9rem">Save as PDF</button>
     </div>
   </section>
 
@@ -171,7 +171,7 @@
 </div></footer>
 
 <script type="module">
-  import { loadData, esc, authorsHTML, setUpdated, fmt } from '/assets/app.js?v=2';
+  import { loadData, esc, authorsHTML, setUpdated, fmt } from '/assets/app.js?v=3';
   // email assembled at runtime to keep it away from simple scrapers
   const email = ['m.shamsaiee', 'gmail.com'].join('@');
   document.querySelectorAll('.js-email').forEach(e => (e.textContent = email));
