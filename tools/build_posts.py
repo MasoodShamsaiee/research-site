@@ -12,6 +12,7 @@ A post is writing/YYYY-MM-DD-some-title.md; "some-title" becomes its address. It
   date: YYYY-MM-DD
   summary: ...
   tags: Energy, Montréal     (optional; any words you like, separated by commas)
+  image: /assets/...jpg      (optional; 1200x630 picture for link previews, with image_alt: ...)
   home: no                   (optional; keeps the post off the home page)
   ---
 """
@@ -35,7 +36,7 @@ from build_pages import BASE, ROOT, SITE, read, write
 SRC = ROOT / "writing"
 OUT = SITE / "writing"
 MARK = "<!-- Built by tools/build_posts.py. Edits here are overwritten. -->"
-LEAD = "Short pieces on energy, homes and the people in them, plus coverage of my research in the press."
+LEAD = "Short pieces on energy, homes and the people in them, a few detours into other things, and coverage of my research in the press."
 
 
 FILTER = """
@@ -170,6 +171,8 @@ def main() -> None:
             "datePublished": p["date"], "url": BASE + p["url"], "keywords": p["tags"], "image": f"{BASE}/assets/og-home.png",
             "author": {"@type": "Person", "@id": f"{BASE}/#person", "name": "Masood Shamsaiee", "url": f"{BASE}/"},
         }, ensure_ascii=False).replace("</", "<\\/")
+        if p.get("image"):
+            ld = ld.replace(f"{BASE}/assets/og-home.png", BASE + p["image"])
         has_chart = "data-viz" in p["html"]
         head = (f'  <meta property="article:published_time" content="{p["date"]}">\n'
                 f'  <script type="application/ld+json">{ld}</script>\n')
@@ -184,6 +187,9 @@ def main() -> None:
   </article>"""
         html = page(shell, title=p["title"], desc=p["summary"], path=p["url"], kind="article", head=head, body=body,
                     scripts='\n<script type="module" src="/projects/visuals.js"></script>\n' if has_chart else "")
+        if p.get("image"):
+            html = html.replace(f"{BASE}/assets/og-home.png", BASE + p["image"]).replace('image:type" content="image/png"', 'image:type" content="image/jpeg"')
+            html = re.sub(r'(og:image:alt" content=")[^"]*', lambda m: m[1] + escape(p.get("image_alt", p["title"])), html)
         if has_chart:
             html = html.replace("</head>", '  <link rel="stylesheet" href="/projects/projects.css">\n</head>', 1)
         write(OUT / p["slug"] / "index.html", html)

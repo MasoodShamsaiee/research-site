@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing · Masood Shamsaiee</title>
-  <meta name="description" content="Short pieces on energy, homes and the people in them, plus coverage of my research in the press.">
+  <meta name="description" content="Short pieces on energy, homes and the people in them, a few detours into other things, and coverage of my research in the press.">
   <link rel="canonical" href="https://masood.pishi.fyi/writing/">
   <meta property="og:title" content="Writing">
-  <meta property="og:description" content="Short pieces on energy, homes and the people in them, plus coverage of my research in the press.">
+  <meta property="og:description" content="Short pieces on energy, homes and the people in them, a few detours into other things, and coverage of my research in the press.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Masood Shamsaiee">
   <meta property="og:url" content="https://masood.pishi.fyi/writing/">
@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=6">
+  <link rel="stylesheet" href="/assets/style.css?v=7">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -33,8 +33,15 @@
 <main class="wrap">
   <section>
     <h1 class="page-title">Writing</h1>
-    <p class="muted">Short pieces on energy, homes and the people in them, plus coverage of my research in the press. <a href="/writing/feed.xml">RSS feed</a></p>
+    <p class="muted">Short pieces on energy, homes and the people in them, a few detours into other things, and coverage of my research in the press. <a href="/writing/feed.xml">RSS feed</a></p>
+    <div class="topics" id="tags" role="group" aria-label="Filter by tag" hidden><button type="button" class="chip" data-tag="" aria-pressed="true">All <span>2</span></button><button type="button" class="chip" data-tag="energy" aria-pressed="false">Energy <span>1</span></button><button type="button" class="chip" data-tag="history" aria-pressed="false">History <span>1</span></button><button type="button" class="chip" data-tag="montreal" aria-pressed="false">Montréal <span>1</span></button><button type="button" class="chip" data-tag="persia" aria-pressed="false">Persia <span>1</span></button><button type="button" class="chip" data-tag="personal" aria-pressed="false">Personal <span>1</span></button><button type="button" class="chip" data-tag="research" aria-pressed="false">Research <span>1</span></button></div>
     <ul class="post-list" id="posts">
+      <li class="post-item" data-tags="personal history persia">
+        <div class="meta">December 24, 2026 · 5 min read</div>
+        <a class="title" href="/writing/a-persian-footnote-to-christmas/">A Persian footnote to Christmas</a>
+        <p>Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word &quot;magic&quot;.</p>
+        <div class="post-tags"><a class="post-tag" href="/writing/?tag=personal">Personal</a><a class="post-tag" href="/writing/?tag=history">History</a><a class="post-tag" href="/writing/?tag=persia">Persia</a></div>
+      </li>
       <li class="post-item" data-tags="research energy montreal">
         <div class="meta">December 24, 2026 · 3 min read</div>
         <a class="title" href="/writing/who-can-help-with-montreals-winter-peak/">Who can actually help with Montréal’s winter peak?</a>
@@ -64,5 +71,25 @@
 <footer class="site-footer"><div class="wrap">
   <span>© Masood Shamsaiee</span><span data-updated></span>
 </div></footer>
+
+<script type="module">
+  const bar = document.getElementById('tags'), items = [...document.querySelectorAll('#posts > li')];
+  const known = [...bar.children].map(b => b.dataset.tag);
+  bar.hidden = false;
+  function show() {
+    const asked = new URLSearchParams(location.search).get('tag') || '', tag = known.includes(asked) ? asked : '';
+    for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.tag === tag);
+    for (const li of items) li.hidden = tag !== '' && !li.dataset.tags.split(' ').includes(tag);
+  }
+  // the tag is kept in the address, so a filtered list can be shared and the back button works
+  function go(tag) { history.pushState(null, '', tag ? `/writing/?tag=${tag}` : '/writing/'); show(); }
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tag); });
+  document.getElementById('posts').addEventListener('click', e => {
+    const a = e.target.closest('.post-tag');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go(new URL(a.href).searchParams.get('tag')); }
+  });
+  addEventListener('popstate', show);
+  show();
+</script>
 </body>
 </html>
