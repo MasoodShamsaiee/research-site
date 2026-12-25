@@ -2,14 +2,14 @@
 
 let cache;
 export async function loadData() {
-  if (!cache) cache = fetch('/data/citations.json').then(r => r.json());
+  if (!cache) cache = fetch('/data/citations.json', { cache: 'no-cache' }).then(r => r.json());
   return cache;
 }
 
 /** Hand-kept topic, summary and BibTeX per paper. Pages still work without it. */
 export async function loadDetails() {
   try {
-    const r = await fetch('/data/papers.json');
+    const r = await fetch('/data/papers.json', { cache: 'no-cache' });
     return r.ok ? await r.json() : {};
   } catch { return {}; }
 }
@@ -38,7 +38,7 @@ export function authorsHTML(names, me, max = 8, total = names.length) {
   return shown.join(', ');
 }
 
-export const paperUrl = id => `/paper/?id=${encodeURIComponent(id)}`;
+export const paperUrl = p => (p?.slug ? `/publications/${p.slug}/` : '/publications/');
 export const workLink = w => w.doi || `https://openalex.org/${w.id}`;
 
 export function formatDate(iso) {
@@ -72,10 +72,10 @@ export function pubItem(p, me, info) {
   const venue = p.venue ? ` · <i>${esc(p.venue)}</i>` : '';
   const doi = p.doi ? ` · <a href="${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : '';
   const count = p.citations
-    ? `<a class="count" href="${paperUrl(p.id)}"><strong>${fmt(p.citations)}</strong> citations</a>`
+    ? `<a class="count" href="${paperUrl(p)}"><strong>${fmt(p.citations)}</strong> citations</a>`
     : `<span class="count"><strong>–</strong> new</span>`;
   return `<li class="pub">
-    <a class="title" href="${paperUrl(p.id)}">${esc(p.title)}</a>
+    <a class="title" href="${paperUrl(p)}">${esc(p.title)}</a>
     <div class="meta">${authorsHTML(p.authors, me)}</div>
     <div class="meta"><span class="tag">${esc(typeLabel(p.type))}</span>${p.year}${venue}${doi}</div>
     ${info?.summary ? `<p class="summary">${esc(info.summary)}</p>` : ''}
@@ -91,7 +91,7 @@ export function citerItem(c, { me, papersById, showCites = false, kind } = {}) {
   const inst = c.institutions.length ? `<div class="m">${esc(c.institutions.slice(0, 2).join('; '))}${c.countries.length ? ' · ' + c.countries.map(countryName).map(esc).join(', ') : ''}</div>` : '';
   const k = kind && kind !== 'i' ? `<span class="k">${KIND_LABEL[kind]}</span>` : '';
   const cites = showCites && papersById
-    ? `<div class="m">→ cites <a href="${paperUrl(Object.keys(c.cites)[0])}">${esc(truncate(papersById[Object.keys(c.cites)[0]]?.title, 90))}</a>${Object.keys(c.cites).length > 1 ? ` and ${Object.keys(c.cites).length - 1} more` : ''}</div>`
+    ? `<div class="m">→ cites <a href="${paperUrl(papersById[Object.keys(c.cites)[0]])}">${esc(truncate(papersById[Object.keys(c.cites)[0]]?.title, 90))}</a>${Object.keys(c.cites).length > 1 ? ` and ${Object.keys(c.cites).length - 1} more` : ''}</div>`
     : '';
   return `<li class="citer">
     <div class="t"><a href="${esc(workLink(c))}" target="_blank" rel="noopener">${esc(c.title)}</a>${k}</div>

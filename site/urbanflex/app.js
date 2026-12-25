@@ -1,5 +1,5 @@
 // UrbanFlex showcase: renders every step from the exported run summaries in ./data/.
-import { fmt, esc } from '/assets/app.js?v=3';
+import { fmt, esc } from '/assets/app.js?v=4';
 import { rankedList } from '/assets/charts.js?v=2';
 
 const get = name => fetch(`/urbanflex/data/${name}`).then(r => (r.ok ? r.json() : null)).catch(() => null);

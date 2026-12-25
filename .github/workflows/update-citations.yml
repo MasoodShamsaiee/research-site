@@ -22,11 +22,13 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python tracker/track.py --new-out new_citations.md
+      - name: Rebuild paper pages, lists and sitemap
+        run: python tools/build_pages.py
       - name: Commit data
         run: |
           git config user.name "citation-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/citations.json tracker/state/first_seen.json
+          git add site/data/citations.json site/publications site/index.html site/sitemap.xml tracker/state
           git diff --cached --quiet || git commit -m "Update citation data"
           git push
       - name: Open an issue for new citations

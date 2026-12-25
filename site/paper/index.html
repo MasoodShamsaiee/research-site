@@ -4,111 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper · Masood Shamsaiee</title>
-  <meta property="og:title" content="Paper · Masood Shamsaiee">
-  <meta property="og:description" content="A publication by Masood Shamsaiee and the work that cites it.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Masood Shamsaiee">
-  <meta property="og:image" content="https://masood.pishi.fyi/assets/og-home.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Twelve identical apartment windows at night, each showing a different life and a different energy use. Same building. Different lives. Different energy.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.ico" sizes="64x64">
-  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=4">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
-<header class="site-header"><div class="wrap">
-  <a class="brand" href="/">Masood Shamsaiee</a>
-  <nav><a href="/">About</a><a href="/projects/">Projects</a><a href="/urbanflex/">UrbanFlex</a><a href="/publications/" aria-current="page">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
-</div></header>
-
-<main class="wrap">
-  <a class="back" href="/publications/">← All publications</a>
-  <div id="paper"><p class="skeleton">Loading…</p></div>
-</main>
-
-<footer class="site-footer"><div class="wrap">
-  <span>© Masood Shamsaiee</span><span data-updated></span>
-</div></footer>
-
+<main class="wrap"><p>This page has moved. <a href="/publications/">See all publications</a>.</p></main>
 <script type="module">
-  import { loadData, loadDetails, enableBibtex, fmt, esc, authorsHTML, typeLabel, citerItem, countryName, setUpdated } from '/assets/app.js?v=3';
-  import { columnChart } from '/assets/charts.js?v=2';
-
-  const [d, details] = await Promise.all([loadData(), loadDetails()]);
+  // Old links look like /paper/?id=W123; each paper now has its own address.
+  import { loadData, paperUrl } from '/assets/app.js?v=4';
   const id = new URLSearchParams(location.search).get('id');
-  const p = d.papers.find(x => x.id === id);
-  const root = document.getElementById('paper');
-  setUpdated(d);
-
-  if (!p) {
-    root.innerHTML = '<p>Paper not found. <a href="/publications/">Back to the list</a>.</p>';
-  } else {
-    document.title = `${p.title} · Masood Shamsaiee`;
-    const info = details[p.id];
-    const citers = d.citations.filter(c => p.id in c.cites);
-    const countries = new Set(citers.flatMap(c => c.countries));
-    const venue = p.venue ? ` · <i>${esc(p.venue)}</i>` : '';
-
-    root.innerHTML = `
-      <div class="paper-head">
-        <h1>${esc(p.title)}</h1>
-        <div class="meta">${authorsHTML(p.authors, d.author.name, 20)}</div>
-        <div class="meta"><span class="tag">${esc(typeLabel(p.type))}</span>${p.year}${venue}</div>
-        ${info?.summary ? `<p class="lead-summary">${esc(info.summary)}</p>` : ''}
-        <div class="links">
-          ${p.doi ? `<a class="chip" href="${esc(p.doi)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}
-          <a class="chip" href="https://openalex.org/${p.id}" target="_blank" rel="noopener">OpenAlex ↗</a>
-          ${info?.bibtex ? `<button type="button" class="chip" data-bib="${esc(p.id)}" aria-live="polite">Copy BibTeX</button>` : ''}
-        </div>
-      </div>
-      <section style="margin-top:32px">
-        <div class="stats">
-          <div class="stat"><div class="value">${fmt(p.citations)}</div><div class="label">citations</div></div>
-          <div class="stat"><div class="value">${fmt(p.independent)}</div><div class="label">from independent researchers</div></div>
-          <div class="stat"><div class="value">${countries.size}</div><div class="label">countries</div></div>
-        </div>
-      </section>
-      ${p.citations ? `
-      <section>
-        <div class="chart-card">
-          <h3>Citations per year</h3>
-          <div class="sub">By the citing paper's publication date</div>
-          <div id="chart"></div>
-        </div>
-      </section>
-      <section>
-        <h2>Cited by</h2>
-        <div class="toolbar"><label><input type="checkbox" id="indep"> Independent researchers only</label><span id="n"></span></div>
-        <ul class="citers" id="citers"></ul>
-        <p class="small muted" style="margin-top:12px">Independent = no author in common with this paper.</p>
-      </section>` : '<p class="muted">No citations recorded yet.</p>'}`;
-
-    enableBibtex(root, details);
-    if (p.citations) {
-      const years = Object.keys(p.by_year).map(Number);
-      const cats = [];
-      for (let y = Math.min(...years, p.year); y <= Math.max(...years); y++) cats.push(String(y));
-      columnChart(document.getElementById('chart'), {
-        categories: cats, categoryName: 'Year', label: 'Citations per year',
-        series: [{ name: 'Citations', color: 'var(--series-1)', values: cats.map(y => p.by_year[y] || 0) }],
-        height: 200,
-      });
-
-      const box = document.getElementById('indep');
-      const draw = () => {
-        const list = box.checked ? citers.filter(c => c.cites[p.id] === 'i') : citers;
-        document.getElementById('n').textContent = `${list.length} works`;
-        document.getElementById('citers').innerHTML = list.map(c =>
-          citerItem(c, { kind: c.cites[p.id] })).join('');
-      };
-      box.addEventListener('change', draw);
-      draw();
-    }
-  }
+  const p = (await loadData()).papers.find(x => x.id === id);
+  location.replace(p ? paperUrl(p) : '/publications/');
 </script>
 </body>
 </html>

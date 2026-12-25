@@ -44,4 +44,5 @@ Every push (including the weekly data commit) redeploys automatically.
 ## Paper summaries and BibTeX
 
 `site/data/papers.json` holds the topic, summary and BibTeX for each paper, keyed by OpenAlex ID.
-It is edited by hand; the weekly tracker does not touch it. A new paper shows up without these until you add an entry.
+It is edited by hand; the weekly tracker does not touch it. After editing it, run
+`python tools/build_pages.py` to rebuild the paper pages, lists and sitemap. A new paper shows up without these until you add an entry.

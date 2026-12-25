@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masood Shamsaiee · Urban energy & people</title>
-  <meta name="description" content="Masood Shamsaiee, PhD candidate at Concordia University working on human-centred urban energy systems: socio-demographics, electricity demand, machine learning and digital twins.">
+  <title>Masood Shamsaiee · Building energy and electricity demand researcher, Montréal</title>
+  <meta name="description" content="Masood Shamsaiee is a Ph.D. candidate at Concordia University in Montréal who studies how people and buildings shape electricity demand, Quebec's winter peak and the programs meant to manage it.">
   <meta property="og:title" content="Masood Shamsaiee">
   <meta property="og:description" content="Human-centred urban energy systems research: who uses energy, how, and what that means for demand-side policy.">
   <meta property="og:type" content="profile">
@@ -20,12 +20,16 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=4">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
   <link rel="stylesheet" href="/projects/projects.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Masood Shamsaiee",
-   "jobTitle":"PhD Candidate","affiliation":{"@type":"CollegeOrUniversity","name":"Concordia University"},
-   "sameAs":["https://orcid.org/0000-0001-8424-3760","https://github.com/MasoodShamsaiee","https://www.linkedin.com/in/masoodshamsaiee"]}
+  {"@context":"https://schema.org","@type":"ProfilePage","url":"https://masood.pishi.fyi/","mainEntity":{
+   "@type":"Person","@id":"https://masood.pishi.fyi/#person","name":"Masood Shamsaiee","url":"https://masood.pishi.fyi/",
+   "image":"https://masood.pishi.fyi/assets/portrait.jpg","jobTitle":"Ph.D. Candidate, Building Engineering",
+   "description":"Researcher studying how people and buildings shape electricity demand.",
+   "affiliation":{"@type":"CollegeOrUniversity","name":"Concordia University","url":"https://www.concordia.ca/"},
+   "knowsAbout":["Residential electricity demand","Winter peak demand","Demand-side management","Demand response","Urban building energy modelling","Synthetic populations","Building retrofits","Change-point regression (PRISM)"],
+   "sameAs":["https://orcid.org/0000-0001-8424-3760","https://scholar.google.com/citations?user=7BeRoW4AAAAJ","https://github.com/MasoodShamsaiee","https://www.linkedin.com/in/masoodshamsaiee"]}}
   </script>
 </head>
 <body>
@@ -132,7 +136,30 @@
 
   <section>
     <h2>Recent publications</h2>
-    <ul class="pubs" id="recent"><li class="skeleton">Loading…</li></ul>
+    <ul class="pubs" id="recent">
+      <!-- papers:start -->
+      <li class="pub">
+        <a class="title" href="/publications/cityretrofit-development-district-scale-digital-twin/">CityRetroFit: Development of a District-Scale Digital Twin</a>
+        <div class="meta">J.J. McArthur, Saeed Ranjbar, Dana Al Jadaa, <b>Masood Shamsaiee</b>, Oriol Comallonga Gavaldà, Hossein BagherdazehKoumbanini, Jackson Adebisi, Sanam Dabirian, Ursula Eicker</div>
+        <div class="meta"><span class="tag">Conference</span>2026 · <i>Computing in construction</i></div>
+      </li>
+      <li class="pub">
+        <a class="title" href="/publications/census-consistent-synthetic-population-pipeline-urban-energy/">A Census-Consistent Synthetic Population Pipeline for Urban Energy Systems Research</a>
+        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <div class="meta"><span class="tag">Conference</span>2026 · <i>ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation (BuildSys)</i></div>
+      </li>
+      <li class="pub">
+        <a class="title" href="/publications/socio-demographic-determinants-urban-electricity-consumption-evaluating/">Socio-Demographic Determinants of Urban Electricity Consumption: Evaluating Demand-Side Management Strategies in Québec</a>
+        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <div class="meta"><span class="tag">Conference</span>2026 · <i>eSim: IBPSA-Canada Building Simulation Conference (eSim)</i></div>
+      </li>
+      <li class="pub">
+        <a class="title" href="/publications/socio-demographic-insights-urban-building-energy-consumption/">Socio-Demographic insights on urban building energy consumption</a>
+        <div class="meta"><b>Masood Shamsaiee</b>, Ursula Eicker</div>
+        <div class="meta"><span class="tag">Journal</span>2025 · <i>Energy and Buildings</i></div>
+      </li>
+      <!-- papers:end -->
+    </ul>
     <p class="small" style="margin-top:12px"><a href="/publications/">All publications →</a></p>
   </section>
 </main>
@@ -143,7 +170,7 @@
 
 <script type="module" src="/projects/visuals.js"></script>
 <script type="module">
-  import { loadData, fmt, pubItem, setUpdated } from '/assets/app.js?v=3';
+  import { loadData, fmt, pubItem, setUpdated } from '/assets/app.js?v=4';
   const d = await loadData();
   const s = d.summary;
   const tiles = [
