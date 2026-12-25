@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter peak and program fit · Masood Shamsaiee</title>
+  <meta name="description" content="Do Montréal's high-demand neighbourhoods match the programs meant to reduce Quebec's winter peak? A comparison of four programs across 79 areas.">
+  <link rel="canonical" href="https://masood.pishi.fyi/projects/winter-peak/">
+  <meta property="og:title" content="Winter peak and program fit · Masood Shamsaiee">
+  <meta property="og:description" content="Do Montréal's high-demand neighbourhoods match the programs meant to reduce Quebec's winter peak? A comparison of four programs across 79 areas.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masood Shamsaiee">
+  <meta property="og:url" content="https://masood.pishi.fyi/projects/winter-peak/">
+  <meta property="og:image" content="https://masood.pishi.fyi/assets/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Twelve identical apartment windows at night, each showing a different life and a different energy use. Same building. Different lives. Different energy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/projects/projects.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/urbanflex/">UrbanFlex</a><a href="/publications/">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+<a class="back" href="/projects/">← All projects</a>
+  <section class="pj-head">
+    <div class="eyebrow">eSim 2026</div>
+    <h1>Winter peak and program fit</h1>
+    <p class="lead">Quebec heats with electricity, so its grid peaks on the coldest days. Several programs aim to bring that peak down. This study asks whether they fit the neighbourhoods that matter most.</p>
+    <div class="links">
+      <a class="chip" href="https://publications.ibpsa.org/proceedings/esim/2026/papers/esim2026_209.pdf" target="_blank" rel="noopener">Read the paper (PDF) ↗</a>
+      <a class="chip" href="https://doi.org/10.26868/31114504.2026.209" target="_blank" rel="noopener">DOI ↗</a>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>The question</h2>
+    <div class="pj-split">
+      <p>In a winter-peaking system like Quebec's, homes can drive up to 60% of peak demand. Each program that targets this peak assumes something about the people taking part: that they can shift their routines, install controls or pay for upgrades. I tested whether those assumptions hold where demand is highest.</p>
+      <div data-viz="peakShare"></div>
+    </div>
+    <p><b>Four programs, four assumptions:</b></p>
+    <div class="grid-2 pj-programs">
+      <div class="card" data-icon="clock"><h3>Tarif Flex D</h3><p>Dynamic pricing. Needs routines that can move.</p></div>
+      <div class="card" data-icon="dial"><h3>Hilo</h3><p>Automated control. Needs electric heating and the authority to install devices.</p></div>
+      <div class="card" data-icon="home"><h3>LogisVert</h3><p>Efficiency and heat pumps. Needs capital, and usually ownership.</p></div>
+      <div class="card" data-icon="heart"><h3>Low-income assistance</h3><p>Affordability first. Aimed at vulnerable households.</p></div>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>Approach</h2>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 1</div><h3>Measure demand</h3><p>Hourly winter loads give each area's peak, ramp and daily shape. A PRISM change-point model gives its sensitivity to cold.</p></div>
+          <div class="chart-card">
+      <h3>Two kinds of winter day in Montréal</h3>
+      <div class="sub">Typical load by hour, relative to the daily average (z-score)</div>
+      <div data-viz="winterDays"></div>
+      <div class="pj-tag">Values read from Fig. 9 of the paper</div>
+    </div>
+    </div>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 2</div><h3>Find what goes with it</h3><p>Double Machine Learning picks out the census and housing variables most strongly associated with demand, while accounting for overlap between them.</p></div>
+          <div class="chart-card">
+      <h3>Variables that matter most</h3>
+      <div class="sub">Learned importance, top 8 of 13</div>
+      <div data-viz="importance"></div>
+      <div class="pj-tag">Data: Table 1 of the paper</div>
+    </div>
+    </div>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 3</div><h3>Compare need with capacity</h3><p>For each program, every area is scored on <b>relevance</b> (how much it matters to the grid) and <b>capacity</b> (how well its residents and homes fit the program). That puts it in one of four groups.</p><p>The areas are Forward Sortation Areas, the first three characters of a postal code.</p></div>
+      <div data-viz="quadrant"></div>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>What I found</h2>
+    <div class="chart-card">
+      <h3>Where each program fits, and where it misses</h3>
+      <div class="sub">79 postal areas on the Island of Montréal. Choose a program, or hover over an area to see all four</div>
+      <div data-viz="programMap"></div>
+      <div class="pj-tag">Redrawn from Fig. 11 of the paper; totals match Table 2. Blank areas on the island are not in the study</div>
+    </div>
+    <div class="chart-card">
+      <h3>High-relevance areas that also fit the program</h3>
+      <div class="sub">Out of 40 high-relevance areas per program, Island of Montréal (79 areas in total)</div>
+      <ol class="ranked">
+        <li><span class="name">LogisVert</span><span class="n">30 of 40</span><span class="track"><span class="bar" style="width:75%"></span></span></li>
+        <li><span class="name">Hilo</span><span class="n">29 of 40</span><span class="track"><span class="bar" style="width:72.5%"></span></span></li>
+        <li><span class="name">Tarif Flex D</span><span class="n">26 of 40</span><span class="track"><span class="bar" style="width:65%"></span></span></li>
+        <li><span class="name">Low-income assistance*</span><span class="n">12 of 40</span><span class="track"><span class="bar" style="width:30%"></span></span></li>
+      </ol>
+      <p class="small muted" style="margin:10px 0 0">* For low-income assistance, "fit" means high vulnerability. Relevance is scored separately for each program, so the 40 areas can differ. High and low are relative to the other areas, split by quantile.</p>
+      <details class="table-view"><summary>Show all four groups as a table</summary><div class="table-scroll"><table>
+        <thead><tr><th>Program</th><th>High relevance, high capacity</th><th>High relevance, low capacity</th><th>Low relevance, high capacity</th><th>Low relevance, low capacity</th></tr></thead>
+        <tbody>
+          <tr><td>LogisVert</td><td>30</td><td>10</td><td>10</td><td>29</td></tr>
+          <tr><td>Hilo</td><td>29</td><td>11</td><td>11</td><td>28</td></tr>
+          <tr><td>Tarif Flex D</td><td>26</td><td>14</td><td>14</td><td>25</td></tr>
+          <tr><td>Low-income assistance</td><td>12</td><td>28</td><td>28</td><td>11</td></tr>
+        </tbody></table></div></details>
+    </div>
+    <ul style="margin-top:20px">
+      <li><b>Every program leaves gaps.</b> Between 10 and 28 high-relevance areas don't fit, depending on the program.</li>
+      <li><b>The barrier differs.</b> It is flexible time for pricing, control over the home for automation, and access to capital for retrofits.</li>
+      <li><b>Helping vulnerable households and cutting the peak are different goals.</b> Only 12 areas rank high on both.</li>
+    </ul>
+  </section>
+
+  <section class="pj-body">
+    <h2>Why it matters</h2>
+    <div class="pj-split">
+      <div><p>No single program covers every area that drives the peak. The results support a layered mix: pricing where routines can move, automation where homes allow it, and financing or tenant-friendly support where residents can't invest on their own.</p><p>Of the 79 areas, 34 are a strong target for none of the four programs, and only one is a strong target for all of them.</p></div>
+    <div class="chart-card">
+      <h3>How many programs fit each area</h3>
+      <div class="sub">Number of areas, out of 79</div>
+      <div data-viz="coverage"></div>
+    </div>
+    </div>
+    <p><b>Limits.</b> Capacity is estimated from census indicators, not from observed participation. The study measures fit, not how much demand each program actually saves, and averages can hide differences within an area.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Paper</h2>
+    <ul class="pubs" data-papers="W7222794734"><li class="pub"><a class="title" href="https://doi.org/10.26868/31114504.2026.209" target="_blank" rel="noopener">Socio-Demographic Determinants of Urban Electricity Consumption: Evaluating Demand-Side Management Strategies in Québec</a></li></ul>
+  </section>
+
+  <p class="small muted">Funded in part by the Canada Excellence Research Chairs Program. Hydro-Québec provided part of the data.</p>
+
+  <section>
+    <h2>Related projects</h2>
+    <div class="pj-next"><a href="/projects/demand-drivers/">Drivers of electricity demand →</a><a href="/urbanflex/">UrbanFlex →</a></div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module" src="/projects/project.js"></script>
+<script type="module" src="/projects/visuals.js"></script>
+</body>
+</html>

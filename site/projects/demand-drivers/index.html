@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drivers of electricity demand · Masood Shamsaiee</title>
+  <meta name="description" content="How work routines, age, income and older housing shape neighbourhood electricity use in Montréal, Québec City and Trois-Rivières.">
+  <link rel="canonical" href="https://masood.pishi.fyi/projects/demand-drivers/">
+  <meta property="og:title" content="Drivers of electricity demand · Masood Shamsaiee">
+  <meta property="og:description" content="How work routines, age, income and older housing shape neighbourhood electricity use in Montréal, Québec City and Trois-Rivières.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masood Shamsaiee">
+  <meta property="og:url" content="https://masood.pishi.fyi/projects/demand-drivers/">
+  <meta property="og:image" content="https://masood.pishi.fyi/assets/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Twelve identical apartment windows at night, each showing a different life and a different energy use. Same building. Different lives. Different energy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/projects/projects.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Masood Shamsaiee</a>
+  <nav><a href="/">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/urbanflex/">UrbanFlex</a><a href="/publications/">Publications</a><a href="/impact/">Impact</a><a href="/cv/">CV</a></nav>
+</div></header>
+
+<main class="wrap">
+<a class="back" href="/projects/">← All projects</a>
+  <section class="pj-head">
+    <div class="eyebrow">Energy and Buildings, 2026</div>
+    <h1>Drivers of electricity demand</h1>
+    <p class="lead">Efficient appliances and better buildings are only half the story. This study asks how much of a neighbourhood's electricity use comes down to who lives there and how they spend their day.</p>
+    <div class="links">
+      <a class="chip" href="https://doi.org/10.1016/j.enbuild.2025.116793" target="_blank" rel="noopener">Read the paper (open access) ↗</a>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>The question</h2>
+    <p>Buildings account for about 40% of energy use and 30% of greenhouse gas emissions. Programs to cut that demand usually focus on technology, yet similar homes can use very different amounts of electricity. I wanted to measure how social and demographic factors shape that difference across Montréal, Québec City and Trois-Rivières.</p>
+    <div class="chart-card">
+      <h3>Some areas use almost three times the base load of others</h3>
+      <div class="sub">Number of postal areas by everyday, non-heating electricity use. 131 areas in three cities</div>
+      <div data-viz="baseHist"></div>
+      <div class="pj-tag">Data: Fig. 5 of the paper</div>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>Approach</h2>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 1</div><h3>Link the data</h3><p>I matched four years of winter electricity data (2019 to 2022, November to April) to the 2021 census, by postal area. Double Machine Learning then kept the census variables most clearly linked to demand.</p></div>
+      <div data-viz="funnel"></div>
+    </div>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 2</div><h3>Read each area's winter</h3><p>A change-point model splits use into a <b>base load</b> and a part that rises as it gets colder, the <b>heating slope</b>. The <b>change point</b> is the temperature where heating starts.</p><p>XGBoost, explained with SHAP values, links these three numbers to the census.</p></div>
+          <div class="chart-card">
+      <h3>Three areas, three problems</h3>
+      <div class="sub">Electricity use, kWh per person per day</div>
+      <div data-viz="changePoint"></div>
+      <div class="pj-tag">Data: Table 4 of the paper</div>
+    </div>
+    </div>
+    <div class="pj-step">
+      <div><div class="pj-num">Step 3</div><h3>Read each area's day</h3><p>Daily load profiles are clustered into typical shapes. Two came out: areas with one evening peak, and areas that also peak in the morning.</p><p>A second XGBoost model predicts which shape an area follows from its census profile.</p></div>
+          <div class="chart-card">
+      <h3>Two daily rhythms</h3>
+      <div class="sub">Median load by hour (0 = lowest, 1 = highest)</div>
+      <div data-viz="rhythms"></div>
+      <div class="pj-tag">Values read from Fig. 13 of the paper</div>
+    </div>
+    </div>
+  </section>
+
+  <section class="pj-body">
+    <h2>What I found</h2>
+    <div class="chart-card">
+      <h3>How much census data can explain</h3>
+      <div class="sub">Share of the variation between areas explained by the model (R²), three cities together</div>
+      <ol class="ranked">
+        <li><span class="name">Base load</span><span class="n">77%</span><span class="track"><span class="bar" style="width:77%"></span></span></li>
+        <li><span class="name">Change point: when heating starts</span><span class="n">68%</span><span class="track"><span class="bar" style="width:68%"></span></span></li>
+        <li><span class="name">Heating slope: extra use per degree colder</span><span class="n">49%</span><span class="track"><span class="bar" style="width:49%"></span></span></li>
+      </ol>
+      <p class="small muted" style="margin:10px 0 0">Heating slope is hardest to explain, probably because the census says little about insulation.</p>
+    </div>
+    <div class="chart-card">
+      <h3>What goes with each pattern</h3>
+      <div class="sub">How each pattern changes in areas with more of a given group or home type. A dot means no clear link</div>
+      <div data-viz="drivers"></div>
+      <div class="pj-tag">Selected variables, from the SHAP results in section 3 of the paper</div>
+    </div>
+    <ul style="margin-top:20px">
+      <li><b>Work routines leave the clearest mark.</b> Car commuting and employment go with a higher base load and two daily peaks.</li>
+      <li><b>Older homes need more heat, and need it sooner.</b> Newer homes and taller apartment buildings show the opposite.</li>
+      <li><b>Lower-income areas use less,</b> and tend to have a single evening peak.</li>
+      <li><b>There is more to learn.</b> The census profile alone predicts an area's daily rhythm 64% of the time.</li>
+    </ul>
+  </section>
+
+  <section class="pj-body">
+    <h2>Why it matters</h2>
+    <p>Each pattern points to a different kind of help:</p>
+    <div data-viz="actions"></div>
+    <p style="margin-top:1rem"><b>Limits.</b> These are patterns across postal areas, not descriptions of individual households. Areas where gas supplies more than 10% of winter energy were left out, so the results apply mainly to homes heated with electricity.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Paper</h2>
+    <ul class="pubs" data-papers="W4417047210"><li class="pub"><a class="title" href="https://doi.org/10.1016/j.enbuild.2025.116793" target="_blank" rel="noopener">Socio-Demographic insights on urban building energy consumption</a></li></ul>
+  </section>
+
+  <p class="small muted">Funded in part by the Canada Excellence Research Chairs Program. Hydro-Québec provided part of the data, which can't be shared publicly.</p>
+
+  <section>
+    <h2>Related projects</h2>
+    <div class="pj-next"><a href="/projects/winter-peak/">Winter peak and program fit →</a><a href="/urbanflex/">UrbanFlex →</a></div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© Masood Shamsaiee</span><span data-updated></span>
+</div></footer>
+
+<script type="module" src="/projects/project.js"></script>
+<script type="module" src="/projects/visuals.js"></script>
+</body>
+</html>
