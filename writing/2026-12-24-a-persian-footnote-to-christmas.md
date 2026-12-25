@@ -2,7 +2,7 @@
 title: A Persian footnote to Christmas
 date: 2026-12-24
 summary: Look closely at the three wise men and you find a Persian priest, a word carved into a cliff, and the origin of the word "magic".
-tags: Personal, History, Persia
+tags: Personal, History, Iran
 image: /assets/writing/persian-magi/share.jpg
 image_alt: Roman marble relief of the three Magi in soft caps bringing gifts to Mary and the child
 ---
@@ -114,7 +114,5 @@ I can't tell you that one is true. But I like the idea that a building survived 
 Merry Christmas, and a belated happy Yalda.
 
 ---
-
-*This began as the opening of a presentation about my research, which is about something else entirely.*
 
 **Sources and further reading.** [Matthew 2](https://www.biblegateway.com/passage/?search=Matthew+2&version=NRSVUE) and [Quran 19:16–34](https://quran.com/19/16-34) · [Magi](https://www.iranicaonline.org/articles/magi/), *Encyclopaedia Iranica* (Behistun, Greek accounts) · [Biblical Magi](https://en.wikipedia.org/wiki/Biblical_Magi), [Magi](https://en.wikipedia.org/wiki/Magi), [Yalda Night](https://en.wikipedia.org/wiki/Yalda_Night) and [Church of the Nativity](https://en.wikipedia.org/wiki/Church_of_the_Nativity), Wikipedia (names, crowns, Marco Polo, the word Yalda, the 614 legend) · [The Magi at Sant'Apollinare Nuovo](https://www.christianiconography.info/Edited%20in%202013/Italy/sApolNuovoLeftNave.magi.html), Richard Stracke (the restoration).
