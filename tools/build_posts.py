@@ -11,6 +11,8 @@ A post is writing/YYYY-MM-DD-some-title.md; "some-title" becomes its address. It
   title: ...
   date: YYYY-MM-DD
   summary: ...
+  tags: Energy, Montréal     (optional; any words you like, separated by commas)
+  home: no                   (optional; keeps the post off the home page)
   ---
 """
 
@@ -20,6 +22,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from html import escape
@@ -35,9 +38,42 @@ MARK = "<!-- Built by tools/build_posts.py. Edits here are overwritten. -->"
 LEAD = "Short pieces on energy, homes and the people in them, plus coverage of my research in the press."
 
 
+FILTER = """
+<script type="module">
+  const bar = document.getElementById('tags'), items = [...document.querySelectorAll('#posts > li')];
+  const known = [...bar.children].map(b => b.dataset.tag);
+  bar.hidden = false;
+  function show() {
+    const asked = new URLSearchParams(location.search).get('tag') || '', tag = known.includes(asked) ? asked : '';
+    for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.tag === tag);
+    for (const li of items) li.hidden = tag !== '' && !li.dataset.tags.split(' ').includes(tag);
+  }
+  // the tag is kept in the address, so a filtered list can be shared and the back button works
+  function go(tag) { history.pushState(null, '', tag ? `/writing/?tag=${tag}` : '/writing/'); show(); }
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tag); });
+  document.getElementById('posts').addEventListener('click', e => {
+    const a = e.target.closest('.post-tag');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go(new URL(a.href).searchParams.get('tag')); }
+  });
+  addEventListener('popstate', show);
+  show();
+</script>
+"""
+
+
 def nice_date(iso: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d:%B} {d.day}, {d.year}"
+
+
+def tag_slug(name: str) -> str:
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+def tag_row(p: dict) -> str:
+    links = "".join(f'<a class="post-tag" href="/writing/?tag={tag_slug(t)}">{escape(t)}</a>' for t in p["tags"])
+    return f'<div class="post-tags">{links}</div>' if links else ""
 
 
 def load_posts(drafts: bool) -> list[dict]:
@@ -52,12 +88,18 @@ def load_posts(drafts: bool) -> list[dict]:
                 raise SystemExit(f"{f.name}: missing {key}")
         if p.get("draft") == "true" and not drafts:
             continue
+        p["tags"] = list({tag_slug(t): t.strip() for t in p.get("tags", "").split(",") if tag_slug(t)}.values())
         p["slug"] = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", f.stem)
         p["url"] = f"/writing/{p['slug']}/"
         p["html"] = markdown.markdown(m[2], extensions=["tables", "footnotes", "smarty"], output_format="html")
         p["minutes"] = max(1, round(len(re.sub(r"<[^>]+>", " ", p["html"]).split()) / 220))
         posts.append(p)
-    return sorted(posts, key=lambda p: p["date"], reverse=True)
+    # the same tag spelled two ways ("montreal", "Montréal") takes the spelling of the oldest post
+    posts.sort(key=lambda p: p["date"])
+    spelling: dict[str, str] = {}
+    for p in posts:
+        p["tags"] = [spelling.setdefault(tag_slug(t), t) for t in p["tags"]]
+    return posts[::-1]
 
 
 def page(shell: dict, *, title: str, desc: str, path: str, kind: str, head: str, body: str, scripts: str = "") -> str:
@@ -95,10 +137,11 @@ def page(shell: dict, *, title: str, desc: str, path: str, kind: str, head: str,
 
 
 def post_item(p: dict) -> str:
-    return f"""      <li class="post-item">
+    return f"""      <li class="post-item" data-tags="{' '.join(map(tag_slug, p['tags']))}">
         <div class="meta">{nice_date(p['date'])} · {p['minutes']} min read</div>
         <a class="title" href="{p['url']}">{escape(p['title'])}</a>
         <p>{escape(p['summary'])}</p>
+        {tag_row(p)}
       </li>"""
 
 
@@ -124,7 +167,7 @@ def main() -> None:
     for p in posts:
         ld = json.dumps({
             "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["summary"],
-            "datePublished": p["date"], "url": BASE + p["url"], "image": f"{BASE}/assets/og-home.png",
+            "datePublished": p["date"], "url": BASE + p["url"], "keywords": p["tags"], "image": f"{BASE}/assets/og-home.png",
             "author": {"@type": "Person", "@id": f"{BASE}/#person", "name": "Masood Shamsaiee", "url": f"{BASE}/"},
         }, ensure_ascii=False).replace("</", "<\\/")
         has_chart = "data-viz" in p["html"]
@@ -137,6 +180,7 @@ def main() -> None:
     <h1>{escape(p['title'])}</h1>
     <div class="meta">Masood Shamsaiee · <time datetime="{p['date']}">{nice_date(p['date'])}</time> · {p['minutes']} min read</div>
 {p['html']}
+    {tag_row(p)}
   </article>"""
         html = page(shell, title=p["title"], desc=p["summary"], path=p["url"], kind="article", head=head, body=body,
                     scripts='\n<script type="module" src="/projects/visuals.js"></script>\n' if has_chart else "")
@@ -144,11 +188,23 @@ def main() -> None:
             html = html.replace("</head>", '  <link rel="stylesheet" href="/projects/projects.css">\n</head>', 1)
         write(OUT / p["slug"] / "index.html", html)
 
+    # one button per tag, most used first; only worth showing once there is something to choose between
+    names: dict[str, str] = {}
+    counts: dict[str, int] = {}
+    for p in posts:
+        for t in p["tags"]:
+            names.setdefault(tag_slug(t), t)
+            counts[tag_slug(t)] = counts.get(tag_slug(t), 0) + 1
+    chip = lambda slug, name, n: f'<button type="button" class="chip" data-tag="{slug}" aria-pressed="{str(not slug).lower()}">{escape(name)} <span>{n}</span></button>'
+    order = sorted(names, key=lambda s: (-counts[s], names[s].lower()))
+    bar = ('    <div class="topics" id="tags" role="group" aria-label="Filter by tag" hidden>'
+           + chip("", "All", len(posts)) + "".join(chip(s, names[s], counts[s]) for s in order) + "</div>\n") if len(posts) > 1 and order else ""
+
     listing = "\n".join(map(post_item, posts)) or '      <li class="muted">Nothing here yet.</li>'
     body = f"""  <section>
     <h1 class="page-title">Writing</h1>
     <p class="muted">{LEAD} <a href="/writing/feed.xml">RSS feed</a></p>
-    <ul class="post-list">
+{bar}    <ul class="post-list" id="posts">
 {listing}
     </ul>
   </section>
@@ -159,15 +215,16 @@ def main() -> None:
 {chr(10).join(map(press_item, press))}
     </ul>
   </section>"""
-    write(OUT / "index.html", page(shell, title="Writing", desc=LEAD, path="/writing/", kind="website", head="", body=body))
+    write(OUT / "index.html", page(shell, title="Writing", desc=LEAD, path="/writing/", kind="website", head="", body=body, scripts=FILTER if bar else ""))
 
     rss_date = lambda iso: format_datetime(datetime.fromisoformat(iso).replace(hour=12, tzinfo=timezone.utc))
     items = "".join(f"  <item><title>{escape(p['title'])}</title><link>{BASE}{p['url']}</link><guid>{BASE}{p['url']}</guid>"
-                    f"<pubDate>{rss_date(p['date'])}</pubDate><description>{escape(p['summary'])}</description></item>\n" for p in posts)
+                    + "".join(f"<category>{escape(t)}</category>" for t in p["tags"])
+                    + f"<pubDate>{rss_date(p['date'])}</pubDate><description>{escape(p['summary'])}</description></item>\n" for p in posts)
     write(OUT / "feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
           f"  <title>Masood Shamsaiee: Writing</title><link>{BASE}/writing/</link><description>{LEAD}</description><language>en</language>\n{items}</channel></rss>\n")
 
-    build_pages.fill(SITE / "index.html", [post_item(p) for p in posts[:2]], "posts")
+    build_pages.fill(SITE / "index.html", [post_item(p) for p in [p for p in posts if p.get("home") != "no"][:2]], "posts")
     print(f"Built {len(posts)} post(s) and {len(press)} press item(s).")
     build_pages.main()
 

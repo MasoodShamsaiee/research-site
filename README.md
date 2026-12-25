@@ -49,6 +49,7 @@ It is edited by hand; the weekly tracker does not touch it. After editing it, ru
 
 ## Writing a post
 
-1. Add `writing/YYYY-MM-DD-some-title.md` (copy the header of an existing post). `draft: true` keeps it off the site.
+1. Add `writing/YYYY-MM-DD-some-title.md` (copy the header of an existing post). `draft: true` keeps it off the site,
+   `tags: Energy, Montréal` adds filters, and `home: no` keeps it off the home page.
 2. Run `python tools/build_posts.py` and look at it on a local server.
 3. Commit and push. Press coverage is listed in `writing/press.json`.

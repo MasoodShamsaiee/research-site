@@ -159,6 +159,10 @@ button.chip { font: inherit; font-size: .85rem; cursor: pointer; }
 .post-item .title { display: inline-block; font-weight: 600; font-size: 1.1rem; line-height: 1.35; color: var(--ink); margin: 2px 0 4px; }
 .post-item a.title:hover { color: var(--accent); text-decoration: none; }
 .post-item p { margin: 0; max-width: 68ch; color: var(--ink-2); font-size: .95rem; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.post > .post-tags { margin-top: 28px; }
+.post-tag { font-size: .8rem; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.post-item[hidden], .topics[hidden] { display: none; }
 .post > * { max-width: 68ch; }
 .post > .chart-card { max-width: none; margin: 28px 0; }
 .post h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); letter-spacing: -.02em; margin-bottom: .6rem; }

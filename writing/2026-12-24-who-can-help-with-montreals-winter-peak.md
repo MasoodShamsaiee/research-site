@@ -2,6 +2,7 @@
 title: Who can actually help with Montréal’s winter peak?
 date: 2026-12-24
 summary: Quebec has several programs to lower electricity demand on the coldest days. I compared four of them with the Montréal neighbourhoods that matter most to the grid. They often don't match, and each one misses for a different reason.
+tags: Research, Energy, Montréal
 ---
 
 On the coldest evenings of the year, Montréal comes home, turns up the heat and starts cooking, all at about the same time. Because most of Quebec heats with electricity, that is when the grid is under the most strain. Homes can account for up to 60% of the peak.
