@@ -1,0 +1,4 @@
+# tools/urbanflex_export.py (make_images.py and lit_windows.py need only Chrome)
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
