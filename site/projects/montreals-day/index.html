@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/style.css?v=9">
   <link rel="stylesheet" href="/projects/projects.css">
   <link rel="stylesheet" href="/projects/cold-evening/tool.css?v=2">
-  <link rel="stylesheet" href="/projects/montreals-day/day.css?v=5">
+  <link rel="stylesheet" href="/projects/montreals-day/day.css?v=6">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -49,44 +49,46 @@
     <dl class="dy-kinds">
       <div><dt>One adult</dt><dd>One person old enough for the time-use survey, which starts at 15.</dd></div>
       <div><dt>Several adults</dt><dd>Two or more people aged 15 and over, such as couples, roommates, or parents with older children.</dd></div>
-      <div><dt>Adults with children</dt><dd>At least one child under 15. The survey doesn't cover children, so when they are home is my assumption.</dd></div>
+      <div><dt>Adults with children</dt><dd>At least one child under 15. The survey doesn't cover children, so the hours they are home are my assumption.</dd></div>
       <div><dt>Large or multigenerational</dt><dd>Bigger households, or several generations together.</dd></div>
     </dl>
-    <p style="margin-top:20px">Homes with only adults come in two buildings. In <b>often home</b>, more than 60% of the household is in between 9 a.m. and 4 p.m. on weekdays. In <b>often out</b>, it is less. With children, or in large households, every routine in the model falls on the "often out" side, so they get one building each.</p>
+    <p style="margin-top:20px">The first two kinds are split in two. In <b>often home</b>, more than 60% of the household is home on weekdays between 9 a.m. and 4 p.m. In <b>often out</b>, it is less. That line is my choice. Households with children and large households stay below it in every routine, so they get one building each.</p>
   </section>
 
   <section class="pj-body">
     <h2>What the average hides</h2>
     <div class="chart-card">
       <h3>Who is home, hour by hour</h3>
-      <div class="sub">Expected share of household members at home, for the day chosen above. Click the chart to jump to an hour</div>
+      <div class="sub"><b id="dy-day">Weekday.</b> Expected share of household members at home. Click the chart to jump to an hour</div>
       <div class="legend" id="dy-legend"></div>
       <div class="chart" id="dy-lines"></div>
       <details class="table-view"><summary>Show as table</summary><div class="table-scroll"><table id="dy-table"></table></div></details>
     </div>
-    <p style="margin-top:20px">On a weekday at 1 p.m., about half of an average household is home. Behind the six buildings are 18 routines, the grey lines, and hardly any looks like that average. The busiest homes are nearly three-quarters full, while the emptiest are under a third.</p>
+    <p style="margin-top:20px">On a weekday at 1 p.m., the average household has about half of its members at home. But the six buildings are made from 18 daily routines, the grey lines, and those range from 32% to 73%.</p>
   </section>
 
   <section class="pj-body">
     <h2>Why it matters for energy</h2>
     <p>Between 4 and 8 p.m. on a weekday, the average climbs from 57% to 83%. That is also one of the two daily peaks on Quebec's grid in winter. Cooking, laundry and showers wait for people to be home, so many of them land in the same few hours.</p>
-    <p>A home that is occupied all day can spread those tasks out. A home that fills up at 6 p.m. has much less choice. Asking both to use less at the same hour isn't the same request, which is the idea behind <a href="/projects/cold-evening/">A cold evening</a>.</p>
-  </section>
-
-  <section class="pj-body">
-    <h2>From a household to a cold evening</h2>
-    <p>The kWh under the skyline follow a simple rule of mine, not a result. For the "often home" buildings, I assume chores and some cooking can move to the daytime. For the others, chores wait until after 8 p.m. Being home isn't the same as having time, so you can change that, along with the home, the heating and the car. UrbanFlex doesn't know those yet. The numbers themselves are explained in <a href="/projects/cold-evening/">A cold evening</a>.</p>
+    <p>A home that is occupied all day can spread those tasks out. A home that fills up at 6 p.m. has much less choice. Asking both to use less at the same hour isn't the same request.</p>
+    <h3>Where the kWh come from</h3>
+    <p>The skyline is a model result. The kWh under it are not: they follow simple rules of mine, explained in <a href="/projects/cold-evening/">A cold evening</a>.</p>
+    <ul>
+      <li>In "often home" buildings, chores and some cooking can move to the daytime. In the others, chores wait until after 8 p.m.</li>
+      <li>Being home isn't the same as having time, so you can change that, along with the home, the heating and the car. UrbanFlex doesn't know those yet.</li>
+      <li>The number of people isn't counted. One adult and a family start with the same kWh if their homes are the same.</li>
+    </ul>
   </section>
 
   <section class="pj-body">
     <h2>How it was made, and its limits</h2>
-    <p>UrbanFlex builds plausible households from the 2021 census, then matches each adult to diaries from Statistics Canada's 2022 Time Use Survey. Households with similar days are grouped into routines. I merged its 18 routines into six buildings.</p>
+    <p>UrbanFlex builds plausible households from the 2021 census, then matches each adult to diaries from Statistics Canada's 2022 Time Use Survey. Households with similar days are grouped into routines. I merged the 18 routines into six buildings.</p>
     <ul>
       <li><b>These are not real households.</b> They are synthetic, and the values are expected shares by the hour, not observations.</li>
       <li><b>Routines are a simplification.</b> The 18 routines capture about 30% of the differences between households, and merging them into six buildings hides more.</li>
       <li><b>The diaries aren't specific to Montréal.</b> The survey doesn't say which city people live in.</li>
       <li><b>The survey day runs from 4 a.m. to 4 a.m.</b> I show it from midnight to midnight, so the hours before 4 a.m. come from the end of the same survey day.</li>
-      <li><b>"Home" includes the property,</b> such as a yard, and the survey doesn't cover children under 15. Their presence is an assumption.</li>
+      <li><b>"Home" includes the property,</b> such as a yard.</li>
       <li><b>This is a test run.</b> One diary is reused more often than my own limit allows, so the results are still marked diagnostic.</li>
     </ul>
     <p style="margin-top:1rem"><a href="/urbanflex/#activity">See the full method and checks in UrbanFlex →</a></p>
@@ -98,6 +100,6 @@
   <span>© Masood Shamsaiee</span><span data-updated></span>
 </div></footer>
 
-<script type="module" src="/projects/montreals-day/day.js?v=3"></script>
+<script type="module" src="/projects/montreals-day/day.js?v=4"></script>
 </body>
 </html>

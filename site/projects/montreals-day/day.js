@@ -76,7 +76,7 @@ root.innerHTML = `
   <div class="ev-bars" id="dy-uses"></div>
   <div class="legend dy-key"><span><i style="background:var(--series-1)"></i>Has to stay</span><span><i style="background:var(--series-2)"></i>Could move</span></div>
   <div class="dy-ask">${ASK.map(([k, label, opts]) => `<div><div class="ev-label" id="dy-${k}">${label}</div><div class="pj-toggle" role="group" aria-labelledby="dy-${k}">${opts.map(([, l], i) => `<button type="button" data-k="${k}" data-i="${i}">${l}</button>`).join('')}</div></div>`).join('')}</div>
-  <p class="small muted dy-note">The skyline comes from UrbanFlex. The kWh are my round assumptions, not results. <a id="dy-go">See why, and share this household →</a></p>`;
+  <p class="small muted dy-note">The skyline comes from UrbanFlex. The kWh are my round assumptions, not results, and ignore how many people live there. <a id="dy-go">See why, and share this household →</a></p>`;
 
 const $ = id => document.getElementById(id);
 const buildings = [...root.querySelectorAll('.dy-b')].map(el => {
@@ -103,7 +103,7 @@ function draw() {
   const peak = day === 'weekday' && ((h >= 6 && h < 10) || (h >= 16 && h < 20));
   $('dy-hour').textContent = hour(at).replace(/^./, c => c.toUpperCase());
   $('dy-peak').style.visibility = peak ? 'visible' : 'hidden';
-  $('dy-say').innerHTML = `On average, <b>${pct(average(day, at))}</b> of a household is at home. Depending on the household, it is anywhere from <b>${pct(Math.min(...now))}</b> to <b>${pct(Math.max(...now))}</b>.`;
+  $('dy-say').innerHTML = `The average household has <b>${pct(average(day, at))}</b> of its members at home. Across these buildings, the share ranges from <b>${pct(Math.min(...now))}</b> to <b>${pct(Math.max(...now))}</b>.`;
   $('dy-sky').style.backgroundColor = sky(at);
   $('dy-range').value = at; $('dy-range').setAttribute('aria-valuetext', hour(at));
   for (const b of buildings) {
@@ -115,6 +115,7 @@ function draw() {
     b.el.title = b.r.title;
   }
   root.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === day));
+  $('dy-day').textContent = `${DAYS.find(d => d[0] === day)[1]}.`;
   lines(); table();
 }
 
