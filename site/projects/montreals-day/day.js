@@ -54,7 +54,7 @@ const routineOf = r => !spare ? 'tight' : daytime(r) > OFTEN_HOME ? 'flexible' :
 const ASK = [...FIELDS.filter(f => ['home', 'heating'].includes(f[0])), ['spare', 'Time to spare', [[true, 'Yes'], [false, 'No']]],
   ...FIELDS.filter(f => ['warm', 'ev'].includes(f[0]))];
 
-let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = all.find(r => r.code === asked.get('from')) || all.find(r => r.code === 'children'), timer = null;
+let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 0, picked = all.find(r => r.code === asked.get('from')) || all.find(r => r.code === 'children'), timer = null;
 
 root.innerHTML = `
   <div class="dy-top">
