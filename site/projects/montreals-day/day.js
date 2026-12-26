@@ -8,12 +8,26 @@ const act = await fetch('/urbanflex/data/activity.json').then(r => r.json());
 
 const GROUPS = [['one_tus_diary_member', 'One adult'], ['multiple_tus_diary_members', 'Several adults'],
   ['tus_and_modelled_presence', 'Adults with children'], ['large_or_multigenerational', 'Large or multigenerational']];
-const plain = l => /home-heavy$/.test(l) ? 'Mostly at home' : /^weekday daytime/.test(l) ? 'Out on weekdays'
-  : /^Saturday/.test(l) ? 'Out on Saturdays' : /^Sunday/.test(l) ? 'Out on Sundays'
-  : /^weekend home/.test(l) ? 'Home more on weekends' : 'In and out';
-// short codes for the link to "A cold evening", which reads them back into names
-const CODE = { 'One adult': 'one', 'Several adults': 'several', 'Adults with children': 'children', 'Large or multigenerational': 'large',
-  'Mostly at home': 'home', 'In and out': 'inout', 'Out on weekdays': 'weekdays', 'Out on Saturdays': 'saturdays', 'Out on Sundays': 'sundays', 'Home more on weekends': 'weekends' };
+// The model's own labels repeat ("mixed moderate presence" covers nine routines), but the same five patterns come back
+// in every group. Each routine was named by comparing it with the others in its group:
+//   home  most people in on weekdays, 9 a.m. to 4 p.m.     day  none of the other four: out by day, back by evening
+//   night fewest people in from midnight to 5 a.m.         sat  much emptier on Saturday than on Sunday
+//   sun   fewest people in on Sunday evening
+// If the model is rerun the ids change: compare again and update this list.
+const TYPE = {
+  home: ['Home', 'Home the most', 'More people are in during a weekday than in the other buildings of this block.'],
+  day: ['Day', 'Out by day', 'Many leave on weekdays and are back by evening.'],
+  night: ['Night', 'Away some nights', 'More people are away overnight on weekdays than in the other buildings of this block.'],
+  sat: ['Sat', 'Out on Saturdays', 'The home is much emptier on Saturday than on Sunday.'],
+  sun: ['Sun', 'Out on Sunday evenings', 'Fewer people are in on Sunday evening than in the other buildings of this block.'],
+};
+const TYPE_OF = {
+  '9cb290b26270': 'home', 'ceff6cc54034': 'day', 'bc6d25b114f6': 'night', 'd1339f3e7ece': 'sat', '847b7c14c3f8': 'sun',
+  '66c07d92315f': 'home', '814906354dd4': 'day', '4532ee7adf64': 'night', '139bc8c5c3d6': 'sat', 'e921cba3c58e': 'sun',
+  'c545ac1e12c0': 'home', '8240087590f4': 'day', '832b57d7e200': 'night', 'c93d68c04d22': 'sat', '22bfaf4e5a7f': 'sun',
+  '2634c93c803a': 'day', '8057e0c44611': 'sat', '362107ea85b9': 'sun',
+};
+const CODE = { 'One adult': 'one', 'Several adults': 'several', 'Adults with children': 'children', 'Large or multigenerational': 'large' };
 const DAYS = [['weekday', 'Weekday'], ['saturday', 'Saturday'], ['sunday', 'Sunday']];
 
 // The survey day runs from 4 a.m. to 4 a.m. Here it is shown from midnight to midnight:
@@ -27,13 +41,11 @@ const fmt = n => n.toLocaleString('en-US');
 const total = act.archetypes.reduce((a, r) => a + r.households, 0);
 
 const groups = GROUPS.map(([key, name]) => {
-  const list = act.archetypes.filter(a => a.stratum === key).sort((a, b) => b.households - a.households)
-    .map(a => ({ ...a, name: plain(a.label), group: name }));
-  for (const r of list) {                          // several routines share a label: number them
-    const same = list.filter(x => x.name === r.name);
-    r.code = `${CODE[name]}-${CODE[r.name]}${same.length > 1 ? `-${same.indexOf(r) + 1}` : ''}`;
-    r.title = same.length > 1 ? `${r.name} ${same.indexOf(r) + 1}` : r.name;
-  }
+  const list = act.archetypes.filter(a => a.stratum === key).map(a => {
+    const type = TYPE_OF[a.id.replace(/^OA-/, '')];
+    const [tag, title, about] = TYPE[type] || ['', a.label, ''];
+    return { ...a, type, tag, title, about, group: name, code: `${CODE[name]}-${type}` };
+  }).sort((a, b) => Object.keys(TYPE).indexOf(a.type) - Object.keys(TYPE).indexOf(b.type));
   return { name, list };
 });
 const all = groups.flatMap(g => g.list);
@@ -51,7 +63,7 @@ const routineOf = r => !spare ? 'tight' : daytime(r) > .6 ? 'flexible' : 'evenin
 const ASK = [...FIELDS.filter(f => ['home', 'heating'].includes(f[0])), ['spare', 'Time to spare', [[true, 'Yes'], [false, 'No']]],
   ...FIELDS.filter(f => ['warm', 'ev'].includes(f[0]))];
 
-let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = all.find(r => r.code === asked.get('from')) || all.find(r => r.code === 'children-inout-1'), timer = null;
+let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = all.find(r => r.code === asked.get('from')) || all.find(r => r.code === 'children-day'), timer = null;
 
 root.innerHTML = `
   <div class="dy-top">
@@ -66,9 +78,10 @@ root.innerHTML = `
   <div class="dy-ends"><span>midnight</span><span>midnight</span></div>
   <div class="dy-sky" id="dy-sky">${groups.map(g => `<div class="dy-group"><div class="dy-row">${g.list.map(r => {
     const n = Math.round(r.households / 1000), cols = Math.max(3, Math.round(Math.sqrt(n * .5)));
-    return `<button type="button" class="dy-b" data-id="${r.id}"><span class="dy-w" style="--c:${cols}">${n % cols ? `<i style="grid-column-start:${cols - n % cols + 1}"></i>` : '<i></i>'}${'<i></i>'.repeat(n - 1)}</span><span class="dy-p"></span></button>`;
+    return `<button type="button" class="dy-b" data-id="${r.id}"><span class="dy-w" style="--c:${cols}">${n % cols ? `<i style="grid-column-start:${cols - n % cols + 1}"></i>` : '<i></i>'}${'<i></i>'.repeat(n - 1)}</span><span class="dy-p"></span><span class="dy-t">${r.tag}</span></button>`;
   }).join('')}</div><div class="dy-name">${g.name}</div></div>`).join('')}</div>
   <div class="dy-head" id="dy-head" aria-live="polite"></div>
+  <p class="dy-about" id="dy-about"></p>
   <div class="ev-bars" id="dy-uses"></div>
   <div class="legend dy-key"><span><i style="background:var(--series-1)"></i>Has to stay</span><span><i style="background:var(--series-2)"></i>Could move</span></div>
   <div class="dy-ask">${ASK.map(([k, label, opts]) => `<div><div class="ev-label" id="dy-${k}">${label}</div><div class="pj-toggle" role="group" aria-labelledby="dy-${k}">${opts.map(([, l], i) => `<button type="button" data-k="${k}" data-i="${i}">${l}</button>`).join('')}</div></div>`).join('')}</div>
@@ -118,6 +131,7 @@ function draw() {
 function cold() {
   const h = { ...home, routine: routineOf(picked) }, r = evening(h), max = Math.max(...r.uses.map(u => u.kwh));
   $('dy-head').innerHTML = `<b>${picked.group}, ${picked.title.toLowerCase()}</b><span>On a −20 °C evening, it could move about <b class="mv">${num(r.moves)} of ${num(r.total)} kWh</b> out of the 4 to 8 p.m. peak.</span>`;
+  $('dy-about').textContent = `${picked.about} About ${fmt(Math.round(picked.households / 1000) * 1000)} households.`;
   $('dy-uses').innerHTML = r.uses.map(u => { const stay = u.kwh - u.moves; return `<div class="ev-row"><span>${USE[u.id]}</span><span class="ev-track">${stay ? `<i style="width:${stay / max * 100}%;background:var(--series-1)"></i>` : ''}${u.moves ? `<i style="width:${u.moves / max * 100}%;background:var(--series-2)"></i>` : ''}</span><span class="ev-val">${num(u.moves)} of ${num(u.kwh)} kWh</span></div>`; }).join('');
   root.querySelectorAll('[data-k]').forEach(b => {
     const k = b.dataset.k, v = ASK.find(f => f[0] === k)[2][b.dataset.i][0];

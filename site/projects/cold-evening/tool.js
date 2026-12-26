@@ -53,14 +53,14 @@ const PRESETS = [
 // The address can describe a household, so a result can be shared, and "Montréal's day" can pass on a routine.
 // Only values listed in FIELDS and the names below are accepted.
 const GROUP = { one: t('One adult', 'Un adulte'), several: t('Several adults', 'Plusieurs adultes'), children: t('Adults with children', 'Adultes avec enfants'), large: t('Large or multigenerational', 'Grand ou multigénérationnel') };
-const NAME = { home: t('mostly at home', 'surtout à la maison'), inout: t('in and out', 'entre et sort'), weekdays: t('out on weekdays', 'absent en semaine'),
-  saturdays: t('out on Saturdays', 'absent le samedi'), sundays: t('out on Sundays', 'absent le dimanche'), weekends: t('home more on weekends', 'plus présent la fin de semaine') };
+const NAME = { home: t('home the most', 'le plus souvent à la maison'), day: t('out by day', 'absent le jour'), night: t('away some nights', 'absent certaines nuits'),
+  sat: t('out on Saturdays', 'absent le samedi'), sun: t('out on Sunday evenings', 'absent le dimanche soir') };
 const DAY_PAGE = `${FR ? '/fr' : ''}/projects/montreals-day/`;
 function fromAddress(search) {
   const q = new URLSearchParams(search), h = {};
   for (const [k, , opts] of FIELDS) { const o = opts.find(o => String(o[0]) === q.get(k)); if (o) h[k] = o[0]; }
-  const m = /^([a-z]+)-([a-z]+)(?:-(\d))?$/.exec(q.get('from') || '');
-  const from = m && Object.hasOwn(GROUP, m[1]) && Object.hasOwn(NAME, m[2]) ? { code: m[0], name: `${GROUP[m[1]]}, ${NAME[m[2]]}${m[3] ? ` ${m[3]}` : ''}` } : null;
+  const m = /^([a-z]+)-([a-z]+)$/.exec(q.get('from') || '');
+  const from = m && Object.hasOwn(GROUP, m[1]) && Object.hasOwn(NAME, m[2]) ? { code: m[0], name: `${GROUP[m[1]]}, ${NAME[m[2]]}` } : null;
   return { h, from };
 }
 

@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/style.css?v=9">
   <link rel="stylesheet" href="/projects/projects.css">
   <link rel="stylesheet" href="/projects/cold-evening/tool.css?v=2">
-  <link rel="stylesheet" href="/projects/montreals-day/day.css?v=2">
+  <link rel="stylesheet" href="/projects/montreals-day/day.css?v=3">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -41,6 +41,26 @@
   <section class="pj-body">
     <div class="chart-card" id="day"><p>This animation needs JavaScript to run.</p></div>
     <p class="small muted">Each building is one routine, and each window stands for about 1,000 synthetic households. The more windows are lit, the more of those households' members are expected to be home. Lit windows show people, not lamps or electricity use. The sky is only there for mood.</p>
+  </section>
+
+  <section class="pj-body">
+    <h2>Who lives in each building</h2>
+    <p>The four blocks are kinds of household. Inside each block, every building is a daily routine, and the word under it tells you what sets it apart. The same five routines come back in almost every block.</p>
+    <h3>The routines</h3>
+    <dl class="dy-kinds">
+      <div><dt>Home the most <span>Home</span></dt><dd>More people are in on a weekday than in the rest of the block. Where only adults live, about three-quarters are home during the day. With children, it is about half.</dd></div>
+      <div><dt>Out by day <span>Day</span></dt><dd>Many leave in the morning and most are back by evening.</dd></div>
+      <div><dt>Away some nights <span>Night</span></dt><dd>Between midnight and 5 a.m. on a weekday, 68% to 88% are home. In every other building it is 96% or more. The model doesn't say why they are away.</dd></div>
+      <div><dt>Out on Saturdays <span>Sat</span></dt><dd>The home is much emptier on Saturday than on Sunday.</dd></div>
+      <div><dt>Out on Sunday evenings <span>Sun</span></dt><dd>Sunday evening is when these homes differ most: 52% to 71% are in, against about 80% or more elsewhere.</dd></div>
+    </dl>
+    <h3>The households</h3>
+    <dl class="dy-kinds">
+      <div><dt>One adult</dt><dd>One person old enough for the time-use survey, which starts at 15.</dd></div>
+      <div><dt>Several adults</dt><dd>Two or more people aged 15 and over, such as couples, roommates, or parents with older children.</dd></div>
+      <div><dt>Adults with children</dt><dd>At least one child under 15. The survey doesn't cover children, so when they are home is my assumption.</dd></div>
+      <div><dt>Large or multigenerational</dt><dd>Bigger households, or several generations together. The model found only three routines here.</dd></div>
+    </dl>
   </section>
 
   <section class="pj-body">
@@ -68,9 +88,10 @@
 
   <section class="pj-body">
     <h2>How it was made, and its limits</h2>
-    <p>UrbanFlex builds plausible households from the 2021 census, then matches each adult to diaries from Statistics Canada's 2022 Time Use Survey. Households with similar days are grouped into routines. The names of the routines here are my plain-language versions.</p>
+    <p>UrbanFlex builds plausible households from the 2021 census, then matches each adult to diaries from Statistics Canada's 2022 Time Use Survey. Households with similar days are grouped into routines. I named the routines by comparing each one with the others in its block.</p>
     <ul>
       <li><b>These are not real households.</b> They are synthetic, and the values are expected shares by the hour, not observations.</li>
+      <li><b>Routines are a simplification.</b> They capture about 30% of the differences between households. The rest is variety inside each building.</li>
       <li><b>The diaries aren't specific to Montréal.</b> The survey doesn't say which city people live in.</li>
       <li><b>The survey day runs from 4 a.m. to 4 a.m.</b> I show it from midnight to midnight, so the hours before 4 a.m. come from the end of the same survey day.</li>
       <li><b>"Home" includes the property,</b> such as a yard, and the survey doesn't cover children under 15. Their presence is an assumption.</li>
@@ -85,6 +106,6 @@
   <span>© Masood Shamsaiee</span><span data-updated></span>
 </div></footer>
 
-<script type="module" src="/projects/montreals-day/day.js?v=1"></script>
+<script type="module" src="/projects/montreals-day/day.js?v=2"></script>
 </body>
 </html>
