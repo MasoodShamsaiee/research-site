@@ -26,3 +26,4 @@
   .dy-row { gap: 4px; padding: 0 3px; } .dy-p { font-size: .7rem; } .dy-group { flex-basis: 100%; } .dy-say, .dy-pick { min-height: 4.7em; }
 }
 @media (prefers-reduced-motion: reduce) { .dy-sky, .dy-w i { transition: none; } }
+#dy-go { margin-top: 12px; } #dy-go[hidden] { display: none; }

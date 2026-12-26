@@ -9,6 +9,9 @@ const GROUPS = [['one_tus_diary_member', 'One adult'], ['multiple_tus_diary_memb
 const plain = l => /home-heavy$/.test(l) ? 'Mostly at home' : /^weekday daytime/.test(l) ? 'Out on weekdays'
   : /^Saturday/.test(l) ? 'Out on Saturdays' : /^Sunday/.test(l) ? 'Out on Sundays'
   : /^weekend home/.test(l) ? 'Home more on weekends' : 'In and out';
+// short codes for the link to "A cold evening", which reads them back into names
+const CODE = { 'One adult': 'one', 'Several adults': 'several', 'Adults with children': 'children', 'Large or multigenerational': 'large',
+  'Mostly at home': 'home', 'In and out': 'inout', 'Out on weekdays': 'weekdays', 'Out on Saturdays': 'saturdays', 'Out on Sundays': 'sundays', 'Home more on weekends': 'weekends' };
 const DAYS = [['weekday', 'Weekday'], ['saturday', 'Saturday'], ['sunday', 'Sunday']];
 
 // The survey day runs from 4 a.m. to 4 a.m. Here it is shown from midnight to midnight:
@@ -26,6 +29,7 @@ const groups = GROUPS.map(([key, name]) => {
     .map(a => ({ ...a, name: plain(a.label), group: name }));
   for (const r of list) {                          // several routines share a label: number them
     const same = list.filter(x => x.name === r.name);
+    r.code = `${CODE[name]}-${CODE[r.name]}${same.length > 1 ? `-${same.indexOf(r) + 1}` : ''}`;
     r.title = same.length > 1 ? `${r.name} ${same.indexOf(r) + 1}` : r.name;
   }
   return { name, list };
@@ -33,7 +37,14 @@ const groups = GROUPS.map(([key, name]) => {
 const all = groups.flatMap(g => g.list);
 const average = (d, i) => all.reduce((a, r) => a + r.households * r.curves[d][i], 0) / total;
 
-let day = 'weekday', at = 13, picked = null, timer = null;
+// A home counts as "time is flexible" if, on weekdays from 9 a.m. to 4 p.m., more than 60% of the household is in.
+const daytime = r => r.curves.weekday.slice(9, 16).reduce((a, v) => a + v, 0) / 7;
+const asked = new URLSearchParams(location.search);
+// home, heating and so on chosen earlier in the tool travel along, so only the routine changes
+const kept = ['home', 'tenure', 'heating', 'warm', 'ev'].filter(k => /^[a-z]+$/.test(asked.get(k) || '')).map(k => [k, asked.get(k)]);
+const toolLink = r => '/projects/cold-evening/?' + new URLSearchParams([['routine', daytime(r) > .6 ? 'flexible' : 'evening'], ...kept, ['from', r.code]]);
+
+let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = null, timer = null;
 
 root.innerHTML = `
   <div class="dy-top">
@@ -50,7 +61,8 @@ root.innerHTML = `
     const n = Math.round(r.households / 1000), cols = Math.max(3, Math.round(Math.sqrt(n * .5)));
     return `<button type="button" class="dy-b" data-id="${r.id}"><span class="dy-w" style="--c:${cols}">${n % cols ? `<i style="grid-column-start:${cols - n % cols + 1}"></i>` : '<i></i>'}${'<i></i>'.repeat(n - 1)}</span><span class="dy-p"></span></button>`;
   }).join('')}</div><div class="dy-name">${g.name}</div></div>`).join('')}</div>
-  <p class="dy-pick" id="dy-pick"></p>`;
+  <p class="dy-pick" id="dy-pick"></p>
+  <a class="chip primary" id="dy-go" hidden>Give this household a cold evening →</a>`;
 
 const $ = id => document.getElementById(id);
 const buildings = [...root.querySelectorAll('.dy-b')].map(el => {
@@ -91,7 +103,9 @@ function draw() {
   root.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === day));
   $('dy-pick').innerHTML = picked
     ? `<b>${picked.group}: ${picked.title.toLowerCase()}.</b> About ${fmt(Math.round(picked.households / 1000) * 1000)} households. At this hour, ${pct(picked.curves.weekday[at])} at home on a weekday, ${pct(picked.curves.saturday[at])} on Saturday and ${pct(picked.curves.sunday[at])} on Sunday.`
-    : 'Choose a building to see which routine it stands for.';
+    : 'Choose a building to see which routine it stands for, and what it could do on a cold evening.';
+  $('dy-go').hidden = !picked;
+  if (picked) $('dy-go').href = toolLink(picked);
   lines(); table();
 }
 

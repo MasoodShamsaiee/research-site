@@ -50,6 +50,20 @@ const PRESETS = [
   [t('Owners with a car to charge', 'Propriétaires avec une auto à recharger'), { home: 'house', tenure: 'own', heating: 'smart', routine: 'evening', warm: false, ev: true }],
 ];
 
+// The address can describe a household, so a result can be shared, and "Montréal's day" can pass on a routine.
+// Only values listed in FIELDS and the names below are accepted.
+const GROUP = { one: t('One adult', 'Un adulte'), several: t('Several adults', 'Plusieurs adultes'), children: t('Adults with children', 'Adultes avec enfants'), large: t('Large or multigenerational', 'Grand ou multigénérationnel') };
+const NAME = { home: t('mostly at home', 'surtout à la maison'), inout: t('in and out', 'entre et sort'), weekdays: t('out on weekdays', 'absent en semaine'),
+  saturdays: t('out on Saturdays', 'absent le samedi'), sundays: t('out on Sundays', 'absent le dimanche'), weekends: t('home more on weekends', 'plus présent la fin de semaine') };
+const DAY_PAGE = `${FR ? '/fr' : ''}/projects/montreals-day/`;
+function fromAddress(search) {
+  const q = new URLSearchParams(search), h = {};
+  for (const [k, , opts] of FIELDS) { const o = opts.find(o => String(o[0]) === q.get(k)); if (o) h[k] = o[0]; }
+  const m = /^([a-z]+)-([a-z]+)(?:-(\d))?$/.exec(q.get('from') || '');
+  const from = m && Object.hasOwn(GROUP, m[1]) && Object.hasOwn(NAME, m[2]) ? { code: m[0], name: `${GROUP[m[1]]}, ${NAME[m[2]]}${m[3] ? ` ${m[3]}` : ''}` } : null;
+  return { h, from };
+}
+
 function reasons(h, r) {
   const out = [];
   if (h.warm) out.push(t('The heat stays on. Heating is the biggest load on a cold evening, and someone here needs it.', 'Le chauffage reste en marche. C’est la plus grosse charge d’une soirée froide, et quelqu’un en a besoin.'));
@@ -68,9 +82,12 @@ function reasons(h, r) {
 
 const root = document.getElementById('evening');
 if (root) {
-  let h = { ...PRESETS[0][1] };
+  let { h: given, from } = fromAddress(location.search);
+  const PLAIN = { home: 'apartment', tenure: 'rent', heating: 'manual', routine: 'evening', warm: false, ev: false };
+  let h = Object.keys(given).length ? { ...PLAIN, ...given } : { ...PRESETS[0][1] };
   const same = (a, b) => Object.keys(b).every(k => a[k] === b[k]);
   root.innerHTML = `
+    <div class="ev-from" data-from hidden></div>
     <div class="ev-label" id="ev-start">${t('Start with a household', 'Commencez par un ménage')}</div>
     <div class="pj-toggle" role="group" aria-labelledby="ev-start" data-presets>${PRESETS.map((p, i) => `<button type="button" data-p="${i}">${p[0]}</button>`).join('')}</div>
     <details class="ev-more"><summary>${t('Or describe your own', 'Ou décrivez le vôtre')}</summary><div class="ev-fields">
@@ -82,10 +99,22 @@ if (root) {
       <h3>${t('Why', 'Pourquoi')}</h3><ul data-why></ul>
       <h3>${t('Same evening, same request, different homes', 'Même soirée, même demande, ménages différents')}</h3>
       <div class="sub">${t('kWh each household could move out of the 4 to 8 p.m. peak', 'kWh que chaque ménage pourrait déplacer hors de la pointe de 16 h à 20 h')}</div>
-      <div class="ev-bars" data-compare></div></div>`;
+      <div class="ev-bars" data-compare></div>
+      <p class="ev-share"><button type="button" class="chip" data-share aria-live="polite">${t('Copy a link to this household', 'Copier un lien vers ce ménage')}</button></p></div>`;
   const $ = s => root.querySelector(s);
   const bar = (label, stay, move, max, value, cls = '') => `<div class="ev-row ${cls}"><span>${label}</span><span class="ev-track">${stay ? `<i style="width:${stay / max * 100}%;background:var(--series-1)"></i>` : ''}${move ? `<i style="width:${move / max * 100}%;background:var(--series-2)"></i>` : ''}</span><span class="ev-val">${value}</span></div>`;
+  if (from) $('.ev-more').open = true;
+  const address = () => '?' + new URLSearchParams([...Object.entries(h), ...(from ? [['from', from.code]] : [])]);
+  const drawFrom = () => {
+    const box = $('[data-from]'); box.hidden = !from; if (!from) return;
+    const { routine, ...rest } = h;
+    box.innerHTML = t(
+      `<b>${from.name}.</b> This routine comes from <a href="${DAY_PAGE}">Montréal's day</a>. My model doesn't know the home, the heating or how much time these people have to spare, so set those below.`,
+      `<b>${from.name}.</b> Cette routine vient d’<a href="${DAY_PAGE}">Une journée à Montréal</a>. Mon modèle ne connaît ni le logement, ni le chauffage, ni le temps libre de ces personnes : réglez-les ci-dessous.`)
+      + `<br><a href="${DAY_PAGE}?${new URLSearchParams({ hour: 18, ...rest })}">${t('← Try another building with the same home', '← Essayer un autre immeuble avec le même logement')}</a>`;
+  };
   const draw = () => {
+    drawFrom();
     const r = evening(h), max = Math.max(...r.uses.map(u => u.kwh));
     $('.ev-head').innerHTML = t(
       `This home uses about <b>${num(r.total)} kWh</b> from 4 to 8 p.m. It could move about <b class="mv">${num(r.moves)} kWh</b>, or ${Math.round(r.moves / r.total * 100)}%.`,
@@ -101,8 +130,15 @@ if (root) {
   };
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.p) h = { ...PRESETS[b.dataset.p][1] };
+    if ('share' in b.dataset) {
+      const link = location.origin + location.pathname + address(), was = b.textContent;
+      navigator.clipboard.writeText(link).then(() => { b.textContent = t('Copied', 'Copié'); setTimeout(() => { b.textContent = was; }, 1600); },
+        () => { history.replaceState(null, '', address()); b.textContent = t('Copy the address at the top of your browser', 'Copiez l’adresse en haut du navigateur'); });
+      return;
+    }
+    if (b.dataset.p) { h = { ...PRESETS[b.dataset.p][1] }; from = null; }
     else h = { ...h, [b.dataset.k]: FIELDS.find(f => f[0] === b.dataset.k)[2][b.dataset.i][0] };
+    history.replaceState(null, '', address());
     draw();
   });
   draw();
