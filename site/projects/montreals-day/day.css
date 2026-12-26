@@ -44,3 +44,4 @@
 .dy-kinds dt { font-weight: 600; } .dy-kinds dd { margin: 0; }
 .dy-kinds + h3 { margin-top: 28px; } h3:has(+ .dy-kinds) { margin-bottom: 8px; }
 @media (max-width: 620px) { .dy-kinds > div { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .dy-group:nth-child(n+3) { flex: 1 1 40%; min-width: 0; } .dy-group:nth-child(n+3) .dy-name { min-height: 7.2em; box-sizing: border-box; } }

@@ -53,14 +53,13 @@ const PRESETS = [
 // The address can describe a household, so a result can be shared, and "Montréal's day" can pass on a routine.
 // Only values listed in FIELDS and the names below are accepted.
 const GROUP = { one: t('One adult', 'Un adulte'), several: t('Several adults', 'Plusieurs adultes'), children: t('Adults with children', 'Adultes avec enfants'), large: t('Large or multigenerational', 'Grand ou multigénérationnel') };
-const NAME = { home: t('home the most', 'le plus souvent à la maison'), day: t('out by day', 'absent le jour'), night: t('away some nights', 'absent certaines nuits'),
-  sat: t('out on Saturdays', 'absent le samedi'), sun: t('out on Sunday evenings', 'absent le dimanche soir') };
+const NAME = { home: t('often home', 'souvent à la maison'), out: t('often out', 'souvent sorti') };
 const DAY_PAGE = `${FR ? '/fr' : ''}/projects/montreals-day/`;
 function fromAddress(search) {
   const q = new URLSearchParams(search), h = {};
   for (const [k, , opts] of FIELDS) { const o = opts.find(o => String(o[0]) === q.get(k)); if (o) h[k] = o[0]; }
-  const m = /^([a-z]+)-([a-z]+)$/.exec(q.get('from') || '');
-  const from = m && Object.hasOwn(GROUP, m[1]) && Object.hasOwn(NAME, m[2]) ? { code: m[0], name: `${GROUP[m[1]]}, ${NAME[m[2]]}` } : null;
+  const m = /^([a-z]+)(?:-([a-z]+))?$/.exec(q.get('from') || '');
+  const from = m && Object.hasOwn(GROUP, m[1]) && (!m[2] || Object.hasOwn(NAME, m[2])) ? { code: m[0], name: GROUP[m[1]] + (m[2] ? `, ${NAME[m[2]]}` : '') } : null;
   return { h, from };
 }
 
@@ -108,8 +107,8 @@ if (root) {
   const drawFrom = () => {
     const box = $('[data-from]'); box.hidden = !from; if (!from) return;
     box.innerHTML = t(
-      `<b>${from.name}.</b> This routine comes from <a href="${DAY_PAGE}">Montréal's day</a>. My model doesn't know the home, the heating or how much time these people have to spare, so set those below.`,
-      `<b>${from.name}.</b> Cette routine vient d’<a href="${DAY_PAGE}">Une journée à Montréal</a>. Mon modèle ne connaît ni le logement, ni le chauffage, ni le temps libre de ces personnes : réglez-les ci-dessous.`)
+      `<b>${from.name}.</b> This household comes from <a href="${DAY_PAGE}">Montréal's day</a>. My model doesn't know the home, the heating or how much time these people have to spare, so set those below.`,
+      `<b>${from.name}.</b> Ce ménage vient d’<a href="${DAY_PAGE}">Une journée à Montréal</a>. Mon modèle ne connaît ni le logement, ni le chauffage, ni le temps libre de ces personnes : réglez-les ci-dessous.`)
       + `<br><a href="${DAY_PAGE}?${new URLSearchParams({ hour: 18, ...h, from: from.code })}">${t('← Back to the skyline', '← Retour aux immeubles')}</a>`;
   };
   const draw = () => {
