@@ -1,6 +1,8 @@
 // "Montréal's day": the 18 UrbanFlex household routines as a skyline.
 // One window = about 1,000 synthetic households. The share of lit windows in a building is that
 // routine's expected share of household members at home, straight from activity.json (hourly values).
+import { evening, FIELDS, USE, num } from '/projects/cold-evening/tool.js?v=2';
+
 const root = document.getElementById('day');
 const act = await fetch('/urbanflex/data/activity.json').then(r => r.json());
 
@@ -40,11 +42,16 @@ const average = (d, i) => all.reduce((a, r) => a + r.households * r.curves[d][i]
 // A home counts as "time is flexible" if, on weekdays from 9 a.m. to 4 p.m., more than 60% of the household is in.
 const daytime = r => r.curves.weekday.slice(9, 16).reduce((a, v) => a + v, 0) / 7;
 const asked = new URLSearchParams(location.search);
-// home, heating and so on chosen earlier in the tool travel along, so only the routine changes
-const kept = ['home', 'tenure', 'heating', 'warm', 'ev'].filter(k => /^[a-z]+$/.test(asked.get(k) || '')).map(k => [k, asked.get(k)]);
-const toolLink = r => '/projects/cold-evening/?' + new URLSearchParams([['routine', daytime(r) > .6 ? 'flexible' : 'evening'], ...kept, ['from', r.code]]);
+// The cold evening under the skyline uses the same calculation as /projects/cold-evening/.
+// "spare" is the visitor's answer: being home isn't the same as having time.
+const home = { home: 'apartment', tenure: 'rent', heating: 'manual', warm: false, ev: false };
+for (const [k, , opts] of FIELDS) { const o = opts.find(o => String(o[0]) === asked.get(k)); if (o && k in home) home[k] = o[0]; }
+let spare = asked.get('routine') !== 'tight';
+const routineOf = r => !spare ? 'tight' : daytime(r) > .6 ? 'flexible' : 'evening';
+const ASK = [...FIELDS.filter(f => ['home', 'heating'].includes(f[0])), ['spare', 'Time to spare', [[true, 'Yes'], [false, 'No']]],
+  ...FIELDS.filter(f => ['warm', 'ev'].includes(f[0]))];
 
-let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = null, timer = null;
+let day = 'weekday', at = /^(\d|1\d|2[0-4])$/.test(asked.get('hour') || '') ? +asked.get('hour') : 13, picked = all.find(r => r.code === asked.get('from')) || all.find(r => r.code === 'children-inout-1'), timer = null;
 
 root.innerHTML = `
   <div class="dy-top">
@@ -61,8 +68,11 @@ root.innerHTML = `
     const n = Math.round(r.households / 1000), cols = Math.max(3, Math.round(Math.sqrt(n * .5)));
     return `<button type="button" class="dy-b" data-id="${r.id}"><span class="dy-w" style="--c:${cols}">${n % cols ? `<i style="grid-column-start:${cols - n % cols + 1}"></i>` : '<i></i>'}${'<i></i>'.repeat(n - 1)}</span><span class="dy-p"></span></button>`;
   }).join('')}</div><div class="dy-name">${g.name}</div></div>`).join('')}</div>
-  <p class="dy-pick" id="dy-pick"></p>
-  <a class="chip primary" id="dy-go" hidden>Give this household a cold evening →</a>`;
+  <div class="dy-head" id="dy-head" aria-live="polite"></div>
+  <div class="ev-bars" id="dy-uses"></div>
+  <div class="legend dy-key"><span><i style="background:var(--series-1)"></i>Has to stay</span><span><i style="background:var(--series-2)"></i>Could move</span></div>
+  <div class="dy-ask">${ASK.map(([k, label, opts]) => `<div><div class="ev-label" id="dy-${k}">${label}</div><div class="pj-toggle" role="group" aria-labelledby="dy-${k}">${opts.map(([, l], i) => `<button type="button" data-k="${k}" data-i="${i}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+  <p class="small muted dy-note">The skyline comes from UrbanFlex. The kWh are my round assumptions, not results. <a id="dy-go">See why, and share this household →</a></p>`;
 
 const $ = id => document.getElementById(id);
 const buildings = [...root.querySelectorAll('.dy-b')].map(el => {
@@ -72,7 +82,7 @@ const buildings = [...root.querySelectorAll('.dy-b')].map(el => {
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const order = wins.map(w => [rnd(), w]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   order.forEach(w => { w.style.transitionDelay = `${Math.round(rnd() * 550)}ms`; });
-  el.onclick = () => { picked = picked === r ? null : r; draw(); };
+  el.onclick = () => { picked = r; draw(); cold(); };
   return { el, r, order, p: el.querySelector('.dy-p') };
 });
 
@@ -101,13 +111,25 @@ function draw() {
     b.el.title = `${b.r.group}: ${b.r.title}`;
   }
   root.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === day));
-  $('dy-pick').innerHTML = picked
-    ? `<b>${picked.group}: ${picked.title.toLowerCase()}.</b> About ${fmt(Math.round(picked.households / 1000) * 1000)} households. At this hour, ${pct(picked.curves.weekday[at])} at home on a weekday, ${pct(picked.curves.saturday[at])} on Saturday and ${pct(picked.curves.sunday[at])} on Sunday.`
-    : 'Choose a building to see which routine it stands for, and what it could do on a cold evening.';
-  $('dy-go').hidden = !picked;
-  if (picked) $('dy-go').href = toolLink(picked);
   lines(); table();
 }
+
+// what the chosen household could move on a very cold evening
+function cold() {
+  const h = { ...home, routine: routineOf(picked) }, r = evening(h), max = Math.max(...r.uses.map(u => u.kwh));
+  $('dy-head').innerHTML = `<b>${picked.group}, ${picked.title.toLowerCase()}</b><span>On a −20 °C evening, it could move about <b class="mv">${num(r.moves)} of ${num(r.total)} kWh</b> out of the 4 to 8 p.m. peak.</span>`;
+  $('dy-uses').innerHTML = r.uses.map(u => { const stay = u.kwh - u.moves; return `<div class="ev-row"><span>${USE[u.id]}</span><span class="ev-track">${stay ? `<i style="width:${stay / max * 100}%;background:var(--series-1)"></i>` : ''}${u.moves ? `<i style="width:${u.moves / max * 100}%;background:var(--series-2)"></i>` : ''}</span><span class="ev-val">${num(u.moves)} of ${num(u.kwh)} kWh</span></div>`; }).join('');
+  root.querySelectorAll('[data-k]').forEach(b => {
+    const k = b.dataset.k, v = ASK.find(f => f[0] === k)[2][b.dataset.i][0];
+    b.setAttribute('aria-pressed', v === (k === 'spare' ? spare : home[k]));
+  });
+  $('dy-go').href = '/projects/cold-evening/?' + new URLSearchParams({ ...h, from: picked.code });
+}
+root.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => {
+  const k = b.dataset.k, v = ASK.find(f => f[0] === k)[2][b.dataset.i][0];
+  if (k === 'spare') spare = v; else home[k] = v;
+  cold();
+}; });
 
 function stop() { clearInterval(timer); timer = null; $('dy-play').textContent = '▶ Play the day'; }
 $('dy-play').onclick = () => {
@@ -151,3 +173,4 @@ function table() {
     all.map(r => `<tr><td>${r.group}</td><td>${r.title}</td><td>${fmt(r.households)}</td>${HOURS.map(i => `<td>${pct(r.curves[day][i])}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 draw();
+cold();

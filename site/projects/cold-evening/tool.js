@@ -3,7 +3,7 @@
 // The page language picks the text: <html lang="en"> or <html lang="fr">.
 const FR = document.documentElement.lang.startsWith('fr');
 const t = (en, fr) => (FR ? fr : en);
-const num = n => new Intl.NumberFormat(FR ? 'fr-CA' : 'en-CA', { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
+export const num = n => new Intl.NumberFormat(FR ? 'fr-CA' : 'en-CA', { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
 
 // kWh used from 4 to 8 p.m. on a very cold day (about -20 °C)
 const HEAT = { apartment: 10, row: 20, house: 32 };
@@ -30,12 +30,12 @@ export function evening(h) {
   return { uses, total, moves };
 }
 
-const USE = {
+export const USE = {
   heat: t('Heating', 'Chauffage'), ev: t('Car charging', 'Recharge de l’auto'),
   chores: t('Laundry and dishes', 'Lessive et vaisselle'), water: t('Hot water', 'Eau chaude'),
   cook: t('Cooking', 'Cuisson'), always: t('Fridge, lights, screens', 'Frigo, éclairage, écrans'),
 };
-const FIELDS = [
+export const FIELDS = [
   ['home', t('Home', 'Logement'), [['apartment', t('Apartment', 'Appartement')], ['row', t('Row house', 'Maison en rangée')], ['house', t('Detached house', 'Maison individuelle')]]],
   ['tenure', t('You', 'Vous êtes'), [['rent', t('Rent', 'Locataire')], ['own', t('Own', 'Propriétaire')]]],
   ['heating', t('Electric heating', 'Chauffage électrique'), [['manual', t('Ordinary thermostats', 'Thermostats ordinaires')], ['smart', t('Smart thermostats', 'Thermostats intelligents')], ['pump', t('Heat pump', 'Thermopompe')]]],
@@ -107,11 +107,10 @@ if (root) {
   const address = () => '?' + new URLSearchParams([...Object.entries(h), ...(from ? [['from', from.code]] : [])]);
   const drawFrom = () => {
     const box = $('[data-from]'); box.hidden = !from; if (!from) return;
-    const { routine, ...rest } = h;
     box.innerHTML = t(
       `<b>${from.name}.</b> This routine comes from <a href="${DAY_PAGE}">Montréal's day</a>. My model doesn't know the home, the heating or how much time these people have to spare, so set those below.`,
       `<b>${from.name}.</b> Cette routine vient d’<a href="${DAY_PAGE}">Une journée à Montréal</a>. Mon modèle ne connaît ni le logement, ni le chauffage, ni le temps libre de ces personnes : réglez-les ci-dessous.`)
-      + `<br><a href="${DAY_PAGE}?${new URLSearchParams({ hour: 18, ...rest })}">${t('← Try another building with the same home', '← Essayer un autre immeuble avec le même logement')}</a>`;
+      + `<br><a href="${DAY_PAGE}?${new URLSearchParams({ hour: 18, ...h, from: from.code })}">${t('← Back to the skyline', '← Retour aux immeubles')}</a>`;
   };
   const draw = () => {
     drawFrom();

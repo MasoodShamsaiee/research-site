@@ -18,12 +18,16 @@
 .dy-controls input { flex: 1; min-width: 0; accent-color: var(--accent); }
 .dy-play { min-width: 8.6em; justify-content: center; }
 .dy-ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); padding-left: calc(8.6em + 34px); margin-bottom: 14px; }
-.dy-pick { margin: 12px 0 0; min-height: 3.1em; }
 #dy-lines { cursor: pointer; } #dy-lines svg { display: block; width: 100%; }
 .dy-now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
 @media (max-width: 620px) {
   .dy-w { grid-template-columns: repeat(var(--c), 5px); gap: 2px; padding: 5px 4px 6px; } .dy-w i { height: 6px; }
-  .dy-row { gap: 4px; padding: 0 3px; } .dy-p { font-size: .7rem; } .dy-group { flex-basis: 100%; } .dy-say, .dy-pick { min-height: 4.7em; }
+  .dy-row { gap: 4px; padding: 0 3px; } .dy-p { font-size: .7rem; } .dy-group { flex-basis: 100%; } .dy-say { min-height: 4.7em; }
 }
 @media (prefers-reduced-motion: reduce) { .dy-sky, .dy-w i { transition: none; } }
-#dy-go { margin-top: 12px; } #dy-go[hidden] { display: none; }
+.dy-head { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding: 14px 0 10px; line-height: 1.45; }
+.dy-head > b { display: block; font-size: .92rem; } .dy-head span { font-size: 1.15rem; } .dy-head .mv { border-bottom: 3px solid var(--series-2); white-space: nowrap; }
+.dy-key { margin: 12px 0 18px; }
+.dy-ask { display: flex; flex-wrap: wrap; gap: 4px 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+.dy-note { margin: 6px 0 8px; }
+@media (max-width: 620px) { .dy-head { padding: 10px 0 8px; } .dy-head span { font-size: 1rem; } }
